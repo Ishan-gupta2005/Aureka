@@ -1,0 +1,159 @@
+$ surfaceiq -t nimbussfb.example -p surfaceiq -om surfaceiq,json
+
+  SurfaceIQ  External Attack Surface & Supply-Chain Intelligence | Team Kaali Topi
+  engine: BBOT 3.1.0 by Black Lantern Security (AGPL-3.0) | passive-first, authorised targets only
+
+[INFO] Loaded preset: surfaceiq  (flags: subdomain-enum; required: safe; excluded: invasive, loud, portscan)
+[INFO] Scope: 1 authorised seed -> nimbussfb.example
+[INFO] Modules: crt, certspotter, otx, hackertarget, rapiddns, dnscaa, asn, http, sslcert, baddns,
+[INFO]          siq_fingerprint, siq_cve_intel, siq_env_classifier, siq_supply_chain | output: surfaceiq, json
+[SUCC] Starting scan siq_nimbus_2026-12-09
+[DNS_NAME]        nimbussfb.example                          seed
+[IP_ADDRESS]      23.45.10.11                                AS20940 Akamai International B.V.
+[URL]             https://nimbussfb.example/                     http  [200]
+[TECHNOLOGY]      nimbussfb.example                          siq_fingerprint  akamai:cdn   conf=0.90
+[TECHNOLOGY]      nimbussfb.example                          siq_fingerprint  jquery:jquery 1.12.4  conf=0.85
+[TECHNOLOGY]      nimbussfb.example                          siq_fingerprint  twbs:bootstrap 4.6.0  conf=0.85
+[FINDING]         nimbussfb.example                          siq_cve_intel  MEDIUM CVE-2020-11022 likely 40%
+[FINDING]         nimbussfb.example                          siq_cve_intel  MEDIUM CVE-2020-11023 likely 40%  KEV
+[FINDING]         nimbussfb.example                          siq_supply_chain  script from www.googletagmanager.com
+[FINDING]         nimbussfb.example                          siq_supply_chain  script from cdn.jsdelivr.net
+[DNS_NAME]        www.nimbussfb.example                      ct_log
+[IP_ADDRESS]      23.45.10.11                                AS20940 Akamai International B.V.
+[URL]             https://www.nimbussfb.example/                     http  [200]
+[TECHNOLOGY]      www.nimbussfb.example                      siq_fingerprint  akamai:cdn   conf=0.90
+[TECHNOLOGY]      www.nimbussfb.example                      siq_fingerprint  jquery:jquery 1.12.4  conf=0.85
+[FINDING]         www.nimbussfb.example                      siq_cve_intel  MEDIUM CVE-2020-11022 likely 40%
+[FINDING]         www.nimbussfb.example                      siq_cve_intel  MEDIUM CVE-2020-11023 likely 40%  KEV
+[FINDING]         www.nimbussfb.example                      siq_supply_chain  script from www.googletagmanager.com
+[DNS_NAME]        netbanking.nimbussfb.example               ct_log
+[IP_ADDRESS]      23.45.10.12                                AS20940 Akamai International B.V.
+[URL]             https://netbanking.nimbussfb.example/                     http  [200]
+[TECHNOLOGY]      netbanking.nimbussfb.example               siq_fingerprint  akamai:cdn   conf=0.90
+[TECHNOLOGY]      netbanking.nimbussfb.example               siq_fingerprint  f5:big-ip   conf=0.85
+[TECHNOLOGY]      netbanking.nimbussfb.example               siq_fingerprint  java:servlet_container   conf=0.60
+[INFO]            netbanking.nimbussfb.example               siq_cve_intel  suppressed CVE-2021-44228 (Cannot verify externally (prior 0.8): Log4j 2 actually on th)
+[INFO]            netbanking.nimbussfb.example               siq_cve_intel  suppressed CVE-2022-1388 (Precondition NOT met: Only a BIG-IP persistence cookie seen;)
+[FINDING]         netbanking.nimbussfb.example               siq_supply_chain  script from static.hotjar.com
+[FINDING]         netbanking.nimbussfb.example               siq_supply_chain  script from wchat.freshchat.com
+[FINDING]         netbanking.nimbussfb.example               siq_supply_chain  script from checkout.razorpay.com
+[DNS_NAME]        api.nimbussfb.example                      ct_log
+[IP_ADDRESS]      13.200.10.45                               AS16509 AMAZON-02
+[URL]             https://api.nimbussfb.example/                     http  [401]
+[TECHNOLOGY]      api.nimbussfb.example                      siq_fingerprint  kong:gateway 3.4.2  conf=0.95
+[DNS_NAME]        api-uat.nimbussfb.example                  ct_log
+[IP_ADDRESS]      13.200.10.21                               AS16509 AMAZON-02
+[URL]             https://api-uat.nimbussfb.example/                     http  [200]
+[TECHNOLOGY]      api-uat.nimbussfb.example                  siq_fingerprint  vmware:spring_boot 2.6.3  conf=1.00
+[TECHNOLOGY]      api-uat.nimbussfb.example                  siq_fingerprint  f5:nginx 1.18.0  conf=0.95
+[TECHNOLOGY]      api-uat.nimbussfb.example                  siq_fingerprint  vmware:spring_framework 5.3.15  conf=0.95
+[FINDING]         api-uat.nimbussfb.example                  siq_env_classifier  UAT exposed (p=0.87, drivers=uat,swagger,letsencrypt)
+[FINDING]         api-uat.nimbussfb.example                  siq_cve_intel  CRITICAL CVE-2022-22965 likely 43%  KEV
+[FINDING]         api-uat.nimbussfb.example                  siq_cve_intel  HIGH CVE-2021-23017 possible 23%
+[DNS_NAME]        uat-netbanking.nimbussfb.example           ct_log
+[IP_ADDRESS]      203.0.113.25                               AS64512 NIMBUS-SFB-DC (demo)
+[URL]             https://uat-netbanking.nimbussfb.example/                     http  [200]
+[TECHNOLOGY]      uat-netbanking.nimbussfb.example           siq_fingerprint  apache:tomcat 9.0.30  conf=0.97
+[TECHNOLOGY]      uat-netbanking.nimbussfb.example           siq_fingerprint  java:servlet_container   conf=0.60
+[FINDING]         uat-netbanking.nimbussfb.example           siq_env_classifier  UAT exposed (p=0.90, drivers=uat,internalca,tomcat)
+[FINDING]         uat-netbanking.nimbussfb.example           siq_cve_intel  CRITICAL CVE-2020-1938 applies 92%  KEV
+[INFO]            uat-netbanking.nimbussfb.example           siq_cve_intel  suppressed CVE-2021-44228 (Cannot verify externally (prior 0.8): Log4j 2 actually on th)
+[DNS_NAME]        loans.nimbussfb.example                    ct_log
+[IP_ADDRESS]      13.200.11.9                                AS16509 AMAZON-02
+[URL]             https://loans.nimbussfb.example/                     http  [200]
+[TECHNOLOGY]      loans.nimbussfb.example                    siq_fingerprint  vercel:next.js   conf=0.85
+[TECHNOLOGY]      loans.nimbussfb.example                    siq_fingerprint  f5:nginx   conf=0.75
+[INFO]            loans.nimbussfb.example                    siq_cve_intel  suppressed CVE-2021-23017 (Cannot verify externally (prior 0.25): 'resolver' directive )
+[FINDING]         loans.nimbussfb.example                    siq_supply_chain  script from www.googletagmanager.com
+[DNS_NAME]        dev-loans.nimbussfb.example                ct_log
+[IP_ADDRESS]      13.200.11.77                               AS16509 AMAZON-02
+[URL]             https://dev-loans.nimbussfb.example/                     http  [200]
+[TECHNOLOGY]      dev-loans.nimbussfb.example                siq_fingerprint  apache:http_server 2.4.49  conf=0.95
+[FINDING]         dev-loans.nimbussfb.example                siq_env_classifier  Development exposed (p=0.95, drivers=debug,dev,true)
+[FINDING]         dev-loans.nimbussfb.example                siq_cve_intel  CRITICAL CVE-2021-41773 applies 72%  KEV
+[FINDING]         dev-loans.nimbussfb.example                siq_cve_intel  CRITICAL CVE-2021-42013 applies 72%  KEV
+[DNS_NAME]        kyc.nimbussfb.example                      ct_log
+[IP_ADDRESS]      104.18.2.3                                 AS13335 CLOUDFLARE
+[URL]             https://kyc.nimbussfb.example/                     http  [200]
+[TECHNOLOGY]      kyc.nimbussfb.example                      siq_fingerprint  cloudflare:cdn   conf=0.90
+[FINDING]         kyc.nimbussfb.example                      siq_supply_chain  script from sdk.vkyc-partner.example
+[DNS_NAME]        vpn.nimbussfb.example                      ct_log
+[IP_ADDRESS]      203.0.113.10                               AS64512 NIMBUS-SFB-DC (demo)
+[URL]             https://vpn.nimbussfb.example/                     http  [200]
+[TECHNOLOGY]      vpn.nimbussfb.example                      siq_fingerprint  fortinet:fortios   conf=0.97
+[FINDING]         vpn.nimbussfb.example                      siq_cve_intel  CRITICAL CVE-2018-13379 possible 34%  KEV
+[DNS_NAME]        mail.nimbussfb.example                     dns
+[DNS_NAME]        careers.nimbussfb.example                  ct_log
+[IP_ADDRESS]      13.126.1.1                                 AS16509 AMAZON-02
+[URL]             https://careers.nimbussfb.example/                     http  [200]
+[DNS_NAME]        support.nimbussfb.example                  ct_log
+[IP_ADDRESS]      52.66.1.1                                  AS16509 AMAZON-02
+[URL]             https://support.nimbussfb.example/                     http  [200]
+[TECHNOLOGY]      support.nimbussfb.example                  siq_fingerprint  freshworks:freshdesk   conf=0.90
+[DNS_NAME]        status.nimbussfb.example                   ct_log
+[URL]             https://status.nimbussfb.example/                     http  [200]
+[TECHNOLOGY]      status.nimbussfb.example                   siq_fingerprint  atlassian:statuspage   conf=0.90
+[DNS_NAME]        assets.nimbussfb.example                   ct_log
+[IP_ADDRESS]      52.219.1.1                                 AS16509 AMAZON-02
+[URL]             https://assets.nimbussfb.example/                     http  [403]
+[TECHNOLOGY]      assets.nimbussfb.example                   siq_fingerprint  amazon:s3   conf=0.95
+[DNS_NAME]        promo-diwali.nimbussfb.example             ct_log
+[IP_ADDRESS]      52.219.2.2                                 AS16509 AMAZON-02
+[URL]             https://promo-diwali.nimbussfb.example/                     http  [404]
+[TECHNOLOGY]      promo-diwali.nimbussfb.example             siq_fingerprint  amazon:s3   conf=0.95
+[DNS_NAME]        grafana.nimbussfb.example                  ct_log
+[IP_ADDRESS]      13.200.12.5                                AS16509 AMAZON-02
+[URL]             https://grafana.nimbussfb.example/                     http  [200]
+[TECHNOLOGY]      grafana.nimbussfb.example                  siq_fingerprint  grafana:grafana 8.3.0  conf=0.97
+[FINDING]         grafana.nimbussfb.example                  siq_cve_intel  HIGH CVE-2021-43798 applies 92%  KEV
+[DNS_NAME]        jenkins-qa.nimbussfb.example               ct_log
+[IP_ADDRESS]      203.0.113.30                               AS64512 NIMBUS-SFB-DC (demo)
+[URL]             https://jenkins-qa.nimbussfb.example/                     http  [403]
+[TECHNOLOGY]      jenkins-qa.nimbussfb.example               siq_fingerprint  jenkins:jenkins 2.441  conf=0.95
+[TECHNOLOGY]      jenkins-qa.nimbussfb.example               siq_fingerprint  java:servlet_container   conf=0.60
+[FINDING]         jenkins-qa.nimbussfb.example               siq_env_classifier  QA exposed (p=0.66, drivers=qa,jenkins,selfsigned)
+[FINDING]         jenkins-qa.nimbussfb.example               siq_cve_intel  CRITICAL CVE-2024-23897 applies 90%  KEV
+[INFO]            jenkins-qa.nimbussfb.example               siq_cve_intel  suppressed CVE-2021-44228 (Cannot verify externally (prior 0.8): Log4j 2 actually on th)
+[DNS_NAME]        partner-api.nimbussfb.example              ct_log
+[IP_ADDRESS]      203.0.113.40                               AS64512 NIMBUS-SFB-DC (demo)
+[URL]             https://partner-api.nimbussfb.example/                     http  [200]
+[TECHNOLOGY]      partner-api.nimbussfb.example              siq_fingerprint  microsoft:iis 10.0  conf=0.95
+[TECHNOLOGY]      partner-api.nimbussfb.example              siq_fingerprint  microsoft:asp.net 4.0  conf=0.90
+[DNS_NAME]        sandbox-api.nimbussfb.example              ct_log
+[IP_ADDRESS]      13.200.10.60                               AS16509 AMAZON-02
+[URL]             https://sandbox-api.nimbussfb.example/                     http  [200]
+[TECHNOLOGY]      sandbox-api.nimbussfb.example              siq_fingerprint  kong:gateway 3.4.2  conf=0.95
+[FINDING]         sandbox-api.nimbussfb.example              siq_env_classifier  Sandbox exposed (p=0.81, drivers=developer,sandbox,api)
+[DNS_NAME]        old-portal.nimbussfb.example               ct_log
+[IP_ADDRESS]      203.0.113.50                               AS64512 NIMBUS-SFB-DC (demo)
+[URL]             https://old-portal.nimbussfb.example/                     http  [200]
+[TECHNOLOGY]      old-portal.nimbussfb.example               siq_fingerprint  microsoft:asp.net 2.0  conf=0.98
+[TECHNOLOGY]      old-portal.nimbussfb.example               siq_fingerprint  microsoft:iis 7.5  conf=0.95
+[TECHNOLOGY]      old-portal.nimbussfb.example               siq_fingerprint  jquery:jquery 1.4.2  conf=0.85
+[FINDING]         old-portal.nimbussfb.example               siq_cve_intel  MEDIUM CVE-2020-11022 likely 40%
+[FINDING]         old-portal.nimbussfb.example               siq_cve_intel  MEDIUM CVE-2020-11023 likely 40%  KEV
+[DNS_NAME]        sftp.nimbussfb.example                     ct_log
+[IP_ADDRESS]      203.0.113.60                               AS64512 NIMBUS-SFB-DC (demo)
+[DNS_NAME]        lb-mgmt.nimbussfb.example                  passive_dns
+[IP_ADDRESS]      203.0.113.70                               AS64512 NIMBUS-SFB-DC (demo)
+[URL]             https://lb-mgmt.nimbussfb.example/                     http  [200]
+[TECHNOLOGY]      lb-mgmt.nimbussfb.example                  siq_fingerprint  f5:big-ip   conf=0.98
+[TECHNOLOGY]      lb-mgmt.nimbussfb.example                  siq_fingerprint  apache:http_server   conf=0.60
+[FINDING]         lb-mgmt.nimbussfb.example                  siq_cve_intel  CRITICAL CVE-2021-41773 possible 17%  KEV
+[FINDING]         lb-mgmt.nimbussfb.example                  siq_cve_intel  CRITICAL CVE-2021-42013 possible 17%  KEV
+[FINDING]         lb-mgmt.nimbussfb.example                  siq_cve_intel  CRITICAL CVE-2022-1388 likely 59%  KEV
+[DNS_NAME]        nimbusmicrofin.example                     tracking_id_pivot
+[IP_ADDRESS]      203.0.113.50                               AS64512 NIMBUS-SFB-DC (demo)
+[URL]             https://nimbusmicrofin.example/                     http  [200]
+[TECHNOLOGY]      nimbusmicrofin.example                     siq_fingerprint  microsoft:iis 7.5  conf=0.95
+[DNS_NAME]        nimbussfb-kyc-update.example               ct_log_brand_watch
+[IP_ADDRESS]      198.51.100.66                              AS64999 BULLETPROOF-HOST (demo)
+[URL]             https://nimbussfb-kyc-update.example/                     http  [200]
+[TECHNOLOGY]      nimbussfb-kyc-update.example               siq_fingerprint  f5:nginx   conf=0.75
+[INFO]            nimbussfb-kyc-update.example               siq_cve_intel  suppressed CVE-2021-23017 (Cannot verify externally (prior 0.25): 'resolver' directive )
+[DNS_NAME]        nimbus-travel.example                      ct_log_brand_watch
+[IP_ADDRESS]      192.0.2.80                                 AS64998 SHARED-HOSTING (demo)
+[URL]             https://nimbus-travel.example/                     http  [200]
+[SUCC] Scan finished: 26 hosts, 36 technologies, 22 findings
+[INFO] output/surfaceiq: wrote surfaceiq.ndjson -> POST http://127.0.0.1:8090/api/ingest
+[SUCC] SurfaceIQ platform: attribution, risk scoring, graph and change diff updated

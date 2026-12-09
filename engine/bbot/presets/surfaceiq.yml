@@ -1,0 +1,32 @@
+description: SurfaceIQ for banks - passive-first discovery, attribution, environment, tech/CVE and supply-chain intelligence
+
+# Passive OSINT sources (CT logs, passive DNS, ASN...) + one polite HTTPS GET per host. No brute force, no port scans.
+flags:
+  - subdomain-enum
+
+require_flags:
+  - safe          # only non-intrusive, non-destructive modules
+
+exclude_flags:
+  - invasive      # nothing intrusive or potentially destructive
+  - loud          # no high-volume traffic (e.g. DNS brute force)
+  - portscan      # no active port scanning: passive-first per AU Bank UC4 rules
+
+modules:
+  - http          # single GET of each discovered web root (same traffic as a browser)
+  - sslcert       # read TLS certificate SANs
+  - baddns        # dangling CNAME / sub-domain takeover detection
+  - siq_fingerprint
+  - siq_cve_intel
+  - siq_env_classifier
+  - siq_supply_chain
+
+output_modules:
+  - surfaceiq
+  - json
+
+config:
+  scope:
+    strict: false
+  dns:
+    brute_threads: 0

@@ -1,0 +1,156 @@
+{
+  "fetched_at": "2026-12-09T09:42:31.192651+00:00",
+  "cves": {
+    "CVE-2021-41773": {
+      "epss": 0.99992,
+      "epss_percentile": 0.99985,
+      "epss_date": "2026-12-08",
+      "kev": true,
+      "kev_date_added": "2021-11-03",
+      "kev_ransomware": "Known",
+      "cvss": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cvss_severity": "CRITICAL",
+      "cvss_source": "nvd@nist.gov"
+    },
+    "CVE-2021-42013": {
+      "epss": 0.99964,
+      "epss_percentile": 0.99975,
+      "epss_date": "2026-12-08",
+      "kev": true,
+      "kev_date_added": "2021-11-03",
+      "kev_ransomware": "Known",
+      "cvss": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cvss_severity": "CRITICAL",
+      "cvss_source": "nvd@nist.gov"
+    },
+    "CVE-2020-1938": {
+      "epss": 0.9927,
+      "epss_percentile": 0.99938,
+      "epss_date": "2026-12-08",
+      "kev": true,
+      "kev_date_added": "2022-03-03",
+      "kev_ransomware": "Unknown",
+      "cvss": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cvss_severity": "CRITICAL",
+      "cvss_source": "nvd@nist.gov"
+    },
+    "CVE-2021-43798": {
+      "epss": 0.9723,
+      "epss_percentile": 0.99894,
+      "epss_date": "2026-12-08",
+      "kev": true,
+      "kev_date_added": "2025-10-09",
+      "kev_ransomware": "Unknown",
+      "cvss": 7.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "cvss_severity": "HIGH",
+      "cvss_source": "security-advisories@github.com"
+    },
+    "CVE-2024-23897": {
+      "epss": 0.99999,
+      "epss_percentile": 0.99995,
+      "epss_date": "2026-12-08",
+      "kev": true,
+      "kev_date_added": "2024-08-19",
+      "kev_ransomware": "Known",
+      "cvss": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cvss_severity": "CRITICAL",
+      "cvss_source": "nvd@nist.gov"
+    },
+    "CVE-2020-11022": {
+      "epss": 0.99215,
+      "epss_percentile": 0.99935,
+      "epss_date": "2026-12-08",
+      "kev": false,
+      "cvss": 6.9,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:L/A:N",
+      "cvss_severity": "MEDIUM",
+      "cvss_source": "security-advisories@github.com"
+    },
+    "CVE-2020-11023": {
+      "epss": 0.84887,
+      "epss_percentile": 0.99713,
+      "epss_date": "2026-12-08",
+      "kev": true,
+      "kev_date_added": "2025-01-23",
+      "kev_ransomware": "Unknown",
+      "cvss": 6.9,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:L/A:N",
+      "cvss_severity": "MEDIUM",
+      "cvss_source": "security-advisories@github.com"
+    },
+    "CVE-2018-13379": {
+      "epss": 0.99999,
+      "epss_percentile": 0.99994,
+      "epss_date": "2026-12-08",
+      "kev": true,
+      "kev_date_added": "2021-11-03",
+      "kev_ransomware": "Known",
+      "cvss": 9.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
+      "cvss_severity": "CRITICAL",
+      "cvss_source": "psirt@fortinet.com"
+    },
+    "CVE-2022-22965": {
+      "epss": 0.99638,
+      "epss_percentile": 0.99948,
+      "epss_date": "2026-12-08",
+      "kev": true,
+      "kev_date_added": "2022-04-04",
+      "kev_ransomware": "Unknown",
+      "cvss": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cvss_severity": "CRITICAL",
+      "cvss_source": "nvd@nist.gov"
+    },
+    "CVE-2021-23017": {
+      "epss": 0.53461,
+      "epss_percentile": 0.99016,
+      "epss_date": "2026-12-08",
+      "kev": false,
+      "cvss": 7.7,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:L",
+      "cvss_severity": "HIGH",
+      "cvss_source": "nvd@nist.gov"
+    },
+    "CVE-2024-6387": {
+      "epss": 0.99506,
+      "epss_percentile": 0.99944,
+      "epss_date": "2026-12-08",
+      "kev": false,
+      "cvss": 8.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cvss_severity": "HIGH",
+      "cvss_source": "secalert@redhat.com"
+    },
+    "CVE-2021-44228": {
+      "epss": 0.99999,
+      "epss_percentile": 1.0,
+      "epss_date": "2026-12-08",
+      "kev": true,
+      "kev_date_added": "2021-12-10",
+      "kev_ransomware": "Known",
+      "cvss": 10.0,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "cvss_severity": "CRITICAL",
+      "cvss_source": "nvd@nist.gov"
+    },
+    "CVE-2022-1388": {
+      "epss": 0.99954,
+      "epss_percentile": 0.99973,
+      "epss_date": "2026-12-08",
+      "kev": true,
+      "kev_date_added": "2022-05-10",
+      "kev_ransomware": "Known",
+      "cvss": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cvss_severity": "CRITICAL",
+      "cvss_source": "f5sirt@f5.com"
+    }
+  },
+  "kev_catalog_version": "2026.12.08"
+}

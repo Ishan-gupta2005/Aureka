@@ -1,0 +1,29 @@
+# dependencies / build
+node_modules/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+frontend/dist/
+
+# generated / local state
+data/live/
+data/active.json
+deck/render/
+deck/render2/
+deck/*.tmp
+dist/
+shots/
+
+# secrets & local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

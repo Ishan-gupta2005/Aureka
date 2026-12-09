@@ -1,0 +1,6532 @@
+{
+  "assets": [
+    {
+      "host": "nimbussfb.example",
+      "sources": [
+        "seed"
+      ],
+      "attribution": {
+        "confidence": 1.0,
+        "label": "owned",
+        "evidence": [
+          "subdomain of seed domain",
+          "certificate O='Nimbus Small Finance Bank Ltd'",
+          "certificate SAN shared with loans.nimbussfb.example",
+          "analytics ID GTM-NSFB01 matches organisation",
+          "favicon hash matches organisation"
+        ],
+        "features": {
+          "f_suffix": true,
+          "f_cert_org": true,
+          "f_cert_san": true,
+          "f_tracking": true,
+          "f_favicon": true,
+          "f_asn": false,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": false
+        },
+        "in_cmdb": true,
+        "shadow": false
+      },
+      "environment": {
+        "environment": "Production",
+        "confidence": 0.81,
+        "drivers": [
+          "loans",
+          "savings",
+          "bank"
+        ],
+        "non_prod_exposed": false
+      },
+      "technologies": [
+        {
+          "product": "akamai:cdn",
+          "category": "cdn/waf",
+          "version": null,
+          "evidence": [
+            "header:Server = 'AkamaiGHost'"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "product": "jquery:jquery",
+          "category": "js library",
+          "version": "1.12.4",
+          "evidence": [
+            "script = '/static/js/jquery-1.12.4.min.js'"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "product": "twbs:bootstrap",
+          "category": "js library",
+          "version": "4.6.0",
+          "evidence": [
+            "script = 'https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.min.js'"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "cves": [
+        {
+          "cve": "CVE-2020-11022",
+          "title": "jQuery htmlPrefilter XSS",
+          "product": "jquery:jquery",
+          "version": "1.12.4",
+          "cvss": 6.9,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:L/A:N",
+          "epss": 0.99215,
+          "epss_percentile": 0.99935,
+          "kev": false,
+          "kev_ransomware": null,
+          "applicability": 0.4,
+          "verdict": "likely",
+          "suppressed": false,
+          "reasoning": [
+            "Observed version 1.12.4 is inside the affected range",
+            "Technology detection confidence 0.85",
+            "Cannot verify externally (prior 0.5): Application passes untrusted HTML to jQuery DOM methods"
+          ]
+        },
+        {
+          "cve": "CVE-2020-11023",
+          "title": "jQuery <option> element XSS",
+          "product": "jquery:jquery",
+          "version": "1.12.4",
+          "cvss": 6.9,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:L/A:N",
+          "epss": 0.84887,
+          "epss_percentile": 0.99713,
+          "kev": true,
+          "kev_ransomware": "Unknown",
+          "applicability": 0.4,
+          "verdict": "likely",
+          "suppressed": false,
+          "reasoning": [
+            "Observed version 1.12.4 is inside the affected range",
+            "Technology detection confidence 0.85",
+            "Cannot verify externally (prior 0.5): Application passes untrusted HTML containing <option> to jQuery DOM methods"
+          ]
+        }
+      ],
+      "eol": [],
+      "criticality": "high",
+      "criticality_reason": "CMDB: public website",
+      "ip_info": [
+        {
+          "ip": "23.45.10.11",
+          "asn": 20940,
+          "as_org": "Akamai International B.V.",
+          "cloud": "akamai"
+        }
+      ],
+      "ports": [
+        80,
+        443
+      ],
+      "tls": {
+        "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+        "subject_o": "Nimbus Small Finance Bank Ltd",
+        "sans": [
+          "nimbussfb.example",
+          "www.nimbussfb.example",
+          "netbanking.nimbussfb.example",
+          "loans.nimbussfb.example"
+        ],
+        "not_after": "2027-03-14",
+        "protocols": [
+          "TLSv1.2",
+          "TLSv1.3"
+        ],
+        "self_signed": false
+      },
+      "dns": {
+        "A": [
+          "23.45.10.11"
+        ],
+        "MX": [
+          "nimbussfb-example.mail.protection.outlook.com"
+        ],
+        "NS": [
+          "ns-512.awsdns-00.net",
+          "ns-1024.awsdns-00.org"
+        ],
+        "TXT": [
+          "v=spf1 include:spf.protection.outlook.com include:sendgrid.net include:_spf.freshdesk.com -all",
+          "atlassian-domain-verification=Zx81",
+          "google-site-verification=abc123"
+        ]
+      },
+      "title": "Nimbus Small Finance Bank | Savings, FD, Loans",
+      "risk_max": 62,
+      "finding_count": 4
+    },
+    {
+      "host": "www.nimbussfb.example",
+      "sources": [
+        "ct_log"
+      ],
+      "attribution": {
+        "confidence": 1.0,
+        "label": "owned",
+        "evidence": [
+          "subdomain of seed domain",
+          "certificate O='Nimbus Small Finance Bank Ltd'",
+          "certificate SAN shared with loans.nimbussfb.example",
+          "analytics ID GTM-NSFB01 matches organisation",
+          "favicon hash matches organisation"
+        ],
+        "features": {
+          "f_suffix": true,
+          "f_cert_org": true,
+          "f_cert_san": true,
+          "f_tracking": true,
+          "f_favicon": true,
+          "f_asn": false,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": false
+        },
+        "in_cmdb": true,
+        "shadow": false
+      },
+      "environment": {
+        "environment": "Production",
+        "confidence": 0.85,
+        "drivers": [
+          "loans",
+          "savings",
+          "www"
+        ],
+        "non_prod_exposed": false
+      },
+      "technologies": [
+        {
+          "product": "akamai:cdn",
+          "category": "cdn/waf",
+          "version": null,
+          "evidence": [
+            "header:Server = 'AkamaiGHost'"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "product": "jquery:jquery",
+          "category": "js library",
+          "version": "1.12.4",
+          "evidence": [
+            "script = '/static/js/jquery-1.12.4.min.js'"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "cves": [
+        {
+          "cve": "CVE-2020-11022",
+          "title": "jQuery htmlPrefilter XSS",
+          "product": "jquery:jquery",
+          "version": "1.12.4",
+          "cvss": 6.9,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:L/A:N",
+          "epss": 0.99215,
+          "epss_percentile": 0.99935,
+          "kev": false,
+          "kev_ransomware": null,
+          "applicability": 0.4,
+          "verdict": "likely",
+          "suppressed": false,
+          "reasoning": [
+            "Observed version 1.12.4 is inside the affected range",
+            "Technology detection confidence 0.85",
+            "Cannot verify externally (prior 0.5): Application passes untrusted HTML to jQuery DOM methods"
+          ]
+        },
+        {
+          "cve": "CVE-2020-11023",
+          "title": "jQuery <option> element XSS",
+          "product": "jquery:jquery",
+          "version": "1.12.4",
+          "cvss": 6.9,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:L/A:N",
+          "epss": 0.84887,
+          "epss_percentile": 0.99713,
+          "kev": true,
+          "kev_ransomware": "Unknown",
+          "applicability": 0.4,
+          "verdict": "likely",
+          "suppressed": false,
+          "reasoning": [
+            "Observed version 1.12.4 is inside the affected range",
+            "Technology detection confidence 0.85",
+            "Cannot verify externally (prior 0.5): Application passes untrusted HTML containing <option> to jQuery DOM methods"
+          ]
+        }
+      ],
+      "eol": [],
+      "criticality": "high",
+      "criticality_reason": "CMDB: public website",
+      "ip_info": [
+        {
+          "ip": "23.45.10.11",
+          "asn": 20940,
+          "as_org": "Akamai International B.V.",
+          "cloud": "akamai"
+        }
+      ],
+      "ports": [
+        80,
+        443
+      ],
+      "tls": {
+        "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+        "subject_o": "Nimbus Small Finance Bank Ltd",
+        "sans": [
+          "nimbussfb.example",
+          "www.nimbussfb.example",
+          "netbanking.nimbussfb.example",
+          "loans.nimbussfb.example"
+        ],
+        "not_after": "2027-03-14",
+        "protocols": [
+          "TLSv1.2",
+          "TLSv1.3"
+        ],
+        "self_signed": false
+      },
+      "dns": {
+        "CNAME": "www.nimbussfb.example.edgekey.net",
+        "A": [
+          "23.45.10.11"
+        ]
+      },
+      "title": "Nimbus Small Finance Bank | Savings, FD, Loans",
+      "risk_max": 61,
+      "finding_count": 2
+    },
+    {
+      "host": "netbanking.nimbussfb.example",
+      "sources": [
+        "ct_log"
+      ],
+      "attribution": {
+        "confidence": 1.0,
+        "label": "owned",
+        "evidence": [
+          "subdomain of seed domain",
+          "certificate O='Nimbus Small Finance Bank Ltd'",
+          "certificate SAN shared with loans.nimbussfb.example",
+          "favicon hash matches organisation"
+        ],
+        "features": {
+          "f_suffix": true,
+          "f_cert_org": true,
+          "f_cert_san": true,
+          "f_tracking": false,
+          "f_favicon": true,
+          "f_asn": false,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": false
+        },
+        "in_cmdb": true,
+        "shadow": false
+      },
+      "environment": {
+        "environment": "Production",
+        "confidence": 0.96,
+        "drivers": [
+          "login",
+          "internet",
+          "banking"
+        ],
+        "non_prod_exposed": false
+      },
+      "technologies": [
+        {
+          "product": "akamai:cdn",
+          "category": "cdn/waf",
+          "version": null,
+          "evidence": [
+            "header:Server = 'AkamaiGHost'"
+          ],
+          "confidence": 0.9
+        },
+        {
+          "product": "f5:big-ip",
+          "category": "load balancer",
+          "version": null,
+          "evidence": [
+            "cookie = 'BIGipServerpool_netbanking'"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "product": "java:servlet_container",
+          "category": "language/runtime",
+          "version": null,
+          "evidence": [
+            "cookie = 'JSESSIONID'"
+          ],
+          "confidence": 0.6
+        }
+      ],
+      "cves": [
+        {
+          "cve": "CVE-2021-44228",
+          "title": "Log4Shell JNDI lookup RCE",
+          "product": "apache:log4j",
+          "version": null,
+          "cvss": 10.0,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+          "epss": 0.99999,
+          "epss_percentile": 1.0,
+          "kev": true,
+          "kev_ransomware": "Known",
+          "applicability": 0.12,
+          "verdict": "unlikely",
+          "suppressed": true,
+          "reasoning": [
+            "Candidate only because a Java stack was detected; no Log4j evidence at all",
+            "Cannot verify externally (prior 0.8): Log4j 2 actually on the classpath and logging attacker input"
+          ]
+        },
+        {
+          "cve": "CVE-2022-1388",
+          "title": "F5 BIG-IP iControl REST authentication bypass",
+          "product": "f5:big-ip",
+          "version": null,
+          "cvss": 9.8,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "epss": 0.99954,
+          "epss_percentile": 0.99973,
+          "kev": true,
+          "kev_ransomware": "Known",
+          "applicability": 0.06,
+          "verdict": "unlikely",
+          "suppressed": true,
+          "reasoning": [
+            "Product detected but version not observable",
+            "Technology detection confidence 0.85",
+            "Precondition NOT met: Only a BIG-IP persistence cookie seen; management interface NOT exposed"
+          ]
+        }
+      ],
+      "eol": [],
+      "criticality": "critical",
+      "criticality_reason": "CMDB: internet banking",
+      "ip_info": [
+        {
+          "ip": "23.45.10.12",
+          "asn": 20940,
+          "as_org": "Akamai International B.V.",
+          "cloud": "akamai"
+        }
+      ],
+      "ports": [
+        443
+      ],
+      "tls": {
+        "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+        "subject_o": "Nimbus Small Finance Bank Ltd",
+        "sans": [
+          "nimbussfb.example",
+          "www.nimbussfb.example",
+          "netbanking.nimbussfb.example",
+          "loans.nimbussfb.example"
+        ],
+        "not_after": "2027-03-14",
+        "protocols": [
+          "TLSv1.2",
+          "TLSv1.3"
+        ],
+        "self_signed": false
+      },
+      "dns": {
+        "CNAME": "netbanking.nimbussfb.example.edgekey.net",
+        "A": [
+          "23.45.10.12"
+        ]
+      },
+      "title": "Nimbus SFB Internet Banking - Login",
+      "risk_max": 89,
+      "finding_count": 4
+    },
+    {
+      "host": "api.nimbussfb.example",
+      "sources": [
+        "ct_log"
+      ],
+      "attribution": {
+        "confidence": 0.99,
+        "label": "owned",
+        "evidence": [
+          "subdomain of seed domain",
+          "certificate O='Nimbus Small Finance Bank Ltd'",
+          "matches CloudSecure cloud inventory (inside-out)"
+        ],
+        "features": {
+          "f_suffix": true,
+          "f_cert_org": true,
+          "f_cert_san": false,
+          "f_tracking": false,
+          "f_favicon": false,
+          "f_asn": false,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": true
+        },
+        "in_cmdb": true,
+        "shadow": false
+      },
+      "environment": {
+        "environment": "Production",
+        "confidence": 0.75,
+        "drivers": [
+          "kong",
+          "bearer",
+          "api"
+        ],
+        "non_prod_exposed": false
+      },
+      "technologies": [
+        {
+          "product": "kong:gateway",
+          "category": "api gateway",
+          "version": "3.4.2",
+          "evidence": [
+            "header:Via = 'kong/3.4.2'"
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "cves": [],
+      "eol": [],
+      "criticality": "critical",
+      "criticality_reason": "CMDB: open banking / mobile API",
+      "ip_info": [
+        {
+          "ip": "13.200.10.45",
+          "asn": 16509,
+          "as_org": "AMAZON-02",
+          "cloud": "aws",
+          "region": "ap-south-1"
+        }
+      ],
+      "ports": [
+        443
+      ],
+      "tls": {
+        "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+        "subject_o": "Nimbus Small Finance Bank Ltd",
+        "sans": [
+          "api.nimbussfb.example"
+        ],
+        "not_after": "2027-01-20",
+        "protocols": [
+          "TLSv1.2",
+          "TLSv1.3"
+        ],
+        "self_signed": false
+      },
+      "dns": {
+        "A": [
+          "13.200.10.45"
+        ]
+      },
+      "title": "",
+      "risk_max": 63,
+      "finding_count": 1
+    },
+    {
+      "host": "api-uat.nimbussfb.example",
+      "sources": [
+        "ct_log",
+        "cloud_inventory"
+      ],
+      "attribution": {
+        "confidence": 0.94,
+        "label": "owned",
+        "evidence": [
+          "subdomain of seed domain",
+          "matches CloudSecure cloud inventory (inside-out)"
+        ],
+        "features": {
+          "f_suffix": true,
+          "f_cert_org": false,
+          "f_cert_san": false,
+          "f_tracking": false,
+          "f_favicon": false,
+          "f_asn": false,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": true
+        },
+        "in_cmdb": false,
+        "shadow": true
+      },
+      "environment": {
+        "environment": "UAT",
+        "confidence": 0.87,
+        "drivers": [
+          "uat",
+          "swagger",
+          "letsencrypt"
+        ],
+        "non_prod_exposed": true
+      },
+      "technologies": [
+        {
+          "product": "vmware:spring_boot",
+          "category": "framework",
+          "version": "2.6.3",
+          "evidence": [
+            "body = 'Whitelabel Error Page'",
+            "body = 'springdoc'",
+            "/actuator/info reports spring-boot 2.6.3"
+          ],
+          "confidence": 1.0
+        },
+        {
+          "product": "f5:nginx",
+          "category": "web server",
+          "version": "1.18.0",
+          "evidence": [
+            "header:Server = 'nginx/1.18.0'"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "product": "vmware:spring_framework",
+          "category": "framework",
+          "version": "5.3.15",
+          "evidence": [
+            "/actuator/info reports spring-framework 5.3.15"
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "cves": [
+        {
+          "cve": "CVE-2022-22965",
+          "title": "Spring4Shell data-binding RCE",
+          "product": "vmware:spring_framework",
+          "version": "5.3.15",
+          "cvss": 9.8,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "epss": 0.99638,
+          "epss_percentile": 0.99948,
+          "kev": true,
+          "kev_ransomware": "Unknown",
+          "applicability": 0.43,
+          "verdict": "likely",
+          "suppressed": false,
+          "reasoning": [
+            "Observed version 5.3.15 is inside the affected range",
+            "Technology detection confidence 0.95",
+            "Cannot verify externally (prior 0.6): Deployed as a WAR on Apache Tomcat (not executable JAR)",
+            "Cannot verify externally (prior 0.8): Running on JDK 9+"
+          ]
+        },
+        {
+          "cve": "CVE-2021-23017",
+          "title": "nginx resolver off-by-one",
+          "product": "f5:nginx",
+          "version": "1.18.0",
+          "cvss": 7.7,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:L",
+          "epss": 0.53461,
+          "epss_percentile": 0.99016,
+          "kev": false,
+          "kev_ransomware": null,
+          "applicability": 0.23,
+          "verdict": "possible",
+          "suppressed": false,
+          "reasoning": [
+            "Observed version 1.18.0 is inside the affected range",
+            "Technology detection confidence 0.95",
+            "Cannot verify externally (prior 0.25): 'resolver' directive configured and attacker can spoof DNS responses"
+          ]
+        }
+      ],
+      "eol": [],
+      "criticality": "critical",
+      "criticality_reason": "inherited from production twin api.nimbussfb.example",
+      "ip_info": [
+        {
+          "ip": "13.200.10.21",
+          "asn": 16509,
+          "as_org": "AMAZON-02",
+          "cloud": "aws",
+          "region": "ap-south-1"
+        }
+      ],
+      "ports": [
+        443,
+        8080
+      ],
+      "tls": {
+        "issuer": "R11 (Let's Encrypt)",
+        "subject_o": null,
+        "sans": [
+          "api-uat.nimbussfb.example"
+        ],
+        "not_after": "2026-12-30",
+        "protocols": [
+          "TLSv1.2",
+          "TLSv1.3"
+        ],
+        "self_signed": false
+      },
+      "dns": {
+        "A": [
+          "13.200.10.21"
+        ]
+      },
+      "title": "Swagger UI",
+      "risk_max": 86,
+      "finding_count": 7
+    },
+    {
+      "host": "uat-netbanking.nimbussfb.example",
+      "sources": [
+        "ct_log"
+      ],
+      "attribution": {
+        "confidence": 1.0,
+        "label": "owned",
+        "evidence": [
+          "subdomain of seed domain",
+          "certificate O='Nimbus Small Finance Bank Ltd'",
+          "favicon hash matches organisation",
+          "hosted in organisation ASN"
+        ],
+        "features": {
+          "f_suffix": true,
+          "f_cert_org": true,
+          "f_cert_san": false,
+          "f_tracking": false,
+          "f_favicon": true,
+          "f_asn": true,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": false
+        },
+        "in_cmdb": false,
+        "shadow": true
+      },
+      "environment": {
+        "environment": "UAT",
+        "confidence": 0.9,
+        "drivers": [
+          "uat",
+          "internalca",
+          "tomcat"
+        ],
+        "non_prod_exposed": true
+      },
+      "technologies": [
+        {
+          "product": "apache:tomcat",
+          "category": "app server",
+          "version": "9.0.30",
+          "evidence": [
+            "header:Server = 'Apache-Coyote/1.1'",
+            "body = 'Apache Tomcat/9.0.30'"
+          ],
+          "confidence": 0.97
+        },
+        {
+          "product": "java:servlet_container",
+          "category": "language/runtime",
+          "version": null,
+          "evidence": [
+            "cookie = 'JSESSIONID'"
+          ],
+          "confidence": 0.6
+        }
+      ],
+      "cves": [
+        {
+          "cve": "CVE-2020-1938",
+          "title": "Apache Tomcat AJP 'Ghostcat' file read/inclusion",
+          "product": "apache:tomcat",
+          "version": "9.0.30",
+          "cvss": 9.8,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "epss": 0.9927,
+          "epss_percentile": 0.99938,
+          "kev": true,
+          "kev_ransomware": "Unknown",
+          "applicability": 0.92,
+          "verdict": "applies",
+          "suppressed": false,
+          "reasoning": [
+            "Observed version 9.0.30 is inside the affected range",
+            "Technology detection confidence 0.97",
+            "Precondition met: TCP 8009 (AJP) observed open in passive internet-scan data"
+          ]
+        },
+        {
+          "cve": "CVE-2021-44228",
+          "title": "Log4Shell JNDI lookup RCE",
+          "product": "apache:log4j",
+          "version": null,
+          "cvss": 10.0,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+          "epss": 0.99999,
+          "epss_percentile": 1.0,
+          "kev": true,
+          "kev_ransomware": "Known",
+          "applicability": 0.12,
+          "verdict": "unlikely",
+          "suppressed": true,
+          "reasoning": [
+            "Candidate only because a Java stack was detected; no Log4j evidence at all",
+            "Cannot verify externally (prior 0.8): Log4j 2 actually on the classpath and logging attacker input"
+          ]
+        }
+      ],
+      "eol": [],
+      "criticality": "critical",
+      "criticality_reason": "inherited from production twin netbanking.nimbussfb.example",
+      "ip_info": [
+        {
+          "ip": "203.0.113.25",
+          "asn": 64512,
+          "as_org": "NIMBUS-SFB-DC (demo)",
+          "cloud": "on-prem"
+        }
+      ],
+      "ports": [
+        443,
+        8009,
+        8443
+      ],
+      "tls": {
+        "issuer": "Nimbus Internal CA",
+        "subject_o": "Nimbus Small Finance Bank Ltd",
+        "sans": [
+          "uat-netbanking.nimbussfb.example"
+        ],
+        "not_after": "2025-08-01",
+        "protocols": [
+          "TLSv1.2",
+          "TLSv1.3"
+        ],
+        "self_signed": true
+      },
+      "dns": {
+        "A": [
+          "10.20.30.40",
+          "203.0.113.25"
+        ]
+      },
+      "title": "UAT - Nimbus Internet Banking",
+      "risk_max": 94,
+      "finding_count": 3
+    },
+    {
+      "host": "loans.nimbussfb.example",
+      "sources": [
+        "ct_log"
+      ],
+      "attribution": {
+        "confidence": 1.0,
+        "label": "owned",
+        "evidence": [
+          "subdomain of seed domain",
+          "certificate O='Nimbus Small Finance Bank Ltd'",
+          "certificate SAN shared with dev-loans.nimbussfb.example",
+          "analytics ID GTM-NSFB01 matches organisation",
+          "favicon hash matches organisation",
+          "matches CloudSecure cloud inventory (inside-out)"
+        ],
+        "features": {
+          "f_suffix": true,
+          "f_cert_org": true,
+          "f_cert_san": true,
+          "f_tracking": true,
+          "f_favicon": true,
+          "f_asn": false,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": true
+        },
+        "in_cmdb": true,
+        "shadow": false
+      },
+      "environment": {
+        "environment": "Production",
+        "confidence": 0.89,
+        "drivers": [
+          "loans",
+          "apply",
+          "online"
+        ],
+        "non_prod_exposed": false
+      },
+      "technologies": [
+        {
+          "product": "vercel:next.js",
+          "category": "framework",
+          "version": null,
+          "evidence": [
+            "header:X-Powered-By = 'Next.js'"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "product": "f5:nginx",
+          "category": "web server",
+          "version": null,
+          "evidence": [
+            "header:Server = 'nginx'"
+          ],
+          "confidence": 0.75
+        }
+      ],
+      "cves": [
+        {
+          "cve": "CVE-2021-23017",
+          "title": "nginx resolver off-by-one",
+          "product": "f5:nginx",
+          "version": null,
+          "cvss": 7.7,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:L",
+          "epss": 0.53461,
+          "epss_percentile": 0.99016,
+          "kev": false,
+          "kev_ransomware": null,
+          "applicability": 0.07,
+          "verdict": "unlikely",
+          "suppressed": true,
+          "reasoning": [
+            "Product detected but version not observable \u2014 cannot confirm affected range",
+            "Technology detection confidence 0.75",
+            "Cannot verify externally (prior 0.25): 'resolver' directive configured and attacker can spoof DNS responses"
+          ]
+        }
+      ],
+      "eol": [],
+      "criticality": "high",
+      "criticality_reason": "CMDB: loan origination",
+      "ip_info": [
+        {
+          "ip": "13.200.11.9",
+          "asn": 16509,
+          "as_org": "AMAZON-02",
+          "cloud": "aws",
+          "region": "ap-south-1"
+        }
+      ],
+      "ports": [
+        443
+      ],
+      "tls": {
+        "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+        "subject_o": "Nimbus Small Finance Bank Ltd",
+        "sans": [
+          "nimbussfb.example",
+          "www.nimbussfb.example",
+          "netbanking.nimbussfb.example",
+          "loans.nimbussfb.example",
+          "dev-loans.nimbussfb.example"
+        ],
+        "not_after": "2027-03-14",
+        "protocols": [
+          "TLSv1.2",
+          "TLSv1.3"
+        ],
+        "self_signed": false
+      },
+      "dns": {
+        "CNAME": "loans-prod-123.ap-south-1.elb.amazonaws.com",
+        "A": [
+          "13.200.11.9"
+        ]
+      },
+      "title": "Nimbus Loans - Apply Online",
+      "risk_max": 0,
+      "finding_count": 0
+    },
+    {
+      "host": "dev-loans.nimbussfb.example",
+      "sources": [
+        "ct_log"
+      ],
+      "attribution": {
+        "confidence": 1.0,
+        "label": "owned",
+        "evidence": [
+          "subdomain of seed domain",
+          "certificate O='Nimbus Small Finance Bank Ltd'",
+          "certificate SAN shared with loans.nimbussfb.example",
+          "analytics ID GTM-NSFB01 matches organisation",
+          "favicon hash matches organisation"
+        ],
+        "features": {
+          "f_suffix": true,
+          "f_cert_org": true,
+          "f_cert_san": true,
+          "f_tracking": true,
+          "f_favicon": true,
+          "f_asn": false,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": false
+        },
+        "in_cmdb": false,
+        "shadow": true
+      },
+      "environment": {
+        "environment": "Development",
+        "confidence": 0.95,
+        "drivers": [
+          "dev",
+          "debug",
+          "true"
+        ],
+        "non_prod_exposed": true
+      },
+      "technologies": [
+        {
+          "product": "apache:http_server",
+          "category": "web server",
+          "version": "2.4.49",
+          "evidence": [
+            "header:Server = 'Apache/2.4.49 (Unix)'"
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "cves": [
+        {
+          "cve": "CVE-2021-41773",
+          "title": "Apache HTTP Server path traversal / RCE",
+          "product": "apache:http_server",
+          "version": "2.4.49",
+          "cvss": 9.8,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "epss": 0.99992,
+          "epss_percentile": 0.99985,
+          "kev": true,
+          "kev_ransomware": "Known",
+          "applicability": 0.72,
+          "verdict": "applies",
+          "suppressed": false,
+          "reasoning": [
+            "Observed version 2.4.49 is inside the affected range",
+            "Technology detection confidence 0.95",
+            "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'"
+          ]
+        },
+        {
+          "cve": "CVE-2021-42013",
+          "title": "Apache HTTP Server path traversal / RCE (incomplete fix of CVE-2021-41773)",
+          "product": "apache:http_server",
+          "version": "2.4.49",
+          "cvss": 9.8,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "epss": 0.99964,
+          "epss_percentile": 0.99975,
+          "kev": true,
+          "kev_ransomware": "Known",
+          "applicability": 0.72,
+          "verdict": "applies",
+          "suppressed": false,
+          "reasoning": [
+            "Observed version 2.4.49 is inside the affected range",
+            "Technology detection confidence 0.95",
+            "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'"
+          ]
+        }
+      ],
+      "eol": [],
+      "criticality": "high",
+      "criticality_reason": "inherited from production twin loans.nimbussfb.example",
+      "ip_info": [
+        {
+          "ip": "13.200.11.77",
+          "asn": 16509,
+          "as_org": "AMAZON-02",
+          "cloud": "aws",
+          "region": "ap-south-1"
+        }
+      ],
+      "ports": [
+        80,
+        443
+      ],
+      "tls": {
+        "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+        "subject_o": "Nimbus Small Finance Bank Ltd",
+        "sans": [
+          "nimbussfb.example",
+          "www.nimbussfb.example",
+          "netbanking.nimbussfb.example",
+          "loans.nimbussfb.example",
+          "dev-loans.nimbussfb.example"
+        ],
+        "not_after": "2027-03-14",
+        "protocols": [
+          "TLSv1.2",
+          "TLSv1.3"
+        ],
+        "self_signed": false
+      },
+      "dns": {
+        "A": [
+          "13.200.11.77"
+        ]
+      },
+      "title": "Loans - DEV build #482",
+      "risk_max": 85,
+      "finding_count": 3
+    },
+    {
+      "host": "kyc.nimbussfb.example",
+      "sources": [
+        "ct_log"
+      ],
+      "attribution": {
+        "confidence": 0.88,
+        "label": "owned",
+        "evidence": [
+          "subdomain of seed domain",
+          "favicon hash matches organisation"
+        ],
+        "features": {
+          "f_suffix": true,
+          "f_cert_org": false,
+          "f_cert_san": false,
+          "f_tracking": false,
+          "f_favicon": true,
+          "f_asn": false,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": false
+        },
+        "in_cmdb": true,
+        "shadow": false
+      },
+      "environment": {
+        "environment": "Production",
+        "confidence": 0.89,
+        "drivers": [
+          "kyc",
+          "video",
+          "cloudflare"
+        ],
+        "non_prod_exposed": false
+      },
+      "technologies": [
+        {
+          "product": "cloudflare:cdn",
+          "category": "cdn/waf",
+          "version": null,
+          "evidence": [
+            "header:Server = 'cloudflare'"
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "cves": [],
+      "eol": [],
+      "criticality": "critical",
+      "criticality_reason": "CMDB: video KYC",
+      "ip_info": [
+        {
+          "ip": "104.18.2.3",
+          "asn": 13335,
+          "as_org": "CLOUDFLARE",
+          "cloud": "cloudflare"
+        }
+      ],
+      "ports": [
+        443
+      ],
+      "tls": {
+        "issuer": "Cloudflare Inc ECC CA-3",
+        "subject_o": null,
+        "sans": [
+          "kyc.nimbussfb.example"
+        ],
+        "not_after": "2027-03-14",
+        "protocols": [
+          "TLSv1.2",
+          "TLSv1.3"
+        ],
+        "self_signed": false
+      },
+      "dns": {
+        "CNAME": "nimbussfb.vkyc-partner.example"
+      },
+      "title": "Video KYC - Nimbus SFB",
+      "risk_max": 65,
+      "finding_count": 2
+    },
+    {
+      "host": "vpn.nimbussfb.example",
+      "sources": [
+        "ct_log"
+      ],
+      "attribution": {
+        "confidence": 0.92,
+        "label": "owned",
+        "evidence": [
+          "subdomain of seed domain",
+          "hosted in organisation ASN"
+        ],
+        "features": {
+          "f_suffix": true,
+          "f_cert_org": false,
+          "f_cert_san": false,
+          "f_tracking": false,
+          "f_favicon": false,
+          "f_asn": true,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": false
+        },
+        "in_cmdb": true,
+        "shadow": false
+      },
+      "environment": {
+        "environment": "Production",
+        "confidence": 0.96,
+        "drivers": [
+          "login",
+          "vpn",
+          "remote"
+        ],
+        "non_prod_exposed": false
+      },
+      "technologies": [
+        {
+          "product": "fortinet:fortios",
+          "category": "vpn",
+          "version": null,
+          "evidence": [
+            "cookie = 'SVPNCOOKIE'",
+            "body = '/remote/login'"
+          ],
+          "confidence": 0.97
+        }
+      ],
+      "cves": [
+        {
+          "cve": "CVE-2018-13379",
+          "title": "FortiOS SSL-VPN path traversal (credential disclosure)",
+          "product": "fortinet:fortios",
+          "version": null,
+          "cvss": 9.1,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
+          "epss": 0.99999,
+          "epss_percentile": 0.99994,
+          "kev": true,
+          "kev_ransomware": "Known",
+          "applicability": 0.34,
+          "verdict": "possible",
+          "suppressed": false,
+          "reasoning": [
+            "Product detected but version not observable \u2014 cannot confirm affected range",
+            "Technology detection confidence 0.97",
+            "Precondition met: SSL-VPN login portal (/remote/login) is internet-facing"
+          ]
+        }
+      ],
+      "eol": [],
+      "criticality": "critical",
+      "criticality_reason": "CMDB: remote access",
+      "ip_info": [
+        {
+          "ip": "203.0.113.10",
+          "asn": 64512,
+          "as_org": "NIMBUS-SFB-DC (demo)",
+          "cloud": "on-prem"
+        }
+      ],
+      "ports": [
+        443,
+        10443
+      ],
+      "tls": {
+        "issuer": "Fortinet CA",
+        "subject_o": null,
+        "sans": [
+          "vpn.nimbussfb.example"
+        ],
+        "not_after": "2027-06-01",
+        "protocols": [
+          "TLSv1.2",
+          "TLSv1.3"
+        ],
+        "self_signed": true
+      },
+      "dns": {
+        "A": [
+          "203.0.113.10"
+        ]
+      },
+      "title": "Please Login",
+      "risk_max": 68,
+      "finding_count": 2
+    },
+    {
+      "host": "mail.nimbussfb.example",
+      "sources": [
+        "dns"
+      ],
+      "attribution": {
+        "confidence": 0.69,
+        "label": "likely_owned",
+        "evidence": [
+          "subdomain of seed domain"
+        ],
+        "features": {
+          "f_suffix": true,
+          "f_cert_org": false,
+          "f_cert_san": false,
+          "f_tracking": false,
+          "f_favicon": false,
+          "f_asn": false,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": false
+        },
+        "in_cmdb": true,
+        "shadow": false
+      },
+      "environment": {
+        "environment": "Production",
+        "confidence": 0.63,
+        "drivers": [
+          "mail"
+        ],
+        "non_prod_exposed": false
+      },
+      "technologies": [],
+      "cves": [],
+      "eol": [],
+      "criticality": "medium",
+      "criticality_reason": "CMDB: email",
+      "ip_info": [],
+      "ports": [],
+      "tls": null,
+      "dns": {
+        "CNAME": "outlook.office365.com"
+      },
+      "title": null,
+      "risk_max": 0,
+      "finding_count": 0
+    },
+    {
+      "host": "careers.nimbussfb.example",
+      "sources": [
+        "ct_log"
+      ],
+      "attribution": {
+        "confidence": 0.69,
+        "label": "likely_owned",
+        "evidence": [
+          "subdomain of seed domain"
+        ],
+        "features": {
+          "f_suffix": true,
+          "f_cert_org": false,
+          "f_cert_san": false,
+          "f_tracking": false,
+          "f_favicon": false,
+          "f_asn": false,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": false
+        },
+        "in_cmdb": true,
+        "shadow": false
+      },
+      "environment": {
+        "environment": "Production",
+        "confidence": 0.69,
+        "drivers": [
+          "careers"
+        ],
+        "non_prod_exposed": false
+      },
+      "technologies": [],
+      "cves": [],
+      "eol": [],
+      "criticality": "low",
+      "criticality_reason": "CMDB: careers",
+      "ip_info": [
+        {
+          "ip": "13.126.1.1",
+          "asn": 16509,
+          "as_org": "AMAZON-02",
+          "cloud": "aws",
+          "region": "ap-south-1"
+        }
+      ],
+      "ports": [
+        443
+      ],
+      "tls": {
+        "issuer": "Amazon RSA 2048 M02",
+        "subject_o": null,
+        "sans": [
+          "*.darwinbox.in"
+        ],
+        "not_after": "2027-03-14",
+        "protocols": [
+          "TLSv1.2",
+          "TLSv1.3"
+        ],
+        "self_signed": false
+      },
+      "dns": {
+        "CNAME": "nimbussfb.darwinbox.in"
+      },
+      "title": "Careers at Nimbus SFB",
+      "risk_max": 0,
+      "finding_count": 0
+    },
+    {
+      "host": "support.nimbussfb.example",
+      "sources": [
+        "ct_log"
+      ],
+      "attribution": {
+        "confidence": 0.69,
+        "label": "likely_owned",
+        "evidence": [
+          "subdomain of seed domain"
+        ],
+        "features": {
+          "f_suffix": true,
+          "f_cert_org": false,
+          "f_cert_san": false,
+          "f_tracking": false,
+          "f_favicon": false,
+          "f_asn": false,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": false
+        },
+        "in_cmdb": true,
+        "shadow": false
+      },
+      "environment": {
+        "environment": "Production",
+        "confidence": 0.69,
+        "drivers": [
+          "support"
+        ],
+        "non_prod_exposed": false
+      },
+      "technologies": [
+        {
+          "product": "freshworks:freshdesk",
+          "category": "saas",
+          "version": null,
+          "evidence": [
+            "cname = 'nimbussfb.freshdesk.com'"
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "cves": [],
+      "eol": [],
+      "criticality": "medium",
+      "criticality_reason": "CMDB: helpdesk",
+      "ip_info": [
+        {
+          "ip": "52.66.1.1",
+          "asn": 16509,
+          "as_org": "AMAZON-02",
+          "cloud": "aws",
+          "region": "ap-south-1"
+        }
+      ],
+      "ports": [
+        443
+      ],
+      "tls": {
+        "issuer": "Amazon RSA 2048 M01",
+        "subject_o": null,
+        "sans": [
+          "*.freshdesk.com"
+        ],
+        "not_after": "2027-03-14",
+        "protocols": [
+          "TLSv1.2",
+          "TLSv1.3"
+        ],
+        "self_signed": false
+      },
+      "dns": {
+        "CNAME": "nimbussfb.freshdesk.com"
+      },
+      "title": "Nimbus SFB Support",
+      "risk_max": 0,
+      "finding_count": 0
+    },
+    {
+      "host": "status.nimbussfb.example",
+      "sources": [
+        "ct_log"
+      ],
+      "attribution": {
+        "confidence": 0.69,
+        "label": "likely_owned",
+        "evidence": [
+          "subdomain of seed domain"
+        ],
+        "features": {
+          "f_suffix": true,
+          "f_cert_org": false,
+          "f_cert_san": false,
+          "f_tracking": false,
+          "f_favicon": false,
+          "f_asn": false,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": false
+        },
+        "in_cmdb": true,
+        "shadow": false
+      },
+      "environment": {
+        "environment": "Production",
+        "confidence": 0.69,
+        "drivers": [
+          "status"
+        ],
+        "non_prod_exposed": false
+      },
+      "technologies": [
+        {
+          "product": "atlassian:statuspage",
+          "category": "saas",
+          "version": null,
+          "evidence": [
+            "cname = 'nimbussfb.statuspage.io'"
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "cves": [],
+      "eol": [],
+      "criticality": "low",
+      "criticality_reason": "CMDB: status page",
+      "ip_info": [],
+      "ports": [
+        443
+      ],
+      "tls": {
+        "issuer": "Amazon RSA 2048 M03",
+        "subject_o": null,
+        "sans": [
+          "*.statuspage.io"
+        ],
+        "not_after": "2027-03-14",
+        "protocols": [
+          "TLSv1.2",
+          "TLSv1.3"
+        ],
+        "self_signed": false
+      },
+      "dns": {
+        "CNAME": "nimbussfb.statuspage.io"
+      },
+      "title": "Nimbus SFB Status",
+      "risk_max": 0,
+      "finding_count": 0
+    },
+    {
+      "host": "assets.nimbussfb.example",
+      "sources": [
+        "ct_log"
+      ],
+      "attribution": {
+        "confidence": 0.94,
+        "label": "owned",
+        "evidence": [
+          "subdomain of seed domain",
+          "matches CloudSecure cloud inventory (inside-out)"
+        ],
+        "features": {
+          "f_suffix": true,
+          "f_cert_org": false,
+          "f_cert_san": false,
+          "f_tracking": false,
+          "f_favicon": false,
+          "f_asn": false,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": true
+        },
+        "in_cmdb": true,
+        "shadow": false
+      },
+      "environment": {
+        "environment": "Production",
+        "confidence": 0.63,
+        "drivers": [
+          "assets"
+        ],
+        "non_prod_exposed": false
+      },
+      "technologies": [
+        {
+          "product": "amazon:s3",
+          "category": "cloud storage",
+          "version": null,
+          "evidence": [
+            "header:Server = 'AmazonS3'"
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "cves": [],
+      "eol": [],
+      "criticality": "medium",
+      "criticality_reason": "CMDB: static assets",
+      "ip_info": [
+        {
+          "ip": "52.219.1.1",
+          "asn": 16509,
+          "as_org": "AMAZON-02",
+          "cloud": "aws",
+          "region": "ap-south-1"
+        }
+      ],
+      "ports": [
+        443
+      ],
+      "tls": null,
+      "dns": {
+        "CNAME": "nimbus-static-assets.s3.ap-south-1.amazonaws.com"
+      },
+      "title": "",
+      "risk_max": 0,
+      "finding_count": 0
+    },
+    {
+      "host": "promo-diwali.nimbussfb.example",
+      "sources": [
+        "ct_log",
+        "passive_dns"
+      ],
+      "attribution": {
+        "confidence": 0.69,
+        "label": "likely_owned",
+        "evidence": [
+          "subdomain of seed domain"
+        ],
+        "features": {
+          "f_suffix": true,
+          "f_cert_org": false,
+          "f_cert_san": false,
+          "f_tracking": false,
+          "f_favicon": false,
+          "f_asn": false,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": false
+        },
+        "in_cmdb": false,
+        "shadow": true
+      },
+      "environment": {
+        "environment": "Production",
+        "confidence": 0.69,
+        "drivers": [
+          "diwali",
+          "promo"
+        ],
+        "non_prod_exposed": false
+      },
+      "technologies": [
+        {
+          "product": "amazon:s3",
+          "category": "cloud storage",
+          "version": null,
+          "evidence": [
+            "header:Server = 'AmazonS3'"
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "cves": [],
+      "eol": [],
+      "criticality": "medium",
+      "criticality_reason": "not in CMDB; default",
+      "ip_info": [
+        {
+          "ip": "52.219.2.2",
+          "asn": 16509,
+          "as_org": "AMAZON-02",
+          "cloud": "aws",
+          "region": "ap-south-1"
+        }
+      ],
+      "ports": [
+        80
+      ],
+      "tls": null,
+      "dns": {
+        "CNAME": "nimbus-diwali-2025.s3-website.ap-south-1.amazonaws.com"
+      },
+      "title": "",
+      "risk_max": 73,
+      "finding_count": 1
+    },
+    {
+      "host": "grafana.nimbussfb.example",
+      "sources": [
+        "ct_log"
+      ],
+      "attribution": {
+        "confidence": 0.69,
+        "label": "likely_owned",
+        "evidence": [
+          "subdomain of seed domain"
+        ],
+        "features": {
+          "f_suffix": true,
+          "f_cert_org": false,
+          "f_cert_san": false,
+          "f_tracking": false,
+          "f_favicon": false,
+          "f_asn": false,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": false
+        },
+        "in_cmdb": false,
+        "shadow": true
+      },
+      "environment": {
+        "environment": "Production",
+        "confidence": 0.77,
+        "drivers": [
+          "login",
+          "grafana",
+          "letsencrypt"
+        ],
+        "non_prod_exposed": false
+      },
+      "technologies": [
+        {
+          "product": "grafana:grafana",
+          "category": "admin interface",
+          "version": "8.3.0",
+          "evidence": [
+            "cookie = 'grafana_session'",
+            "body = '\"version\":\"8.3.0\"'"
+          ],
+          "confidence": 0.97
+        }
+      ],
+      "cves": [
+        {
+          "cve": "CVE-2021-43798",
+          "title": "Grafana plugin path traversal (arbitrary file read)",
+          "product": "grafana:grafana",
+          "version": "8.3.0",
+          "cvss": 7.5,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+          "epss": 0.9723,
+          "epss_percentile": 0.99894,
+          "kev": true,
+          "kev_ransomware": "Unknown",
+          "applicability": 0.92,
+          "verdict": "applies",
+          "suppressed": false,
+          "reasoning": [
+            "Observed version 8.3.0 is inside the affected range",
+            "Technology detection confidence 0.97"
+          ]
+        }
+      ],
+      "eol": [],
+      "criticality": "high",
+      "criticality_reason": "not in CMDB; exposes a login surface",
+      "ip_info": [
+        {
+          "ip": "13.200.12.5",
+          "asn": 16509,
+          "as_org": "AMAZON-02",
+          "cloud": "aws",
+          "region": "ap-south-1"
+        }
+      ],
+      "ports": [
+        443,
+        3000
+      ],
+      "tls": {
+        "issuer": "R11 (Let's Encrypt)",
+        "subject_o": null,
+        "sans": [
+          "grafana.nimbussfb.example"
+        ],
+        "not_after": "2027-03-14",
+        "protocols": [
+          "TLSv1.2",
+          "TLSv1.3"
+        ],
+        "self_signed": false
+      },
+      "dns": {
+        "A": [
+          "13.200.12.5"
+        ]
+      },
+      "title": "Grafana",
+      "risk_max": 85,
+      "finding_count": 2
+    },
+    {
+      "host": "jenkins-qa.nimbussfb.example",
+      "sources": [
+        "ct_log"
+      ],
+      "attribution": {
+        "confidence": 0.99,
+        "label": "owned",
+        "evidence": [
+          "subdomain of seed domain",
+          "certificate O='Nimbus Small Finance Bank Ltd'",
+          "hosted in organisation ASN"
+        ],
+        "features": {
+          "f_suffix": true,
+          "f_cert_org": true,
+          "f_cert_san": false,
+          "f_tracking": false,
+          "f_favicon": false,
+          "f_asn": true,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": false
+        },
+        "in_cmdb": false,
+        "shadow": true
+      },
+      "environment": {
+        "environment": "QA",
+        "confidence": 0.66,
+        "drivers": [
+          "qa",
+          "jenkins",
+          "selfsigned"
+        ],
+        "non_prod_exposed": true
+      },
+      "technologies": [
+        {
+          "product": "jenkins:jenkins",
+          "category": "ci/cd",
+          "version": "2.441",
+          "evidence": [
+            "header:X-Jenkins = '2.441'"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "product": "java:servlet_container",
+          "category": "language/runtime",
+          "version": null,
+          "evidence": [
+            "cookie = 'JSESSIONID.4f3a'"
+          ],
+          "confidence": 0.6
+        }
+      ],
+      "cves": [
+        {
+          "cve": "CVE-2024-23897",
+          "title": "Jenkins CLI arbitrary file read",
+          "product": "jenkins:jenkins",
+          "version": "2.441",
+          "cvss": 9.8,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "epss": 0.99999,
+          "epss_percentile": 0.99995,
+          "kev": true,
+          "kev_ransomware": "Known",
+          "applicability": 0.9,
+          "verdict": "applies",
+          "suppressed": false,
+          "reasoning": [
+            "Observed version 2.441 is inside the affected range",
+            "Technology detection confidence 0.95"
+          ]
+        },
+        {
+          "cve": "CVE-2021-44228",
+          "title": "Log4Shell JNDI lookup RCE",
+          "product": "apache:log4j",
+          "version": null,
+          "cvss": 10.0,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+          "epss": 0.99999,
+          "epss_percentile": 1.0,
+          "kev": true,
+          "kev_ransomware": "Known",
+          "applicability": 0.12,
+          "verdict": "unlikely",
+          "suppressed": true,
+          "reasoning": [
+            "Candidate only because a Java stack was detected; no Log4j evidence at all",
+            "Cannot verify externally (prior 0.8): Log4j 2 actually on the classpath and logging attacker input"
+          ]
+        }
+      ],
+      "eol": [],
+      "criticality": "high",
+      "criticality_reason": "not in CMDB; exposes a login surface",
+      "ip_info": [
+        {
+          "ip": "203.0.113.30",
+          "asn": 64512,
+          "as_org": "NIMBUS-SFB-DC (demo)",
+          "cloud": "on-prem"
+        }
+      ],
+      "ports": [
+        443,
+        8080
+      ],
+      "tls": {
+        "issuer": "Nimbus Internal CA",
+        "subject_o": "Nimbus Small Finance Bank Ltd",
+        "sans": [
+          "jenkins-qa.nimbussfb.example"
+        ],
+        "not_after": "2027-03-14",
+        "protocols": [
+          "TLSv1.2",
+          "TLSv1.3"
+        ],
+        "self_signed": true
+      },
+      "dns": {
+        "A": [
+          "203.0.113.30"
+        ]
+      },
+      "title": "Sign in [Jenkins]",
+      "risk_max": 86,
+      "finding_count": 3
+    },
+    {
+      "host": "partner-api.nimbussfb.example",
+      "sources": [
+        "ct_log"
+      ],
+      "attribution": {
+        "confidence": 0.99,
+        "label": "owned",
+        "evidence": [
+          "subdomain of seed domain",
+          "certificate O='Nimbus Small Finance Bank Ltd'",
+          "hosted in organisation ASN"
+        ],
+        "features": {
+          "f_suffix": true,
+          "f_cert_org": true,
+          "f_cert_san": false,
+          "f_tracking": false,
+          "f_favicon": false,
+          "f_asn": true,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": false
+        },
+        "in_cmdb": false,
+        "shadow": true
+      },
+      "environment": {
+        "environment": "Production",
+        "confidence": 0.79,
+        "drivers": [
+          "iis",
+          "api",
+          "partner"
+        ],
+        "non_prod_exposed": false
+      },
+      "technologies": [
+        {
+          "product": "microsoft:iis",
+          "category": "web server",
+          "version": "10.0",
+          "evidence": [
+            "header:Server = 'Microsoft-IIS/10.0'"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "product": "microsoft:asp.net",
+          "category": "framework",
+          "version": "4.0",
+          "evidence": [
+            "header:X-AspNet-Version = '4.0.30319'"
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "cves": [],
+      "eol": [],
+      "criticality": "medium",
+      "criticality_reason": "not in CMDB; default",
+      "ip_info": [
+        {
+          "ip": "203.0.113.40",
+          "asn": 64512,
+          "as_org": "NIMBUS-SFB-DC (demo)",
+          "cloud": "on-prem"
+        }
+      ],
+      "ports": [
+        443
+      ],
+      "tls": {
+        "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+        "subject_o": "Nimbus Small Finance Bank Ltd",
+        "sans": [
+          "partner-api.nimbussfb.example"
+        ],
+        "not_after": "2027-03-14",
+        "protocols": [
+          "TLSv1.2",
+          "TLSv1.3"
+        ],
+        "self_signed": false
+      },
+      "dns": {
+        "A": [
+          "203.0.113.40"
+        ]
+      },
+      "title": "",
+      "risk_max": 62,
+      "finding_count": 1
+    },
+    {
+      "host": "sandbox-api.nimbussfb.example",
+      "sources": [
+        "ct_log"
+      ],
+      "attribution": {
+        "confidence": 0.88,
+        "label": "owned",
+        "evidence": [
+          "subdomain of seed domain",
+          "favicon hash matches organisation"
+        ],
+        "features": {
+          "f_suffix": true,
+          "f_cert_org": false,
+          "f_cert_san": false,
+          "f_tracking": false,
+          "f_favicon": true,
+          "f_asn": false,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": false
+        },
+        "in_cmdb": false,
+        "shadow": true
+      },
+      "environment": {
+        "environment": "Sandbox",
+        "confidence": 0.81,
+        "drivers": [
+          "sandbox",
+          "developer",
+          "api"
+        ],
+        "non_prod_exposed": true
+      },
+      "technologies": [
+        {
+          "product": "kong:gateway",
+          "category": "api gateway",
+          "version": "3.4.2",
+          "evidence": [
+            "header:Via = 'kong/3.4.2'"
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "cves": [],
+      "eol": [],
+      "criticality": "critical",
+      "criticality_reason": "inherited from production twin api.nimbussfb.example",
+      "ip_info": [
+        {
+          "ip": "13.200.10.60",
+          "asn": 16509,
+          "as_org": "AMAZON-02",
+          "cloud": "aws",
+          "region": "ap-south-1"
+        }
+      ],
+      "ports": [
+        443
+      ],
+      "tls": {
+        "issuer": "R11 (Let's Encrypt)",
+        "subject_o": null,
+        "sans": [
+          "sandbox-api.nimbussfb.example"
+        ],
+        "not_after": "2027-03-14",
+        "protocols": [
+          "TLSv1.2",
+          "TLSv1.3"
+        ],
+        "self_signed": false
+      },
+      "dns": {
+        "A": [
+          "13.200.10.60"
+        ]
+      },
+      "title": "Nimbus Developer Sandbox",
+      "risk_max": 73,
+      "finding_count": 2
+    },
+    {
+      "host": "old-portal.nimbussfb.example",
+      "sources": [
+        "ct_log",
+        "historical_dns"
+      ],
+      "attribution": {
+        "confidence": 1.0,
+        "label": "owned",
+        "evidence": [
+          "subdomain of seed domain",
+          "certificate O='Nimbus Small Finance Bank Ltd'",
+          "analytics ID UA-55501-1 matches organisation",
+          "hosted in organisation ASN"
+        ],
+        "features": {
+          "f_suffix": true,
+          "f_cert_org": true,
+          "f_cert_san": false,
+          "f_tracking": true,
+          "f_favicon": false,
+          "f_asn": true,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": false
+        },
+        "in_cmdb": false,
+        "shadow": true
+      },
+      "environment": {
+        "environment": "Production",
+        "confidence": 0.81,
+        "drivers": [
+          "iis",
+          "old",
+          "customer"
+        ],
+        "non_prod_exposed": false
+      },
+      "technologies": [
+        {
+          "product": "microsoft:asp.net",
+          "category": "framework",
+          "version": "2.0",
+          "evidence": [
+            "header:X-Powered-By = 'ASP.NET'",
+            "header:X-AspNet-Version = '2.0.50727'"
+          ],
+          "confidence": 0.98
+        },
+        {
+          "product": "microsoft:iis",
+          "category": "web server",
+          "version": "7.5",
+          "evidence": [
+            "header:Server = 'Microsoft-IIS/7.5'"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "product": "jquery:jquery",
+          "category": "js library",
+          "version": "1.4.2",
+          "evidence": [
+            "script = '/js/jquery-1.4.2.min.js'"
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "cves": [
+        {
+          "cve": "CVE-2020-11022",
+          "title": "jQuery htmlPrefilter XSS",
+          "product": "jquery:jquery",
+          "version": "1.4.2",
+          "cvss": 6.9,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:L/A:N",
+          "epss": 0.99215,
+          "epss_percentile": 0.99935,
+          "kev": false,
+          "kev_ransomware": null,
+          "applicability": 0.4,
+          "verdict": "likely",
+          "suppressed": false,
+          "reasoning": [
+            "Observed version 1.4.2 is inside the affected range",
+            "Technology detection confidence 0.85",
+            "Cannot verify externally (prior 0.5): Application passes untrusted HTML to jQuery DOM methods"
+          ]
+        },
+        {
+          "cve": "CVE-2020-11023",
+          "title": "jQuery <option> element XSS",
+          "product": "jquery:jquery",
+          "version": "1.4.2",
+          "cvss": 6.9,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:L/A:N",
+          "epss": 0.84887,
+          "epss_percentile": 0.99713,
+          "kev": true,
+          "kev_ransomware": "Unknown",
+          "applicability": 0.4,
+          "verdict": "likely",
+          "suppressed": false,
+          "reasoning": [
+            "Observed version 1.4.2 is inside the affected range",
+            "Technology detection confidence 0.85",
+            "Cannot verify externally (prior 0.5): Application passes untrusted HTML containing <option> to jQuery DOM methods"
+          ]
+        }
+      ],
+      "eol": [
+        {
+          "product": "microsoft:asp.net",
+          "version": "2.0",
+          "note": "ASP.NET 2.0-era runtime on an unsupported OS"
+        },
+        {
+          "product": "microsoft:iis",
+          "version": "7.5",
+          "note": "IIS 7.5 ships with Windows Server 2008 R2 \u2014 extended support ended 14 Jan 2020"
+        }
+      ],
+      "criticality": "medium",
+      "criticality_reason": "not in CMDB; default",
+      "ip_info": [
+        {
+          "ip": "203.0.113.50",
+          "asn": 64512,
+          "as_org": "NIMBUS-SFB-DC (demo)",
+          "cloud": "on-prem"
+        }
+      ],
+      "ports": [
+        80,
+        443
+      ],
+      "tls": {
+        "issuer": "Thawte RSA CA 2018",
+        "subject_o": "Nimbus Small Finance Bank Ltd",
+        "sans": [
+          "old-portal.nimbussfb.example"
+        ],
+        "not_after": "2024-02-01",
+        "protocols": [
+          "TLSv1.0",
+          "TLSv1.1",
+          "TLSv1.2"
+        ],
+        "self_signed": false
+      },
+      "dns": {
+        "A": [
+          "203.0.113.50"
+        ]
+      },
+      "title": "Nimbus Microfinance - Customer Portal",
+      "risk_max": 62,
+      "finding_count": 6
+    },
+    {
+      "host": "sftp.nimbussfb.example",
+      "sources": [
+        "ct_log",
+        "passive_scan"
+      ],
+      "attribution": {
+        "confidence": 0.92,
+        "label": "owned",
+        "evidence": [
+          "subdomain of seed domain",
+          "hosted in organisation ASN"
+        ],
+        "features": {
+          "f_suffix": true,
+          "f_cert_org": false,
+          "f_cert_san": false,
+          "f_tracking": false,
+          "f_favicon": false,
+          "f_asn": true,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": false
+        },
+        "in_cmdb": true,
+        "shadow": false
+      },
+      "environment": {
+        "environment": "Production",
+        "confidence": 0.63,
+        "drivers": [
+          "sftp"
+        ],
+        "non_prod_exposed": false
+      },
+      "technologies": [
+        {
+          "product": "openbsd:openssh",
+          "category": "remote access",
+          "version": "8.9",
+          "evidence": [
+            "banner:22 = 'SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.6'"
+          ],
+          "confidence": 0.95,
+          "distro": "ubuntu-22.04",
+          "package_version": "1:8.9p1-3ubuntu0.6"
+        }
+      ],
+      "cves": [
+        {
+          "cve": "CVE-2024-6387",
+          "title": "OpenSSH 'regreSSHion' signal-handler race (RCE)",
+          "product": "openbsd:openssh",
+          "version": "8.9",
+          "cvss": 8.1,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "epss": 0.99506,
+          "epss_percentile": 0.99944,
+          "kev": false,
+          "kev_ransomware": null,
+          "applicability": 0.9,
+          "verdict": "applies",
+          "suppressed": false,
+          "reasoning": [
+            "Observed version 8.9 is inside the affected range",
+            "Technology detection confidence 0.95",
+            "Precondition met: Banner shows Ubuntu (glibc-based Linux)",
+            "Distro package 1:8.9p1-3ubuntu0.6 is older than the vendor fix 1:8.9p1-3ubuntu0.10"
+          ]
+        }
+      ],
+      "eol": [],
+      "criticality": "high",
+      "criticality_reason": "CMDB: partner file exchange",
+      "ip_info": [
+        {
+          "ip": "203.0.113.60",
+          "asn": 64512,
+          "as_org": "NIMBUS-SFB-DC (demo)",
+          "cloud": "on-prem"
+        }
+      ],
+      "ports": [
+        22
+      ],
+      "tls": null,
+      "dns": {
+        "A": [
+          "203.0.113.60"
+        ]
+      },
+      "title": null,
+      "risk_max": 77,
+      "finding_count": 1
+    },
+    {
+      "host": "lb-mgmt.nimbussfb.example",
+      "sources": [
+        "passive_dns"
+      ],
+      "attribution": {
+        "confidence": 0.92,
+        "label": "owned",
+        "evidence": [
+          "subdomain of seed domain",
+          "hosted in organisation ASN"
+        ],
+        "features": {
+          "f_suffix": true,
+          "f_cert_org": false,
+          "f_cert_san": false,
+          "f_tracking": false,
+          "f_favicon": false,
+          "f_asn": true,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": false
+        },
+        "in_cmdb": false,
+        "shadow": true
+      },
+      "environment": {
+        "environment": "Production",
+        "confidence": 0.91,
+        "drivers": [
+          "login",
+          "tmui",
+          "lb"
+        ],
+        "non_prod_exposed": false
+      },
+      "technologies": [
+        {
+          "product": "f5:big-ip",
+          "category": "load balancer",
+          "version": null,
+          "evidence": [
+            "cookie = 'BIGipServer'",
+            "body = '/tmui/login.jsp'"
+          ],
+          "confidence": 0.98
+        },
+        {
+          "product": "apache:http_server",
+          "category": "web server",
+          "version": null,
+          "evidence": [
+            "header:Server = 'Apache'"
+          ],
+          "confidence": 0.6
+        }
+      ],
+      "cves": [
+        {
+          "cve": "CVE-2021-41773",
+          "title": "Apache HTTP Server path traversal / RCE",
+          "product": "apache:http_server",
+          "version": null,
+          "cvss": 9.8,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "epss": 0.99992,
+          "epss_percentile": 0.99985,
+          "kev": true,
+          "kev_ransomware": "Known",
+          "applicability": 0.17,
+          "verdict": "possible",
+          "suppressed": false,
+          "reasoning": [
+            "Product detected but version not observable \u2014 cannot confirm affected range",
+            "Technology detection confidence 0.60",
+            "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'"
+          ]
+        },
+        {
+          "cve": "CVE-2021-42013",
+          "title": "Apache HTTP Server path traversal / RCE (incomplete fix of CVE-2021-41773)",
+          "product": "apache:http_server",
+          "version": null,
+          "cvss": 9.8,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "epss": 0.99964,
+          "epss_percentile": 0.99975,
+          "kev": true,
+          "kev_ransomware": "Known",
+          "applicability": 0.17,
+          "verdict": "possible",
+          "suppressed": false,
+          "reasoning": [
+            "Product detected but version not observable \u2014 cannot confirm affected range",
+            "Technology detection confidence 0.60",
+            "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'"
+          ]
+        },
+        {
+          "cve": "CVE-2022-1388",
+          "title": "F5 BIG-IP iControl REST authentication bypass",
+          "product": "f5:big-ip",
+          "version": null,
+          "cvss": 9.8,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "epss": 0.99954,
+          "epss_percentile": 0.99973,
+          "kev": true,
+          "kev_ransomware": "Known",
+          "applicability": 0.59,
+          "verdict": "likely",
+          "suppressed": false,
+          "reasoning": [
+            "Product detected but version not observable",
+            "Technology detection confidence 0.98",
+            "Precondition met: BIG-IP TMUI management login is internet-facing"
+          ]
+        }
+      ],
+      "eol": [],
+      "criticality": "high",
+      "criticality_reason": "not in CMDB; exposes a login surface",
+      "ip_info": [
+        {
+          "ip": "203.0.113.70",
+          "asn": 64512,
+          "as_org": "NIMBUS-SFB-DC (demo)",
+          "cloud": "on-prem"
+        }
+      ],
+      "ports": [
+        443
+      ],
+      "tls": {
+        "issuer": "localhost.localdomain",
+        "subject_o": null,
+        "sans": [
+          "lb-mgmt.nimbussfb.example"
+        ],
+        "not_after": "2027-03-14",
+        "protocols": [
+          "TLSv1.2",
+          "TLSv1.3"
+        ],
+        "self_signed": true
+      },
+      "dns": {
+        "A": [
+          "203.0.113.70"
+        ]
+      },
+      "title": "BIG-IP&reg;- Redirect",
+      "risk_max": 75,
+      "finding_count": 5
+    },
+    {
+      "host": "nimbusmicrofin.example",
+      "sources": [
+        "tracking_id_pivot",
+        "reverse_whois"
+      ],
+      "attribution": {
+        "confidence": 1.0,
+        "label": "owned",
+        "evidence": [
+          "certificate O='Nimbus Small Finance Bank Ltd'",
+          "certificate SAN shared with old-portal.nimbussfb.example",
+          "analytics ID UA-55501-1 matches organisation",
+          "hosted in organisation ASN",
+          "WHOIS registrant 'Nimbus Small Finance Bank Ltd'"
+        ],
+        "features": {
+          "f_suffix": false,
+          "f_cert_org": true,
+          "f_cert_san": true,
+          "f_tracking": true,
+          "f_favicon": false,
+          "f_asn": true,
+          "f_registrant": true,
+          "f_brand": true,
+          "f_cloud_inv": false
+        },
+        "in_cmdb": false,
+        "shadow": true
+      },
+      "environment": {
+        "environment": "Production",
+        "confidence": 0.69,
+        "drivers": [
+          "microfinance",
+          "iis"
+        ],
+        "non_prod_exposed": false
+      },
+      "technologies": [
+        {
+          "product": "microsoft:iis",
+          "category": "web server",
+          "version": "7.5",
+          "evidence": [
+            "header:Server = 'Microsoft-IIS/7.5'"
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "cves": [],
+      "eol": [
+        {
+          "product": "microsoft:iis",
+          "version": "7.5",
+          "note": "IIS 7.5 ships with Windows Server 2008 R2 \u2014 extended support ended 14 Jan 2020"
+        }
+      ],
+      "criticality": "medium",
+      "criticality_reason": "not in CMDB; default",
+      "ip_info": [
+        {
+          "ip": "203.0.113.50",
+          "asn": 64512,
+          "as_org": "NIMBUS-SFB-DC (demo)",
+          "cloud": "on-prem"
+        }
+      ],
+      "ports": [
+        80,
+        443
+      ],
+      "tls": {
+        "issuer": "Thawte RSA CA 2018",
+        "subject_o": "Nimbus Small Finance Bank Ltd",
+        "sans": [
+          "nimbusmicrofin.example",
+          "old-portal.nimbussfb.example"
+        ],
+        "not_after": "2024-02-01",
+        "protocols": [
+          "TLSv1.0",
+          "TLSv1.1",
+          "TLSv1.2"
+        ],
+        "self_signed": false
+      },
+      "dns": {
+        "A": [
+          "203.0.113.50"
+        ]
+      },
+      "title": "Nimbus Microfinance",
+      "risk_max": 62,
+      "finding_count": 3
+    },
+    {
+      "host": "nimbussfb-kyc-update.example",
+      "sources": [
+        "ct_log_brand_watch"
+      ],
+      "attribution": {
+        "confidence": 0.35,
+        "label": "lookalike",
+        "evidence": [
+          "favicon hash matches organisation"
+        ],
+        "features": {
+          "f_suffix": false,
+          "f_cert_org": false,
+          "f_cert_san": false,
+          "f_tracking": false,
+          "f_favicon": true,
+          "f_asn": false,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": false
+        },
+        "in_cmdb": false,
+        "shadow": false
+      },
+      "environment": {
+        "environment": "Production",
+        "confidence": 0.88,
+        "drivers": [
+          "login",
+          "kyc",
+          "letsencrypt"
+        ],
+        "non_prod_exposed": false
+      },
+      "technologies": [
+        {
+          "product": "f5:nginx",
+          "category": "web server",
+          "version": null,
+          "evidence": [
+            "header:Server = 'nginx'"
+          ],
+          "confidence": 0.75
+        }
+      ],
+      "cves": [],
+      "eol": [],
+      "criticality": "high",
+      "criticality_reason": "not in CMDB; exposes a login surface",
+      "ip_info": [
+        {
+          "ip": "198.51.100.66",
+          "asn": 64999,
+          "as_org": "BULLETPROOF-HOST (demo)",
+          "cloud": "other"
+        }
+      ],
+      "ports": [
+        80,
+        443
+      ],
+      "tls": {
+        "issuer": "R11 (Let's Encrypt)",
+        "subject_o": null,
+        "sans": [
+          "nimbussfb-kyc-update.example"
+        ],
+        "not_after": "2027-03-14",
+        "protocols": [
+          "TLSv1.2",
+          "TLSv1.3"
+        ],
+        "self_signed": false
+      },
+      "dns": {
+        "A": [
+          "198.51.100.66"
+        ]
+      },
+      "title": "Nimbus SFB - Update your KYC to avoid account block",
+      "risk_max": 86,
+      "finding_count": 1
+    },
+    {
+      "host": "nimbus-travel.example",
+      "sources": [
+        "ct_log_brand_watch"
+      ],
+      "attribution": {
+        "confidence": 0.14,
+        "label": "unrelated",
+        "evidence": [],
+        "features": {
+          "f_suffix": false,
+          "f_cert_org": false,
+          "f_cert_san": false,
+          "f_tracking": false,
+          "f_favicon": false,
+          "f_asn": false,
+          "f_registrant": false,
+          "f_brand": true,
+          "f_cloud_inv": false
+        },
+        "in_cmdb": false,
+        "shadow": false
+      },
+      "environment": {
+        "environment": "Production",
+        "confidence": 0.36,
+        "drivers": [
+          "letsencrypt"
+        ],
+        "non_prod_exposed": false
+      },
+      "technologies": [],
+      "cves": [],
+      "eol": [],
+      "criticality": "medium",
+      "criticality_reason": "not in CMDB; default",
+      "ip_info": [
+        {
+          "ip": "192.0.2.80",
+          "asn": 64998,
+          "as_org": "SHARED-HOSTING (demo)",
+          "cloud": "other"
+        }
+      ],
+      "ports": [
+        80,
+        443
+      ],
+      "tls": {
+        "issuer": "R11 (Let's Encrypt)",
+        "subject_o": null,
+        "sans": [
+          "nimbus-travel.example"
+        ],
+        "not_after": "2027-03-14",
+        "protocols": [
+          "TLSv1.2",
+          "TLSv1.3"
+        ],
+        "self_signed": false
+      },
+      "dns": {
+        "A": [
+          "192.0.2.80"
+        ]
+      },
+      "title": "Nimbus Travels - Holiday Packages",
+      "risk_max": 0,
+      "finding_count": 0
+    }
+  ],
+  "findings": [
+    {
+      "id": "uat-netbanking.nimbussfb.example|cve|CVE-2020-1938",
+      "host": "uat-netbanking.nimbussfb.example",
+      "type": "Vulnerability",
+      "title": "CVE-2020-1938 \u2014 Apache Tomcat AJP 'Ghostcat' file read/inclusion",
+      "score": 94,
+      "priority": "P1",
+      "evidence": [
+        "Observed version 9.0.30 is inside the affected range",
+        "Technology detection confidence 0.97",
+        "Precondition met: TCP 8009 (AJP) observed open in passive internet-scan data"
+      ],
+      "confidence": 0.92,
+      "breakdown": {
+        "severity (CVSS)": 9.8,
+        "EPSS": 0.9927,
+        "CISA KEV": true,
+        "exposure": "internet-facing / login/admin surface / UAT on internet",
+        "business criticality": "critical (inherited from production twin netbanking.nimbussfb.example)",
+        "applicability": "applies (0.92)"
+      }
+    },
+    {
+      "id": "vendor|Razorpay",
+      "host": "netbanking.nimbussfb.example",
+      "type": "Third-party / supply chain",
+      "title": "Razorpay (Payment gateway) \u2014 executes javascript inside our page on netbanking.nimbussfb.example",
+      "score": 89,
+      "priority": "P1",
+      "evidence": [
+        "script: https://checkout.razorpay.com/v1/checkout.js -> netbanking.nimbussfb.example"
+      ],
+      "confidence": 0.9,
+      "breakdown": {
+        "vendor risk": 94,
+        "dependent assets": 1,
+        "impact": "Razorpay script runs on netbanking.nimbussfb.example (customer login page); a compromise of the vendor or its CDN lets an attacker inject code that skims credentials/OTPs or session tokens (Magecart-style)."
+      }
+    },
+    {
+      "id": "api-uat.nimbussfb.example|secret_leak|Spring Boot actuator exposes environment",
+      "host": "api-uat.nimbussfb.example",
+      "type": "Data exposure",
+      "title": "Spring Boot actuator exposes environment (may include secrets)",
+      "score": 86,
+      "priority": "P1",
+      "evidence": [
+        "GET /actuator/env -> HTTP 200"
+      ],
+      "confidence": 0.85,
+      "breakdown": {
+        "severity": "critical",
+        "exploitability (est.)": 0.85,
+        "exposure": "internet-facing / UAT on internet / no authentication",
+        "business criticality": "critical (inherited from production twin api.nimbussfb.example)"
+      }
+    },
+    {
+      "id": "jenkins-qa.nimbussfb.example|cve|CVE-2024-23897",
+      "host": "jenkins-qa.nimbussfb.example",
+      "type": "Vulnerability",
+      "title": "CVE-2024-23897 \u2014 Jenkins CLI arbitrary file read",
+      "score": 86,
+      "priority": "P1",
+      "evidence": [
+        "Observed version 2.441 is inside the affected range",
+        "Technology detection confidence 0.95"
+      ],
+      "confidence": 0.89,
+      "breakdown": {
+        "severity (CVSS)": 9.8,
+        "EPSS": 0.99999,
+        "CISA KEV": true,
+        "exposure": "internet-facing / QA on internet",
+        "business criticality": "high (not in CMDB; exposes a login surface)",
+        "applicability": "applies (0.9)"
+      }
+    },
+    {
+      "id": "nimbussfb-kyc-update.example|brand_impersonation|Look-alike domain hosting a credential/O",
+      "host": "nimbussfb-kyc-update.example",
+      "type": "Brand / phishing",
+      "title": "Look-alike domain hosting a credential/OTP form (likely phishing)",
+      "score": 86,
+      "priority": "P1",
+      "evidence": [
+        "title: Nimbus SFB - Update your KYC to avoid account block",
+        "brand token in name, no infrastructure link to the bank",
+        "same favicon as the bank"
+      ],
+      "confidence": 0.81,
+      "breakdown": {
+        "severity": "critical",
+        "exploitability (est.)": 0.95,
+        "exposure": "internet-facing / login/admin surface",
+        "business criticality": "critical (not in CMDB; exposes a login surface)"
+      }
+    },
+    {
+      "id": "dev-loans.nimbussfb.example|cve|CVE-2021-41773",
+      "host": "dev-loans.nimbussfb.example",
+      "type": "Vulnerability",
+      "title": "CVE-2021-41773 \u2014 Apache HTTP Server path traversal / RCE",
+      "score": 85,
+      "priority": "P1",
+      "evidence": [
+        "Observed version 2.4.49 is inside the affected range",
+        "Technology detection confidence 0.95",
+        "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'"
+      ],
+      "confidence": 0.72,
+      "breakdown": {
+        "severity (CVSS)": 9.8,
+        "EPSS": 0.99992,
+        "CISA KEV": true,
+        "exposure": "internet-facing / Development on internet",
+        "business criticality": "high (inherited from production twin loans.nimbussfb.example)",
+        "applicability": "applies (0.72)"
+      }
+    },
+    {
+      "id": "dev-loans.nimbussfb.example|cve|CVE-2021-42013",
+      "host": "dev-loans.nimbussfb.example",
+      "type": "Vulnerability",
+      "title": "CVE-2021-42013 \u2014 Apache HTTP Server path traversal / RCE (incomplete fix of CVE-2021-41773)",
+      "score": 85,
+      "priority": "P1",
+      "evidence": [
+        "Observed version 2.4.49 is inside the affected range",
+        "Technology detection confidence 0.95",
+        "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'"
+      ],
+      "confidence": 0.72,
+      "breakdown": {
+        "severity (CVSS)": 9.8,
+        "EPSS": 0.99964,
+        "CISA KEV": true,
+        "exposure": "internet-facing / Development on internet",
+        "business criticality": "high (inherited from production twin loans.nimbussfb.example)",
+        "applicability": "applies (0.72)"
+      }
+    },
+    {
+      "id": "grafana.nimbussfb.example|cve|CVE-2021-43798",
+      "host": "grafana.nimbussfb.example",
+      "type": "Vulnerability",
+      "title": "CVE-2021-43798 \u2014 Grafana plugin path traversal (arbitrary file read)",
+      "score": 85,
+      "priority": "P1",
+      "evidence": [
+        "Observed version 8.3.0 is inside the affected range",
+        "Technology detection confidence 0.97"
+      ],
+      "confidence": 0.63,
+      "breakdown": {
+        "severity (CVSS)": 7.5,
+        "EPSS": 0.9723,
+        "CISA KEV": true,
+        "exposure": "internet-facing / login/admin surface",
+        "business criticality": "high (not in CMDB; exposes a login surface)",
+        "applicability": "applies (0.92)"
+      }
+    },
+    {
+      "id": "api-uat.nimbussfb.example|api|/v3/api-docs",
+      "host": "api-uat.nimbussfb.example",
+      "type": "API exposure",
+      "title": "REST API /v3/api-docs: API documentation publicly exposed on non-production host",
+      "score": 83,
+      "priority": "P1",
+      "evidence": [
+        "GET /v3/api-docs -> HTTP 200 (application/json)",
+        "Sensitive endpoints with no authentication observed",
+        "Not in the bank's API catalogue (shadow API)",
+        "sensitive endpoints: /internal/reset-mpin, /v1/customers/search, /v1/customers/{id}/pan"
+      ],
+      "confidence": 0.95,
+      "breakdown": {
+        "auth": "none",
+        "environment": "UAT",
+        "documented": false,
+        "exposure": "internet-facing / UAT on internet / no authentication"
+      }
+    },
+    {
+      "id": "vendor|Hotjar",
+      "host": "netbanking.nimbussfb.example",
+      "type": "Third-party / supply chain",
+      "title": "Hotjar (Session-replay analytics) \u2014 executes javascript inside our page on netbanking.nimbussfb.example",
+      "score": 80,
+      "priority": "P1",
+      "evidence": [
+        "script: https://static.hotjar.com/c/hotjar-3311.js?sv=6 -> netbanking.nimbussfb.example"
+      ],
+      "confidence": 0.9,
+      "breakdown": {
+        "vendor risk": 84,
+        "dependent assets": 1,
+        "impact": "Hotjar script runs on netbanking.nimbussfb.example (customer login page); a compromise of the vendor or its CDN lets an attacker inject code that skims credentials/OTPs or session tokens (Magecart-style)."
+      }
+    },
+    {
+      "id": "sftp.nimbussfb.example|cve|CVE-2024-6387",
+      "host": "sftp.nimbussfb.example",
+      "type": "Vulnerability",
+      "title": "CVE-2024-6387 \u2014 OpenSSH 'regreSSHion' signal-handler race (RCE)",
+      "score": 77,
+      "priority": "P2",
+      "evidence": [
+        "Observed version 8.9 is inside the affected range",
+        "Technology detection confidence 0.95",
+        "Precondition met: Banner shows Ubuntu (glibc-based Linux)",
+        "Distro package 1:8.9p1-3ubuntu0.6 is older than the vendor fix 1:8.9p1-3ubuntu0.10"
+      ],
+      "confidence": 0.83,
+      "breakdown": {
+        "severity (CVSS)": 8.1,
+        "EPSS": 0.99506,
+        "CISA KEV": false,
+        "exposure": "internet-facing",
+        "business criticality": "high (CMDB: partner file exchange)",
+        "applicability": "applies (0.9)"
+      }
+    },
+    {
+      "id": "uat-netbanking.nimbussfb.example|nonprod_exposed|UAT environment reachable from the inter",
+      "host": "uat-netbanking.nimbussfb.example",
+      "type": "Misconfiguration",
+      "title": "UAT environment reachable from the internet",
+      "score": 76,
+      "priority": "P2",
+      "evidence": [
+        "classifier drivers: uat, internalca, tomcat"
+      ],
+      "confidence": 0.9,
+      "breakdown": {
+        "severity": "high",
+        "exploitability (est.)": 0.5,
+        "exposure": "internet-facing / login/admin surface / UAT on internet",
+        "business criticality": "critical (inherited from production twin netbanking.nimbussfb.example)"
+      }
+    },
+    {
+      "id": "jenkins-qa.nimbussfb.example|exposed_admin|Jenkins login exposed to the internet",
+      "host": "jenkins-qa.nimbussfb.example",
+      "type": "Misconfiguration",
+      "title": "Jenkins login exposed to the internet",
+      "score": 76,
+      "priority": "P2",
+      "evidence": [
+        "header:X-Jenkins = '2.441'"
+      ],
+      "confidence": 0.94,
+      "breakdown": {
+        "severity": "high",
+        "exploitability (est.)": 0.6,
+        "exposure": "internet-facing / login/admin surface / QA on internet",
+        "business criticality": "high (not in CMDB; exposes a login surface)"
+      }
+    },
+    {
+      "id": "lb-mgmt.nimbussfb.example|cve|CVE-2022-1388",
+      "host": "lb-mgmt.nimbussfb.example",
+      "type": "Vulnerability",
+      "title": "CVE-2022-1388 \u2014 F5 BIG-IP iControl REST authentication bypass",
+      "score": 75,
+      "priority": "P2",
+      "evidence": [
+        "Product detected but version not observable",
+        "Technology detection confidence 0.98",
+        "Precondition met: BIG-IP TMUI management login is internet-facing"
+      ],
+      "confidence": 0.54,
+      "breakdown": {
+        "severity (CVSS)": 9.8,
+        "EPSS": 0.99954,
+        "CISA KEV": true,
+        "exposure": "internet-facing / login/admin surface",
+        "business criticality": "high (not in CMDB; exposes a login surface)",
+        "applicability": "likely (0.59)"
+      }
+    },
+    {
+      "id": "api-uat.nimbussfb.example|cve|CVE-2022-22965",
+      "host": "api-uat.nimbussfb.example",
+      "type": "Vulnerability",
+      "title": "CVE-2022-22965 \u2014 Spring4Shell data-binding RCE",
+      "score": 74,
+      "priority": "P2",
+      "evidence": [
+        "Observed version 5.3.15 is inside the affected range",
+        "Technology detection confidence 0.95",
+        "Cannot verify externally (prior 0.6): Deployed as a WAR on Apache Tomcat (not executable JAR)",
+        "Cannot verify externally (prior 0.8): Running on JDK 9+"
+      ],
+      "confidence": 0.4,
+      "breakdown": {
+        "severity (CVSS)": 9.8,
+        "EPSS": 0.99638,
+        "CISA KEV": true,
+        "exposure": "internet-facing / UAT on internet / no authentication",
+        "business criticality": "critical (inherited from production twin api.nimbussfb.example)",
+        "applicability": "likely (0.43)"
+      }
+    },
+    {
+      "id": "api-uat.nimbussfb.example|nonprod_exposed|UAT environment reachable from the inter",
+      "host": "api-uat.nimbussfb.example",
+      "type": "Misconfiguration",
+      "title": "UAT environment reachable from the internet",
+      "score": 73,
+      "priority": "P2",
+      "evidence": [
+        "classifier drivers: uat, swagger, letsencrypt"
+      ],
+      "confidence": 0.82,
+      "breakdown": {
+        "severity": "high",
+        "exploitability (est.)": 0.5,
+        "exposure": "internet-facing / UAT on internet / no authentication",
+        "business criticality": "critical (inherited from production twin api.nimbussfb.example)"
+      }
+    },
+    {
+      "id": "promo-diwali.nimbussfb.example|subdomain_takeover|Dangling CNAME to deprovisioned S3 resou",
+      "host": "promo-diwali.nimbussfb.example",
+      "type": "Sub-domain takeover",
+      "title": "Dangling CNAME to deprovisioned S3 resource \u2014 sub-domain takeover possible",
+      "score": 73,
+      "priority": "P2",
+      "evidence": [
+        "CNAME -> nimbus-diwali-2025.s3-website.ap-south-1.amazonaws.com",
+        "response contains 'NoSuchBucket'"
+      ],
+      "confidence": 0.66,
+      "breakdown": {
+        "severity": "critical",
+        "exploitability (est.)": 0.9,
+        "exposure": "internet-facing",
+        "business criticality": "high (not in CMDB; default)"
+      }
+    },
+    {
+      "id": "lb-mgmt.nimbussfb.example|exposed_admin|Big-Ip management login exposed to the i",
+      "host": "lb-mgmt.nimbussfb.example",
+      "type": "Misconfiguration",
+      "title": "Big-Ip management login exposed to the internet",
+      "score": 73,
+      "priority": "P2",
+      "evidence": [
+        "cookie = 'BIGipServer'",
+        "body = '/tmui/login.jsp'"
+      ],
+      "confidence": 0.9,
+      "breakdown": {
+        "severity": "high",
+        "exploitability (est.)": 0.6,
+        "exposure": "internet-facing / login/admin surface",
+        "business criticality": "high (not in CMDB; exposes a login surface)"
+      }
+    },
+    {
+      "id": "sandbox-api.nimbussfb.example|api|/openapi.json",
+      "host": "sandbox-api.nimbussfb.example",
+      "type": "API exposure",
+      "title": "REST API /openapi.json: API documentation publicly exposed on non-production host",
+      "score": 73,
+      "priority": "P2",
+      "evidence": [
+        "GET /openapi.json -> HTTP 200 (application/json)",
+        "Not in the bank's API catalogue (shadow API)",
+        "sensitive endpoints: /v1/payments/upi"
+      ],
+      "confidence": 0.95,
+      "breakdown": {
+        "auth": "api-key",
+        "environment": "Sandbox",
+        "documented": false,
+        "exposure": "internet-facing / Sandbox on internet"
+      }
+    },
+    {
+      "id": "dev-loans.nimbussfb.example|nonprod_exposed|Development environment reachable from t",
+      "host": "dev-loans.nimbussfb.example",
+      "type": "Misconfiguration",
+      "title": "Development environment reachable from the internet",
+      "score": 70,
+      "priority": "P2",
+      "evidence": [
+        "classifier drivers: dev, debug, true"
+      ],
+      "confidence": 0.95,
+      "breakdown": {
+        "severity": "high",
+        "exploitability (est.)": 0.5,
+        "exposure": "internet-facing / Development on internet",
+        "business criticality": "high (inherited from production twin loans.nimbussfb.example)"
+      }
+    },
+    {
+      "id": "vendor|Freshchat",
+      "host": "netbanking.nimbussfb.example",
+      "type": "Third-party / supply chain",
+      "title": "Freshchat (Customer chat widget) \u2014 executes javascript inside our page on netbanking.nimbussfb.example",
+      "score": 70,
+      "priority": "P2",
+      "evidence": [
+        "script: https://wchat.freshchat.com/js/widget.js -> netbanking.nimbussfb.example"
+      ],
+      "confidence": 0.9,
+      "breakdown": {
+        "vendor risk": 74,
+        "dependent assets": 1,
+        "impact": "Freshchat script runs on netbanking.nimbussfb.example (customer login page); a compromise of the vendor or its CDN lets an attacker inject code that skims credentials/OTPs or session tokens (Magecart-style)."
+      }
+    },
+    {
+      "id": "api-uat.nimbussfb.example|api|/graphql",
+      "host": "api-uat.nimbussfb.example",
+      "type": "API exposure",
+      "title": "GraphQL API /graphql: API documentation publicly exposed on non-production host",
+      "score": 69,
+      "priority": "P2",
+      "evidence": [
+        "GET /graphql -> HTTP 200 (application/json)",
+        "GraphQL introspection enabled on internet-facing host",
+        "Not in the bank's API catalogue (shadow API)"
+      ],
+      "confidence": 0.95,
+      "breakdown": {
+        "auth": "none",
+        "environment": "UAT",
+        "documented": false,
+        "exposure": "internet-facing / UAT on internet / no authentication"
+      }
+    },
+    {
+      "id": "uat-netbanking.nimbussfb.example|cert_expired|TLS certificate expired on 2025-08-01",
+      "host": "uat-netbanking.nimbussfb.example",
+      "type": "Misconfiguration",
+      "title": "TLS certificate expired on 2025-08-01",
+      "score": 68,
+      "priority": "P2",
+      "evidence": [
+        "issuer: Nimbus Internal CA"
+      ],
+      "confidence": 0.99,
+      "breakdown": {
+        "severity": "medium",
+        "exploitability (est.)": 0.3,
+        "exposure": "internet-facing / login/admin surface / UAT on internet",
+        "business criticality": "critical (inherited from production twin netbanking.nimbussfb.example)"
+      }
+    },
+    {
+      "id": "vpn.nimbussfb.example|cve|CVE-2018-13379",
+      "host": "vpn.nimbussfb.example",
+      "type": "Vulnerability",
+      "title": "CVE-2018-13379 \u2014 FortiOS SSL-VPN path traversal (credential disclosure)",
+      "score": 68,
+      "priority": "P2",
+      "evidence": [
+        "Product detected but version not observable \u2014 cannot confirm affected range",
+        "Technology detection confidence 0.97",
+        "Precondition met: SSL-VPN login portal (/remote/login) is internet-facing"
+      ],
+      "confidence": 0.31,
+      "breakdown": {
+        "severity (CVSS)": 9.1,
+        "EPSS": 0.99999,
+        "CISA KEV": true,
+        "exposure": "internet-facing / login/admin surface",
+        "business criticality": "critical (CMDB: remote access)",
+        "applicability": "possible (0.34)"
+      }
+    },
+    {
+      "id": "sandbox-api.nimbussfb.example|nonprod_exposed|Sandbox environment reachable from the i",
+      "host": "sandbox-api.nimbussfb.example",
+      "type": "Misconfiguration",
+      "title": "Sandbox environment reachable from the internet",
+      "score": 67,
+      "priority": "P2",
+      "evidence": [
+        "classifier drivers: sandbox, developer, api"
+      ],
+      "confidence": 0.71,
+      "breakdown": {
+        "severity": "high",
+        "exploitability (est.)": 0.5,
+        "exposure": "internet-facing / Sandbox on internet",
+        "business criticality": "critical (inherited from production twin api.nimbussfb.example)"
+      }
+    },
+    {
+      "id": "grafana.nimbussfb.example|exposed_admin|Grafana login exposed to the internet",
+      "host": "grafana.nimbussfb.example",
+      "type": "Misconfiguration",
+      "title": "Grafana login exposed to the internet",
+      "score": 66,
+      "priority": "P2",
+      "evidence": [
+        "cookie = 'grafana_session'",
+        "body = '\"version\":\"8.3.0\"'"
+      ],
+      "confidence": 0.67,
+      "breakdown": {
+        "severity": "high",
+        "exploitability (est.)": 0.6,
+        "exposure": "internet-facing / login/admin surface",
+        "business criticality": "high (not in CMDB; exposes a login surface)"
+      }
+    },
+    {
+      "id": "vendor|Video-KYC vendor",
+      "host": "kyc.nimbussfb.example",
+      "type": "Third-party / supply chain",
+      "title": "Video-KYC vendor (KYC / identity verification) \u2014 serves content on our sub-domain on kyc.nimbussfb.example",
+      "score": 65,
+      "priority": "P2",
+      "evidence": [
+        "cname: nimbussfb.vkyc-partner.example -> kyc.nimbussfb.example"
+      ],
+      "confidence": 0.9,
+      "breakdown": {
+        "vendor risk": 68,
+        "dependent assets": 1,
+        "impact": "kyc.nimbussfb.example is served by Video-KYC vendor; if the vendor account/tenant is taken over or de-provisioned, content on our domain is attacker-controlled (sub-domain takeover / phishing on a trusted name)."
+      }
+    },
+    {
+      "id": "api.nimbussfb.example|api|/v2/upi/collect",
+      "host": "api.nimbussfb.example",
+      "type": "API exposure",
+      "title": "REST API /v2/upi/collect: Not in the bank's API catalogue (shadow API)",
+      "score": 63,
+      "priority": "P2",
+      "evidence": [
+        "GET /v2/upi/collect -> HTTP 401 (application/json)",
+        "sensitive endpoints: /v2/upi/collect"
+      ],
+      "confidence": 0.7,
+      "breakdown": {
+        "auth": "oauth2-bearer",
+        "environment": "Production",
+        "documented": false,
+        "exposure": "internet-facing"
+      }
+    },
+    {
+      "id": "old-portal.nimbussfb.example|eol|microsoft:asp.net",
+      "host": "old-portal.nimbussfb.example",
+      "type": "End-of-life",
+      "title": "End-of-life software: asp.net 2.0",
+      "score": 62,
+      "priority": "P2",
+      "evidence": [
+        "ASP.NET 2.0-era runtime on an unsupported OS"
+      ],
+      "confidence": 1.0,
+      "breakdown": {
+        "business criticality": "medium (not in CMDB; default)"
+      }
+    },
+    {
+      "id": "old-portal.nimbussfb.example|eol|microsoft:iis",
+      "host": "old-portal.nimbussfb.example",
+      "type": "End-of-life",
+      "title": "End-of-life software: iis 7.5",
+      "score": 62,
+      "priority": "P2",
+      "evidence": [
+        "IIS 7.5 ships with Windows Server 2008 R2 \u2014 extended support ended 14 Jan 2020"
+      ],
+      "confidence": 1.0,
+      "breakdown": {
+        "business criticality": "medium (not in CMDB; default)"
+      }
+    },
+    {
+      "id": "nimbusmicrofin.example|eol|microsoft:iis",
+      "host": "nimbusmicrofin.example",
+      "type": "End-of-life",
+      "title": "End-of-life software: iis 7.5",
+      "score": 62,
+      "priority": "P2",
+      "evidence": [
+        "IIS 7.5 ships with Windows Server 2008 R2 \u2014 extended support ended 14 Jan 2020"
+      ],
+      "confidence": 1.0,
+      "breakdown": {
+        "business criticality": "medium (not in CMDB; default)"
+      }
+    },
+    {
+      "id": "partner-api.nimbussfb.example|api|/services/NeftService.svc?wsdl",
+      "host": "partner-api.nimbussfb.example",
+      "type": "API exposure",
+      "title": "SOAP API /services/NeftService.svc?wsdl: Not in the bank's API catalogue (shadow API)",
+      "score": 62,
+      "priority": "P2",
+      "evidence": [
+        "GET /services/NeftService.svc?wsdl -> HTTP 200 (text/xml)",
+        "sensitive endpoints: GetNeftStatus, InitiateNeft"
+      ],
+      "confidence": 0.95,
+      "breakdown": {
+        "auth": "ws-security",
+        "environment": "Production",
+        "documented": false,
+        "exposure": "internet-facing"
+      }
+    },
+    {
+      "id": "vendor|AWS Route 53",
+      "host": "nimbussfb.example",
+      "type": "Third-party / supply chain",
+      "title": "AWS Route 53 (DNS provider) \u2014 controls dns for the whole domain on nimbussfb.example",
+      "score": 62,
+      "priority": "P2",
+      "evidence": [
+        "ns: ns-512.awsdns-00.net -> nimbussfb.example"
+      ],
+      "confidence": 0.9,
+      "breakdown": {
+        "vendor risk": 65,
+        "dependent assets": 1,
+        "impact": "Compromise of the AWS Route 53 account lets an attacker repoint every sub-domain (netbanking, api) to attacker infrastructure and obtain valid certificates."
+      }
+    },
+    {
+      "id": "nimbussfb.example|cve|CVE-2020-11022",
+      "host": "nimbussfb.example",
+      "type": "Vulnerability",
+      "title": "CVE-2020-11022 \u2014 jQuery htmlPrefilter XSS",
+      "score": 61,
+      "priority": "P2",
+      "evidence": [
+        "Observed version 1.12.4 is inside the affected range",
+        "Technology detection confidence 0.85",
+        "Cannot verify externally (prior 0.5): Application passes untrusted HTML to jQuery DOM methods"
+      ],
+      "confidence": 0.4,
+      "breakdown": {
+        "severity (CVSS)": 6.9,
+        "EPSS": 0.99215,
+        "CISA KEV": false,
+        "exposure": "internet-facing",
+        "business criticality": "high (CMDB: public website)",
+        "applicability": "likely (0.4)"
+      }
+    },
+    {
+      "id": "nimbussfb.example|cve|CVE-2020-11023",
+      "host": "nimbussfb.example",
+      "type": "Vulnerability",
+      "title": "CVE-2020-11023 \u2014 jQuery <option> element XSS",
+      "score": 61,
+      "priority": "P2",
+      "evidence": [
+        "Observed version 1.12.4 is inside the affected range",
+        "Technology detection confidence 0.85",
+        "Cannot verify externally (prior 0.5): Application passes untrusted HTML containing <option> to jQuery DOM methods"
+      ],
+      "confidence": 0.4,
+      "breakdown": {
+        "severity (CVSS)": 6.9,
+        "EPSS": 0.84887,
+        "CISA KEV": true,
+        "exposure": "internet-facing",
+        "business criticality": "high (CMDB: public website)",
+        "applicability": "likely (0.4)"
+      }
+    },
+    {
+      "id": "www.nimbussfb.example|cve|CVE-2020-11022",
+      "host": "www.nimbussfb.example",
+      "type": "Vulnerability",
+      "title": "CVE-2020-11022 \u2014 jQuery htmlPrefilter XSS",
+      "score": 61,
+      "priority": "P2",
+      "evidence": [
+        "Observed version 1.12.4 is inside the affected range",
+        "Technology detection confidence 0.85",
+        "Cannot verify externally (prior 0.5): Application passes untrusted HTML to jQuery DOM methods"
+      ],
+      "confidence": 0.4,
+      "breakdown": {
+        "severity (CVSS)": 6.9,
+        "EPSS": 0.99215,
+        "CISA KEV": false,
+        "exposure": "internet-facing",
+        "business criticality": "high (CMDB: public website)",
+        "applicability": "likely (0.4)"
+      }
+    },
+    {
+      "id": "www.nimbussfb.example|cve|CVE-2020-11023",
+      "host": "www.nimbussfb.example",
+      "type": "Vulnerability",
+      "title": "CVE-2020-11023 \u2014 jQuery <option> element XSS",
+      "score": 61,
+      "priority": "P2",
+      "evidence": [
+        "Observed version 1.12.4 is inside the affected range",
+        "Technology detection confidence 0.85",
+        "Cannot verify externally (prior 0.5): Application passes untrusted HTML containing <option> to jQuery DOM methods"
+      ],
+      "confidence": 0.4,
+      "breakdown": {
+        "severity (CVSS)": 6.9,
+        "EPSS": 0.84887,
+        "CISA KEV": true,
+        "exposure": "internet-facing",
+        "business criticality": "high (CMDB: public website)",
+        "applicability": "likely (0.4)"
+      }
+    },
+    {
+      "id": "jenkins-qa.nimbussfb.example|nonprod_exposed|QA environment reachable from the intern",
+      "host": "jenkins-qa.nimbussfb.example",
+      "type": "Misconfiguration",
+      "title": "QA environment reachable from the internet",
+      "score": 61,
+      "priority": "P2",
+      "evidence": [
+        "classifier drivers: qa, jenkins, selfsigned"
+      ],
+      "confidence": 0.65,
+      "breakdown": {
+        "severity": "high",
+        "exploitability (est.)": 0.5,
+        "exposure": "internet-facing / QA on internet",
+        "business criticality": "high (not in CMDB; exposes a login surface)"
+      }
+    },
+    {
+      "id": "lb-mgmt.nimbussfb.example|cve|CVE-2021-41773",
+      "host": "lb-mgmt.nimbussfb.example",
+      "type": "Vulnerability",
+      "title": "CVE-2021-41773 \u2014 Apache HTTP Server path traversal / RCE",
+      "score": 61,
+      "priority": "P2",
+      "evidence": [
+        "Product detected but version not observable \u2014 cannot confirm affected range",
+        "Technology detection confidence 0.60",
+        "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'"
+      ],
+      "confidence": 0.16,
+      "breakdown": {
+        "severity (CVSS)": 9.8,
+        "EPSS": 0.99992,
+        "CISA KEV": true,
+        "exposure": "internet-facing / login/admin surface",
+        "business criticality": "high (not in CMDB; exposes a login surface)",
+        "applicability": "possible (0.17)"
+      }
+    },
+    {
+      "id": "lb-mgmt.nimbussfb.example|cve|CVE-2021-42013",
+      "host": "lb-mgmt.nimbussfb.example",
+      "type": "Vulnerability",
+      "title": "CVE-2021-42013 \u2014 Apache HTTP Server path traversal / RCE (incomplete fix of CVE-2021-41773)",
+      "score": 61,
+      "priority": "P2",
+      "evidence": [
+        "Product detected but version not observable \u2014 cannot confirm affected range",
+        "Technology detection confidence 0.60",
+        "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'"
+      ],
+      "confidence": 0.16,
+      "breakdown": {
+        "severity (CVSS)": 9.8,
+        "EPSS": 0.99964,
+        "CISA KEV": true,
+        "exposure": "internet-facing / login/admin surface",
+        "business criticality": "high (not in CMDB; exposes a login surface)",
+        "applicability": "possible (0.17)"
+      }
+    },
+    {
+      "id": "vendor|Google Tag Manager",
+      "host": "nimbussfb.example",
+      "type": "Third-party / supply chain",
+      "title": "Google Tag Manager (Analytics / tag manager) \u2014 executes javascript inside our page on nimbussfb.example",
+      "score": 61,
+      "priority": "P2",
+      "evidence": [
+        "script: https://www.googletagmanager.com/gtm.js?id=GTM-NSFB01 -> nimbussfb.example",
+        "script: https://www.googletagmanager.com/gtm.js?id=GTM-NSFB01 -> www.nimbussfb.example",
+        "script: https://www.googletagmanager.com/gtm.js?id=GTM-NSFB01 -> loans.nimbussfb.example"
+      ],
+      "confidence": 0.9,
+      "breakdown": {
+        "vendor risk": 64,
+        "dependent assets": 3,
+        "impact": "Google Tag Manager script runs on nimbussfb.example; a compromise of the vendor or its CDN lets an attacker inject code that skims credentials/OTPs or session tokens (Magecart-style)."
+      }
+    },
+    {
+      "id": "vendor|Akamai",
+      "host": "netbanking.nimbussfb.example",
+      "type": "Third-party / supply chain",
+      "title": "Akamai (CDN / WAF) \u2014 serves content on our sub-domain on netbanking.nimbussfb.example",
+      "score": 60,
+      "priority": "P2",
+      "evidence": [
+        "cname: www.nimbussfb.example.edgekey.net -> www.nimbussfb.example",
+        "cname: netbanking.nimbussfb.example.edgekey.net -> netbanking.nimbussfb.example"
+      ],
+      "confidence": 0.9,
+      "breakdown": {
+        "vendor risk": 63,
+        "dependent assets": 2,
+        "impact": "netbanking.nimbussfb.example is served by Akamai; if the vendor account/tenant is taken over or de-provisioned, content on our domain is attacker-controlled (sub-domain takeover / phishing on a trusted name)."
+      }
+    },
+    {
+      "id": "api-uat.nimbussfb.example|cert_expiring|TLS certificate expires in 21 days",
+      "host": "api-uat.nimbussfb.example",
+      "type": "Misconfiguration",
+      "title": "TLS certificate expires in 21 days",
+      "score": 59,
+      "priority": "P3",
+      "evidence": [
+        "not_after: 2026-12-30"
+      ],
+      "confidence": 0.93,
+      "breakdown": {
+        "severity": "low",
+        "exploitability (est.)": 0.3,
+        "exposure": "internet-facing / UAT on internet / no authentication",
+        "business criticality": "critical (inherited from production twin api.nimbussfb.example)"
+      }
+    },
+    {
+      "id": "old-portal.nimbussfb.example|cve|CVE-2020-11022",
+      "host": "old-portal.nimbussfb.example",
+      "type": "Vulnerability",
+      "title": "CVE-2020-11022 \u2014 jQuery htmlPrefilter XSS",
+      "score": 57,
+      "priority": "P3",
+      "evidence": [
+        "Observed version 1.4.2 is inside the affected range",
+        "Technology detection confidence 0.85",
+        "Cannot verify externally (prior 0.5): Application passes untrusted HTML to jQuery DOM methods"
+      ],
+      "confidence": 0.4,
+      "breakdown": {
+        "severity (CVSS)": 6.9,
+        "EPSS": 0.99215,
+        "CISA KEV": false,
+        "exposure": "internet-facing",
+        "business criticality": "medium (not in CMDB; default)",
+        "applicability": "likely (0.4)"
+      }
+    },
+    {
+      "id": "old-portal.nimbussfb.example|cve|CVE-2020-11023",
+      "host": "old-portal.nimbussfb.example",
+      "type": "Vulnerability",
+      "title": "CVE-2020-11023 \u2014 jQuery <option> element XSS",
+      "score": 57,
+      "priority": "P3",
+      "evidence": [
+        "Observed version 1.4.2 is inside the affected range",
+        "Technology detection confidence 0.85",
+        "Cannot verify externally (prior 0.5): Application passes untrusted HTML containing <option> to jQuery DOM methods"
+      ],
+      "confidence": 0.4,
+      "breakdown": {
+        "severity (CVSS)": 6.9,
+        "EPSS": 0.84887,
+        "CISA KEV": true,
+        "exposure": "internet-facing",
+        "business criticality": "medium (not in CMDB; default)",
+        "applicability": "likely (0.4)"
+      }
+    },
+    {
+      "id": "vpn.nimbussfb.example|self_signed|Self-signed / private-CA certificate on ",
+      "host": "vpn.nimbussfb.example",
+      "type": "Misconfiguration",
+      "title": "Self-signed / private-CA certificate on an internet-facing host",
+      "score": 56,
+      "priority": "P3",
+      "evidence": [
+        "issuer: Fortinet CA"
+      ],
+      "confidence": 0.83,
+      "breakdown": {
+        "severity": "low",
+        "exploitability (est.)": 0.3,
+        "exposure": "internet-facing / login/admin surface",
+        "business criticality": "critical (CMDB: remote access)"
+      }
+    },
+    {
+      "id": "api-uat.nimbussfb.example|cve|CVE-2021-23017",
+      "host": "api-uat.nimbussfb.example",
+      "type": "Vulnerability",
+      "title": "CVE-2021-23017 \u2014 nginx resolver off-by-one",
+      "score": 55,
+      "priority": "P3",
+      "evidence": [
+        "Observed version 1.18.0 is inside the affected range",
+        "Technology detection confidence 0.95",
+        "Cannot verify externally (prior 0.25): 'resolver' directive configured and attacker can spoof DNS responses"
+      ],
+      "confidence": 0.22,
+      "breakdown": {
+        "severity (CVSS)": 7.7,
+        "EPSS": 0.53461,
+        "CISA KEV": false,
+        "exposure": "internet-facing / UAT on internet / no authentication",
+        "business criticality": "critical (inherited from production twin api.nimbussfb.example)",
+        "applicability": "possible (0.23)"
+      }
+    },
+    {
+      "id": "vendor|Cloudflare",
+      "host": "kyc.nimbussfb.example",
+      "type": "Third-party / supply chain",
+      "title": "Cloudflare (CDN / WAF) \u2014 terminates tls / proxies traffic on kyc.nimbussfb.example",
+      "score": 54,
+      "priority": "P3",
+      "evidence": [
+        "header: cloudflare -> kyc.nimbussfb.example"
+      ],
+      "confidence": 0.9,
+      "breakdown": {
+        "vendor risk": 57,
+        "dependent assets": 1,
+        "impact": "Cloudflare terminates TLS for kyc.nimbussfb.example; a vendor-side compromise or misconfiguration exposes traffic in clear."
+      }
+    },
+    {
+      "id": "old-portal.nimbussfb.example|cert_expired|TLS certificate expired on 2024-02-01",
+      "host": "old-portal.nimbussfb.example",
+      "type": "Misconfiguration",
+      "title": "TLS certificate expired on 2024-02-01",
+      "score": 53,
+      "priority": "P3",
+      "evidence": [
+        "issuer: Thawte RSA CA 2018"
+      ],
+      "confidence": 0.99,
+      "breakdown": {
+        "severity": "medium",
+        "exploitability (est.)": 0.3,
+        "exposure": "internet-facing",
+        "business criticality": "medium (not in CMDB; default)"
+      }
+    },
+    {
+      "id": "nimbusmicrofin.example|cert_expired|TLS certificate expired on 2024-02-01",
+      "host": "nimbusmicrofin.example",
+      "type": "Misconfiguration",
+      "title": "TLS certificate expired on 2024-02-01",
+      "score": 53,
+      "priority": "P3",
+      "evidence": [
+        "issuer: Thawte RSA CA 2018"
+      ],
+      "confidence": 0.99,
+      "breakdown": {
+        "severity": "medium",
+        "exploitability (est.)": 0.3,
+        "exposure": "internet-facing",
+        "business criticality": "medium (not in CMDB; default)"
+      }
+    },
+    {
+      "id": "old-portal.nimbussfb.example|weak_tls|Deprecated TLS protocols enabled: TLSv1.",
+      "host": "old-portal.nimbussfb.example",
+      "type": "Misconfiguration",
+      "title": "Deprecated TLS protocols enabled: TLSv1.0, TLSv1.1",
+      "score": 52,
+      "priority": "P3",
+      "evidence": [
+        "TLS handshake support list"
+      ],
+      "confidence": 0.95,
+      "breakdown": {
+        "severity": "medium",
+        "exploitability (est.)": 0.3,
+        "exposure": "internet-facing",
+        "business criticality": "medium (not in CMDB; default)"
+      }
+    },
+    {
+      "id": "lb-mgmt.nimbussfb.example|self_signed|Self-signed / private-CA certificate on ",
+      "host": "lb-mgmt.nimbussfb.example",
+      "type": "Misconfiguration",
+      "title": "Self-signed / private-CA certificate on an internet-facing host",
+      "score": 52,
+      "priority": "P3",
+      "evidence": [
+        "issuer: localhost.localdomain"
+      ],
+      "confidence": 0.83,
+      "breakdown": {
+        "severity": "low",
+        "exploitability (est.)": 0.3,
+        "exposure": "internet-facing / login/admin surface",
+        "business criticality": "high (not in CMDB; exposes a login surface)"
+      }
+    },
+    {
+      "id": "nimbusmicrofin.example|weak_tls|Deprecated TLS protocols enabled: TLSv1.",
+      "host": "nimbusmicrofin.example",
+      "type": "Misconfiguration",
+      "title": "Deprecated TLS protocols enabled: TLSv1.0, TLSv1.1",
+      "score": 52,
+      "priority": "P3",
+      "evidence": [
+        "TLS handshake support list"
+      ],
+      "confidence": 0.95,
+      "breakdown": {
+        "severity": "medium",
+        "exploitability (est.)": 0.3,
+        "exposure": "internet-facing",
+        "business criticality": "medium (not in CMDB; default)"
+      }
+    }
+  ],
+  "apis": [
+    {
+      "host": "api.nimbussfb.example",
+      "path": "/openapi.json",
+      "type": "REST",
+      "version": "3.0.1",
+      "documentation": "openapi",
+      "auth": "oauth2-bearer",
+      "endpoints": [
+        "/v1/accounts",
+        "/v1/accounts/{id}/balance",
+        "/v1/payments/imps",
+        "/v1/payments/upi"
+      ],
+      "sensitive_endpoints": [
+        "/v1/accounts/{id}/balance",
+        "/v1/payments/imps",
+        "/v1/payments/upi"
+      ],
+      "documented_in_catalogue": true,
+      "environment": "Production",
+      "issues": [],
+      "evidence": "GET /openapi.json -> HTTP 200 (application/json)",
+      "confidence": 0.95
+    },
+    {
+      "host": "api.nimbussfb.example",
+      "path": "/v2/upi/collect",
+      "type": "REST",
+      "version": "v2",
+      "documentation": "none",
+      "auth": "oauth2-bearer",
+      "endpoints": [
+        "/v2/upi/collect"
+      ],
+      "sensitive_endpoints": [
+        "/v2/upi/collect"
+      ],
+      "documented_in_catalogue": false,
+      "environment": "Production",
+      "issues": [
+        "Not in the bank's API catalogue (shadow API)"
+      ],
+      "evidence": "GET /v2/upi/collect -> HTTP 401 (application/json)",
+      "confidence": 0.7
+    },
+    {
+      "host": "api-uat.nimbussfb.example",
+      "path": "/v3/api-docs",
+      "type": "REST",
+      "version": "3.0.1",
+      "documentation": "openapi",
+      "auth": "none",
+      "endpoints": [
+        "/v1/accounts",
+        "/v1/customers/search",
+        "/v1/customers/{id}/pan",
+        "/internal/reset-mpin"
+      ],
+      "sensitive_endpoints": [
+        "/internal/reset-mpin",
+        "/v1/customers/search",
+        "/v1/customers/{id}/pan"
+      ],
+      "documented_in_catalogue": false,
+      "environment": "UAT",
+      "issues": [
+        "API documentation publicly exposed on non-production host",
+        "Sensitive endpoints with no authentication observed",
+        "Not in the bank's API catalogue (shadow API)"
+      ],
+      "evidence": "GET /v3/api-docs -> HTTP 200 (application/json)",
+      "confidence": 0.95
+    },
+    {
+      "host": "api-uat.nimbussfb.example",
+      "path": "/graphql",
+      "type": "GraphQL",
+      "version": null,
+      "documentation": "graphql-introspection",
+      "auth": "none",
+      "endpoints": [],
+      "sensitive_endpoints": [],
+      "documented_in_catalogue": false,
+      "environment": "UAT",
+      "issues": [
+        "API documentation publicly exposed on non-production host",
+        "GraphQL introspection enabled on internet-facing host",
+        "Not in the bank's API catalogue (shadow API)"
+      ],
+      "evidence": "GET /graphql -> HTTP 200 (application/json)",
+      "confidence": 0.95
+    },
+    {
+      "host": "partner-api.nimbussfb.example",
+      "path": "/services/NeftService.svc?wsdl",
+      "type": "SOAP",
+      "version": null,
+      "documentation": "wsdl",
+      "auth": "ws-security",
+      "endpoints": [
+        "InitiateNeft",
+        "GetNeftStatus",
+        "ValidateBeneficiary"
+      ],
+      "sensitive_endpoints": [
+        "GetNeftStatus",
+        "InitiateNeft"
+      ],
+      "documented_in_catalogue": false,
+      "environment": "Production",
+      "issues": [
+        "Not in the bank's API catalogue (shadow API)"
+      ],
+      "evidence": "GET /services/NeftService.svc?wsdl -> HTTP 200 (text/xml)",
+      "confidence": 0.95
+    },
+    {
+      "host": "sandbox-api.nimbussfb.example",
+      "path": "/openapi.json",
+      "type": "REST",
+      "version": "3.0.1",
+      "documentation": "openapi",
+      "auth": "api-key",
+      "endpoints": [
+        "/v1/accounts",
+        "/v1/payments/upi"
+      ],
+      "sensitive_endpoints": [
+        "/v1/payments/upi"
+      ],
+      "documented_in_catalogue": false,
+      "environment": "Sandbox",
+      "issues": [
+        "API documentation publicly exposed on non-production host",
+        "Not in the bank's API catalogue (shadow API)"
+      ],
+      "evidence": "GET /openapi.json -> HTTP 200 (application/json)",
+      "confidence": 0.95
+    }
+  ],
+  "third_parties": [
+    {
+      "vendor": "Razorpay",
+      "category": "Payment gateway",
+      "links": [
+        {
+          "host": "netbanking.nimbussfb.example",
+          "mechanism": "script",
+          "evidence": "script: https://checkout.razorpay.com/v1/checkout.js",
+          "on_login_page": true
+        }
+      ],
+      "dependent_assets": [
+        "netbanking.nimbussfb.example"
+      ],
+      "risk": 94,
+      "paths": [
+        {
+          "chain": [
+            "Razorpay",
+            "Executes JavaScript inside our page",
+            "netbanking.nimbussfb.example"
+          ],
+          "impact": "Razorpay script runs on netbanking.nimbussfb.example (customer login page); a compromise of the vendor or its CDN lets an attacker inject code that skims credentials/OTPs or session tokens (Magecart-style).",
+          "criticality": "critical",
+          "evidence": "script: https://checkout.razorpay.com/v1/checkout.js"
+        }
+      ]
+    },
+    {
+      "vendor": "Hotjar",
+      "category": "Session-replay analytics",
+      "links": [
+        {
+          "host": "netbanking.nimbussfb.example",
+          "mechanism": "script",
+          "evidence": "script: https://static.hotjar.com/c/hotjar-3311.js?sv=6",
+          "on_login_page": true
+        }
+      ],
+      "dependent_assets": [
+        "netbanking.nimbussfb.example"
+      ],
+      "risk": 84,
+      "paths": [
+        {
+          "chain": [
+            "Hotjar",
+            "Executes JavaScript inside our page",
+            "netbanking.nimbussfb.example"
+          ],
+          "impact": "Hotjar script runs on netbanking.nimbussfb.example (customer login page); a compromise of the vendor or its CDN lets an attacker inject code that skims credentials/OTPs or session tokens (Magecart-style).",
+          "criticality": "critical",
+          "evidence": "script: https://static.hotjar.com/c/hotjar-3311.js?sv=6"
+        }
+      ]
+    },
+    {
+      "vendor": "Freshchat",
+      "category": "Customer chat widget",
+      "links": [
+        {
+          "host": "netbanking.nimbussfb.example",
+          "mechanism": "script",
+          "evidence": "script: https://wchat.freshchat.com/js/widget.js",
+          "on_login_page": true
+        }
+      ],
+      "dependent_assets": [
+        "netbanking.nimbussfb.example"
+      ],
+      "risk": 74,
+      "paths": [
+        {
+          "chain": [
+            "Freshchat",
+            "Executes JavaScript inside our page",
+            "netbanking.nimbussfb.example"
+          ],
+          "impact": "Freshchat script runs on netbanking.nimbussfb.example (customer login page); a compromise of the vendor or its CDN lets an attacker inject code that skims credentials/OTPs or session tokens (Magecart-style).",
+          "criticality": "critical",
+          "evidence": "script: https://wchat.freshchat.com/js/widget.js"
+        }
+      ]
+    },
+    {
+      "vendor": "Video-KYC vendor",
+      "category": "KYC / identity verification",
+      "links": [
+        {
+          "host": "kyc.nimbussfb.example",
+          "mechanism": "cname",
+          "evidence": "cname: nimbussfb.vkyc-partner.example",
+          "on_login_page": false
+        }
+      ],
+      "dependent_assets": [
+        "kyc.nimbussfb.example"
+      ],
+      "risk": 68,
+      "paths": [
+        {
+          "chain": [
+            "Video-KYC vendor",
+            "Serves content on our sub-domain",
+            "kyc.nimbussfb.example"
+          ],
+          "impact": "kyc.nimbussfb.example is served by Video-KYC vendor; if the vendor account/tenant is taken over or de-provisioned, content on our domain is attacker-controlled (sub-domain takeover / phishing on a trusted name).",
+          "criticality": "critical",
+          "evidence": "cname: nimbussfb.vkyc-partner.example"
+        }
+      ]
+    },
+    {
+      "vendor": "AWS Route 53",
+      "category": "DNS provider",
+      "links": [
+        {
+          "host": "nimbussfb.example",
+          "mechanism": "ns",
+          "evidence": "ns: ns-512.awsdns-00.net",
+          "on_login_page": false
+        }
+      ],
+      "dependent_assets": [
+        "nimbussfb.example"
+      ],
+      "risk": 65,
+      "paths": [
+        {
+          "chain": [
+            "AWS Route 53",
+            "Controls DNS for the whole domain",
+            "nimbussfb.example"
+          ],
+          "impact": "Compromise of the AWS Route 53 account lets an attacker repoint every sub-domain (netbanking, api) to attacker infrastructure and obtain valid certificates.",
+          "criticality": "high",
+          "evidence": "ns: ns-512.awsdns-00.net"
+        }
+      ]
+    },
+    {
+      "vendor": "Google Tag Manager",
+      "category": "Analytics / tag manager",
+      "links": [
+        {
+          "host": "nimbussfb.example",
+          "mechanism": "script",
+          "evidence": "script: https://www.googletagmanager.com/gtm.js?id=GTM-NSFB01",
+          "on_login_page": false
+        },
+        {
+          "host": "www.nimbussfb.example",
+          "mechanism": "script",
+          "evidence": "script: https://www.googletagmanager.com/gtm.js?id=GTM-NSFB01",
+          "on_login_page": false
+        },
+        {
+          "host": "loans.nimbussfb.example",
+          "mechanism": "script",
+          "evidence": "script: https://www.googletagmanager.com/gtm.js?id=GTM-NSFB01",
+          "on_login_page": false
+        }
+      ],
+      "dependent_assets": [
+        "loans.nimbussfb.example",
+        "nimbussfb.example",
+        "www.nimbussfb.example"
+      ],
+      "risk": 64,
+      "paths": [
+        {
+          "chain": [
+            "Google Tag Manager",
+            "Executes JavaScript inside our page",
+            "nimbussfb.example"
+          ],
+          "impact": "Google Tag Manager script runs on nimbussfb.example; a compromise of the vendor or its CDN lets an attacker inject code that skims credentials/OTPs or session tokens (Magecart-style).",
+          "criticality": "high",
+          "evidence": "script: https://www.googletagmanager.com/gtm.js?id=GTM-NSFB01"
+        },
+        {
+          "chain": [
+            "Google Tag Manager",
+            "Executes JavaScript inside our page",
+            "www.nimbussfb.example"
+          ],
+          "impact": "Google Tag Manager script runs on www.nimbussfb.example; a compromise of the vendor or its CDN lets an attacker inject code that skims credentials/OTPs or session tokens (Magecart-style).",
+          "criticality": "high",
+          "evidence": "script: https://www.googletagmanager.com/gtm.js?id=GTM-NSFB01"
+        },
+        {
+          "chain": [
+            "Google Tag Manager",
+            "Executes JavaScript inside our page",
+            "loans.nimbussfb.example"
+          ],
+          "impact": "Google Tag Manager script runs on loans.nimbussfb.example; a compromise of the vendor or its CDN lets an attacker inject code that skims credentials/OTPs or session tokens (Magecart-style).",
+          "criticality": "high",
+          "evidence": "script: https://www.googletagmanager.com/gtm.js?id=GTM-NSFB01"
+        }
+      ]
+    },
+    {
+      "vendor": "Akamai",
+      "category": "CDN / WAF",
+      "links": [
+        {
+          "host": "www.nimbussfb.example",
+          "mechanism": "cname",
+          "evidence": "cname: www.nimbussfb.example.edgekey.net",
+          "on_login_page": false
+        },
+        {
+          "host": "netbanking.nimbussfb.example",
+          "mechanism": "cname",
+          "evidence": "cname: netbanking.nimbussfb.example.edgekey.net",
+          "on_login_page": true
+        }
+      ],
+      "dependent_assets": [
+        "netbanking.nimbussfb.example",
+        "www.nimbussfb.example"
+      ],
+      "risk": 63,
+      "paths": [
+        {
+          "chain": [
+            "Akamai",
+            "Serves content on our sub-domain",
+            "www.nimbussfb.example"
+          ],
+          "impact": "www.nimbussfb.example is served by Akamai; if the vendor account/tenant is taken over or de-provisioned, content on our domain is attacker-controlled (sub-domain takeover / phishing on a trusted name).",
+          "criticality": "high",
+          "evidence": "cname: www.nimbussfb.example.edgekey.net"
+        },
+        {
+          "chain": [
+            "Akamai",
+            "Serves content on our sub-domain",
+            "netbanking.nimbussfb.example"
+          ],
+          "impact": "netbanking.nimbussfb.example is served by Akamai; if the vendor account/tenant is taken over or de-provisioned, content on our domain is attacker-controlled (sub-domain takeover / phishing on a trusted name).",
+          "criticality": "critical",
+          "evidence": "cname: netbanking.nimbussfb.example.edgekey.net"
+        }
+      ]
+    },
+    {
+      "vendor": "Cloudflare",
+      "category": "CDN / WAF",
+      "links": [
+        {
+          "host": "kyc.nimbussfb.example",
+          "mechanism": "header",
+          "evidence": "header: cloudflare",
+          "on_login_page": false
+        }
+      ],
+      "dependent_assets": [
+        "kyc.nimbussfb.example"
+      ],
+      "risk": 57,
+      "paths": [
+        {
+          "chain": [
+            "Cloudflare",
+            "Terminates TLS / proxies traffic",
+            "kyc.nimbussfb.example"
+          ],
+          "impact": "Cloudflare terminates TLS for kyc.nimbussfb.example; a vendor-side compromise or misconfiguration exposes traffic in clear.",
+          "criticality": "critical",
+          "evidence": "header: cloudflare"
+        }
+      ]
+    },
+    {
+      "vendor": "jsDelivr (open-source CDN)",
+      "category": "Open-source component CDN",
+      "links": [
+        {
+          "host": "nimbussfb.example",
+          "mechanism": "script",
+          "evidence": "script: https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.min.js",
+          "on_login_page": false
+        }
+      ],
+      "dependent_assets": [
+        "nimbussfb.example"
+      ],
+      "risk": 50,
+      "paths": [
+        {
+          "chain": [
+            "jsDelivr (open-source CDN)",
+            "Executes JavaScript inside our page",
+            "nimbussfb.example"
+          ],
+          "impact": "jsDelivr (open-source CDN) script runs on nimbussfb.example; a compromise of the vendor or its CDN lets an attacker inject code that skims credentials/OTPs or session tokens (Magecart-style).",
+          "criticality": "high",
+          "evidence": "script: https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.min.js"
+        }
+      ]
+    },
+    {
+      "vendor": "Amazon Web Services",
+      "category": "Cloud hosting",
+      "links": [
+        {
+          "host": "loans.nimbussfb.example",
+          "mechanism": "cname",
+          "evidence": "cname: loans-prod-123.ap-south-1.elb.amazonaws.com",
+          "on_login_page": false
+        },
+        {
+          "host": "assets.nimbussfb.example",
+          "mechanism": "cname",
+          "evidence": "cname: nimbus-static-assets.s3.ap-south-1.amazonaws.com",
+          "on_login_page": false
+        },
+        {
+          "host": "promo-diwali.nimbussfb.example",
+          "mechanism": "cname",
+          "evidence": "cname: nimbus-diwali-2025.s3-website.ap-south-1.amazonaws.com",
+          "on_login_page": false
+        }
+      ],
+      "dependent_assets": [
+        "assets.nimbussfb.example",
+        "loans.nimbussfb.example",
+        "promo-diwali.nimbussfb.example"
+      ],
+      "risk": 45,
+      "paths": [
+        {
+          "chain": [
+            "Amazon Web Services",
+            "Serves content on our sub-domain",
+            "loans.nimbussfb.example"
+          ],
+          "impact": "loans.nimbussfb.example is served by Amazon Web Services; if the vendor account/tenant is taken over or de-provisioned, content on our domain is attacker-controlled (sub-domain takeover / phishing on a trusted name).",
+          "criticality": "high",
+          "evidence": "cname: loans-prod-123.ap-south-1.elb.amazonaws.com"
+        },
+        {
+          "chain": [
+            "Amazon Web Services",
+            "Serves content on our sub-domain",
+            "assets.nimbussfb.example"
+          ],
+          "impact": "assets.nimbussfb.example is served by Amazon Web Services; if the vendor account/tenant is taken over or de-provisioned, content on our domain is attacker-controlled (sub-domain takeover / phishing on a trusted name).",
+          "criticality": "medium",
+          "evidence": "cname: nimbus-static-assets.s3.ap-south-1.amazonaws.com"
+        },
+        {
+          "chain": [
+            "Amazon Web Services",
+            "Serves content on our sub-domain",
+            "promo-diwali.nimbussfb.example"
+          ],
+          "impact": "promo-diwali.nimbussfb.example is served by Amazon Web Services; if the vendor account/tenant is taken over or de-provisioned, content on our domain is attacker-controlled (sub-domain takeover / phishing on a trusted name).",
+          "criticality": "medium",
+          "evidence": "cname: nimbus-diwali-2025.s3-website.ap-south-1.amazonaws.com"
+        }
+      ]
+    },
+    {
+      "vendor": "Freshdesk",
+      "category": "CRM / helpdesk",
+      "links": [
+        {
+          "host": "nimbussfb.example",
+          "mechanism": "spf",
+          "evidence": "spf: _spf.freshdesk.com",
+          "on_login_page": false
+        },
+        {
+          "host": "support.nimbussfb.example",
+          "mechanism": "cname",
+          "evidence": "cname: nimbussfb.freshdesk.com",
+          "on_login_page": false
+        }
+      ],
+      "dependent_assets": [
+        "nimbussfb.example",
+        "support.nimbussfb.example"
+      ],
+      "risk": 43,
+      "paths": [
+        {
+          "chain": [
+            "Freshdesk",
+            "Authorised to send email as our domain",
+            "nimbussfb.example"
+          ],
+          "impact": "Freshdesk may send mail as our domain; a compromised Freshdesk account can send authentic-looking phishing.",
+          "criticality": "high",
+          "evidence": "spf: _spf.freshdesk.com"
+        },
+        {
+          "chain": [
+            "Freshdesk",
+            "Serves content on our sub-domain",
+            "support.nimbussfb.example"
+          ],
+          "impact": "support.nimbussfb.example is served by Freshdesk; if the vendor account/tenant is taken over or de-provisioned, content on our domain is attacker-controlled (sub-domain takeover / phishing on a trusted name).",
+          "criticality": "medium",
+          "evidence": "cname: nimbussfb.freshdesk.com"
+        }
+      ]
+    },
+    {
+      "vendor": "Microsoft 365",
+      "category": "Email / collaboration",
+      "links": [
+        {
+          "host": "nimbussfb.example",
+          "mechanism": "mx",
+          "evidence": "mx: nimbussfb-example.mail.protection.outlook.com",
+          "on_login_page": false
+        },
+        {
+          "host": "nimbussfb.example",
+          "mechanism": "spf",
+          "evidence": "spf: spf.protection.outlook.com",
+          "on_login_page": false
+        }
+      ],
+      "dependent_assets": [
+        "nimbussfb.example"
+      ],
+      "risk": 38,
+      "paths": [
+        {
+          "chain": [
+            "Microsoft 365",
+            "Receives all inbound email",
+            "nimbussfb.example"
+          ],
+          "impact": "All inbound email (incl. OTP/alerts replies, vendor invoices) flows through Microsoft 365; account takeover enables BEC and data exfiltration.",
+          "criticality": "high",
+          "evidence": "mx: nimbussfb-example.mail.protection.outlook.com"
+        },
+        {
+          "chain": [
+            "Microsoft 365",
+            "Authorised to send email as our domain",
+            "nimbussfb.example"
+          ],
+          "impact": "Microsoft 365 may send mail as our domain; a compromised Microsoft 365 account can send authentic-looking phishing.",
+          "criticality": "high",
+          "evidence": "spf: spf.protection.outlook.com"
+        }
+      ]
+    },
+    {
+      "vendor": "Twilio SendGrid",
+      "category": "Email delivery",
+      "links": [
+        {
+          "host": "nimbussfb.example",
+          "mechanism": "spf",
+          "evidence": "spf: sendgrid.net",
+          "on_login_page": false
+        }
+      ],
+      "dependent_assets": [
+        "nimbussfb.example"
+      ],
+      "risk": 26,
+      "paths": [
+        {
+          "chain": [
+            "Twilio SendGrid",
+            "Authorised to send email as our domain",
+            "nimbussfb.example"
+          ],
+          "impact": "Twilio SendGrid may send mail as our domain; a compromised Twilio SendGrid account can send authentic-looking phishing.",
+          "criticality": "high",
+          "evidence": "spf: sendgrid.net"
+        }
+      ]
+    },
+    {
+      "vendor": "Atlassian",
+      "category": "Collaboration SaaS",
+      "links": [
+        {
+          "host": "nimbussfb.example",
+          "mechanism": "txt",
+          "evidence": "txt: atlassian-domain-verification=Zx81",
+          "on_login_page": false
+        }
+      ],
+      "dependent_assets": [
+        "nimbussfb.example"
+      ],
+      "risk": 14,
+      "paths": [
+        {
+          "chain": [
+            "Atlassian",
+            "Holds a verified account for our domain",
+            "nimbussfb.example"
+          ],
+          "impact": "A verified Atlassian account exists for our domain; whoever controls it inherits domain trust.",
+          "criticality": "high",
+          "evidence": "txt: atlassian-domain-verification=Zx81"
+        }
+      ]
+    },
+    {
+      "vendor": "Darwinbox",
+      "category": "HR platform",
+      "links": [
+        {
+          "host": "careers.nimbussfb.example",
+          "mechanism": "cname",
+          "evidence": "cname: nimbussfb.darwinbox.in",
+          "on_login_page": false
+        }
+      ],
+      "dependent_assets": [
+        "careers.nimbussfb.example"
+      ],
+      "risk": 11,
+      "paths": [
+        {
+          "chain": [
+            "Darwinbox",
+            "Serves content on our sub-domain",
+            "careers.nimbussfb.example"
+          ],
+          "impact": "careers.nimbussfb.example is served by Darwinbox; if the vendor account/tenant is taken over or de-provisioned, content on our domain is attacker-controlled (sub-domain takeover / phishing on a trusted name).",
+          "criticality": "low",
+          "evidence": "cname: nimbussfb.darwinbox.in"
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "category": "Search / web services",
+      "links": [
+        {
+          "host": "nimbussfb.example",
+          "mechanism": "txt",
+          "evidence": "txt: google-site-verification=abc123",
+          "on_login_page": false
+        }
+      ],
+      "dependent_assets": [
+        "nimbussfb.example"
+      ],
+      "risk": 6,
+      "paths": [
+        {
+          "chain": [
+            "Google",
+            "Holds a verified account for our domain",
+            "nimbussfb.example"
+          ],
+          "impact": "A verified Google account exists for our domain; whoever controls it inherits domain trust.",
+          "criticality": "high",
+          "evidence": "txt: google-site-verification=abc123"
+        }
+      ]
+    },
+    {
+      "vendor": "Atlassian Statuspage",
+      "category": "Status page",
+      "links": [
+        {
+          "host": "status.nimbussfb.example",
+          "mechanism": "cname",
+          "evidence": "cname: nimbussfb.statuspage.io",
+          "on_login_page": false
+        }
+      ],
+      "dependent_assets": [
+        "status.nimbussfb.example"
+      ],
+      "risk": 6,
+      "paths": [
+        {
+          "chain": [
+            "Atlassian Statuspage",
+            "Serves content on our sub-domain",
+            "status.nimbussfb.example"
+          ],
+          "impact": "status.nimbussfb.example is served by Atlassian Statuspage; if the vendor account/tenant is taken over or de-provisioned, content on our domain is attacker-controlled (sub-domain takeover / phishing on a trusted name).",
+          "criticality": "low",
+          "evidence": "cname: nimbussfb.statuspage.io"
+        }
+      ]
+    }
+  ],
+  "org": {
+    "name": "Nimbus Small Finance Bank Ltd",
+    "short": "Nimbus SFB",
+    "seed_domains": [
+      "nimbussfb.example"
+    ],
+    "brand_tokens": [
+      "nimbus",
+      "nsfb",
+      "nimbussfb"
+    ],
+    "known_tracking_ids": [
+      "GTM-NSFB01",
+      "UA-55501-1"
+    ],
+    "known_cert_orgs": [
+      "Nimbus Small Finance Bank Ltd"
+    ],
+    "known_favicon": "9f2b1c7e",
+    "known_asns": [
+      64512
+    ]
+  },
+  "scan": {
+    "id": "scan-2026-12-09T02:00Z",
+    "taken_at": "2026-12-09T02:00:00Z",
+    "previous": "scan-2026-12-08T02:00Z"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "internet",
+        "label": "Internet",
+        "kind": "internet"
+      },
+      {
+        "id": "org",
+        "label": "Nimbus SFB",
+        "kind": "org"
+      },
+      {
+        "id": "nimbussfb.example",
+        "label": "nimbussfb.example",
+        "kind": "asset",
+        "env": "Production",
+        "risk": 62,
+        "shadow": false,
+        "lookalike": false,
+        "criticality": "high"
+      },
+      {
+        "id": "ip:23.45.10.11",
+        "label": "23.45.10.11\nAS20940",
+        "kind": "ip"
+      },
+      {
+        "id": "tech:akamai:cdn:?",
+        "label": "cdn",
+        "kind": "tech"
+      },
+      {
+        "id": "tech:jquery:jquery:1.12.4",
+        "label": "jquery 1.12.4",
+        "kind": "tech"
+      },
+      {
+        "id": "tech:twbs:bootstrap:4.6.0",
+        "label": "bootstrap 4.6.0",
+        "kind": "tech"
+      },
+      {
+        "id": "cve:CVE-2020-11022",
+        "label": "CVE-2020-11022",
+        "kind": "cve",
+        "kev": false
+      },
+      {
+        "id": "cve:CVE-2020-11023",
+        "label": "CVE-2020-11023",
+        "kind": "cve",
+        "kev": true
+      },
+      {
+        "id": "www.nimbussfb.example",
+        "label": "www",
+        "kind": "asset",
+        "env": "Production",
+        "risk": 61,
+        "shadow": false,
+        "lookalike": false,
+        "criticality": "high"
+      },
+      {
+        "id": "netbanking.nimbussfb.example",
+        "label": "netbanking",
+        "kind": "asset",
+        "env": "Production",
+        "risk": 89,
+        "shadow": false,
+        "lookalike": false,
+        "criticality": "critical"
+      },
+      {
+        "id": "ip:23.45.10.12",
+        "label": "23.45.10.12\nAS20940",
+        "kind": "ip"
+      },
+      {
+        "id": "tech:f5:big-ip:?",
+        "label": "big-ip",
+        "kind": "tech"
+      },
+      {
+        "id": "tech:java:servlet_container:?",
+        "label": "servlet_container",
+        "kind": "tech"
+      },
+      {
+        "id": "api.nimbussfb.example",
+        "label": "api",
+        "kind": "asset",
+        "env": "Production",
+        "risk": 63,
+        "shadow": false,
+        "lookalike": false,
+        "criticality": "critical"
+      },
+      {
+        "id": "ip:13.200.10.45",
+        "label": "13.200.10.45\nAS16509",
+        "kind": "ip"
+      },
+      {
+        "id": "tech:kong:gateway:3.4.2",
+        "label": "gateway 3.4.2",
+        "kind": "tech"
+      },
+      {
+        "id": "api-uat.nimbussfb.example",
+        "label": "api-uat",
+        "kind": "asset",
+        "env": "UAT",
+        "risk": 86,
+        "shadow": true,
+        "lookalike": false,
+        "criticality": "critical"
+      },
+      {
+        "id": "ip:13.200.10.21",
+        "label": "13.200.10.21\nAS16509",
+        "kind": "ip"
+      },
+      {
+        "id": "tech:vmware:spring_boot:2.6.3",
+        "label": "spring_boot 2.6.3",
+        "kind": "tech"
+      },
+      {
+        "id": "tech:f5:nginx:1.18.0",
+        "label": "nginx 1.18.0",
+        "kind": "tech"
+      },
+      {
+        "id": "tech:vmware:spring_framework:5.3.15",
+        "label": "spring_framework 5.3.15",
+        "kind": "tech"
+      },
+      {
+        "id": "cve:CVE-2022-22965",
+        "label": "CVE-2022-22965",
+        "kind": "cve",
+        "kev": true
+      },
+      {
+        "id": "cve:CVE-2021-23017",
+        "label": "CVE-2021-23017",
+        "kind": "cve",
+        "kev": false
+      },
+      {
+        "id": "uat-netbanking.nimbussfb.example",
+        "label": "uat-netbanking",
+        "kind": "asset",
+        "env": "UAT",
+        "risk": 94,
+        "shadow": true,
+        "lookalike": false,
+        "criticality": "critical"
+      },
+      {
+        "id": "ip:203.0.113.25",
+        "label": "203.0.113.25\nAS64512",
+        "kind": "ip"
+      },
+      {
+        "id": "tech:apache:tomcat:9.0.30",
+        "label": "tomcat 9.0.30",
+        "kind": "tech"
+      },
+      {
+        "id": "cve:CVE-2020-1938",
+        "label": "CVE-2020-1938",
+        "kind": "cve",
+        "kev": true
+      },
+      {
+        "id": "loans.nimbussfb.example",
+        "label": "loans",
+        "kind": "asset",
+        "env": "Production",
+        "risk": 0,
+        "shadow": false,
+        "lookalike": false,
+        "criticality": "high"
+      },
+      {
+        "id": "ip:13.200.11.9",
+        "label": "13.200.11.9\nAS16509",
+        "kind": "ip"
+      },
+      {
+        "id": "tech:vercel:next.js:?",
+        "label": "next.js",
+        "kind": "tech"
+      },
+      {
+        "id": "tech:f5:nginx:?",
+        "label": "nginx",
+        "kind": "tech"
+      },
+      {
+        "id": "dev-loans.nimbussfb.example",
+        "label": "dev-loans",
+        "kind": "asset",
+        "env": "Development",
+        "risk": 85,
+        "shadow": true,
+        "lookalike": false,
+        "criticality": "high"
+      },
+      {
+        "id": "ip:13.200.11.77",
+        "label": "13.200.11.77\nAS16509",
+        "kind": "ip"
+      },
+      {
+        "id": "tech:apache:http_server:2.4.49",
+        "label": "http_server 2.4.49",
+        "kind": "tech"
+      },
+      {
+        "id": "cve:CVE-2021-41773",
+        "label": "CVE-2021-41773",
+        "kind": "cve",
+        "kev": true
+      },
+      {
+        "id": "cve:CVE-2021-42013",
+        "label": "CVE-2021-42013",
+        "kind": "cve",
+        "kev": true
+      },
+      {
+        "id": "kyc.nimbussfb.example",
+        "label": "kyc",
+        "kind": "asset",
+        "env": "Production",
+        "risk": 65,
+        "shadow": false,
+        "lookalike": false,
+        "criticality": "critical"
+      },
+      {
+        "id": "ip:104.18.2.3",
+        "label": "104.18.2.3\nAS13335",
+        "kind": "ip"
+      },
+      {
+        "id": "tech:cloudflare:cdn:?",
+        "label": "cdn",
+        "kind": "tech"
+      },
+      {
+        "id": "vpn.nimbussfb.example",
+        "label": "vpn",
+        "kind": "asset",
+        "env": "Production",
+        "risk": 68,
+        "shadow": false,
+        "lookalike": false,
+        "criticality": "critical"
+      },
+      {
+        "id": "ip:203.0.113.10",
+        "label": "203.0.113.10\nAS64512",
+        "kind": "ip"
+      },
+      {
+        "id": "tech:fortinet:fortios:?",
+        "label": "fortios",
+        "kind": "tech"
+      },
+      {
+        "id": "cve:CVE-2018-13379",
+        "label": "CVE-2018-13379",
+        "kind": "cve",
+        "kev": true
+      },
+      {
+        "id": "mail.nimbussfb.example",
+        "label": "mail",
+        "kind": "asset",
+        "env": "Production",
+        "risk": 0,
+        "shadow": false,
+        "lookalike": false,
+        "criticality": "medium"
+      },
+      {
+        "id": "careers.nimbussfb.example",
+        "label": "careers",
+        "kind": "asset",
+        "env": "Production",
+        "risk": 0,
+        "shadow": false,
+        "lookalike": false,
+        "criticality": "low"
+      },
+      {
+        "id": "ip:13.126.1.1",
+        "label": "13.126.1.1\nAS16509",
+        "kind": "ip"
+      },
+      {
+        "id": "support.nimbussfb.example",
+        "label": "support",
+        "kind": "asset",
+        "env": "Production",
+        "risk": 0,
+        "shadow": false,
+        "lookalike": false,
+        "criticality": "medium"
+      },
+      {
+        "id": "ip:52.66.1.1",
+        "label": "52.66.1.1\nAS16509",
+        "kind": "ip"
+      },
+      {
+        "id": "tech:freshworks:freshdesk:?",
+        "label": "freshdesk",
+        "kind": "tech"
+      },
+      {
+        "id": "status.nimbussfb.example",
+        "label": "status",
+        "kind": "asset",
+        "env": "Production",
+        "risk": 0,
+        "shadow": false,
+        "lookalike": false,
+        "criticality": "low"
+      },
+      {
+        "id": "tech:atlassian:statuspage:?",
+        "label": "statuspage",
+        "kind": "tech"
+      },
+      {
+        "id": "assets.nimbussfb.example",
+        "label": "assets",
+        "kind": "asset",
+        "env": "Production",
+        "risk": 0,
+        "shadow": false,
+        "lookalike": false,
+        "criticality": "medium"
+      },
+      {
+        "id": "ip:52.219.1.1",
+        "label": "52.219.1.1\nAS16509",
+        "kind": "ip"
+      },
+      {
+        "id": "tech:amazon:s3:?",
+        "label": "s3",
+        "kind": "tech"
+      },
+      {
+        "id": "promo-diwali.nimbussfb.example",
+        "label": "promo-diwali",
+        "kind": "asset",
+        "env": "Production",
+        "risk": 73,
+        "shadow": true,
+        "lookalike": false,
+        "criticality": "medium"
+      },
+      {
+        "id": "ip:52.219.2.2",
+        "label": "52.219.2.2\nAS16509",
+        "kind": "ip"
+      },
+      {
+        "id": "grafana.nimbussfb.example",
+        "label": "grafana",
+        "kind": "asset",
+        "env": "Production",
+        "risk": 85,
+        "shadow": true,
+        "lookalike": false,
+        "criticality": "high"
+      },
+      {
+        "id": "ip:13.200.12.5",
+        "label": "13.200.12.5\nAS16509",
+        "kind": "ip"
+      },
+      {
+        "id": "tech:grafana:grafana:8.3.0",
+        "label": "grafana 8.3.0",
+        "kind": "tech"
+      },
+      {
+        "id": "cve:CVE-2021-43798",
+        "label": "CVE-2021-43798",
+        "kind": "cve",
+        "kev": true
+      },
+      {
+        "id": "jenkins-qa.nimbussfb.example",
+        "label": "jenkins-qa",
+        "kind": "asset",
+        "env": "QA",
+        "risk": 86,
+        "shadow": true,
+        "lookalike": false,
+        "criticality": "high"
+      },
+      {
+        "id": "ip:203.0.113.30",
+        "label": "203.0.113.30\nAS64512",
+        "kind": "ip"
+      },
+      {
+        "id": "tech:jenkins:jenkins:2.441",
+        "label": "jenkins 2.441",
+        "kind": "tech"
+      },
+      {
+        "id": "cve:CVE-2024-23897",
+        "label": "CVE-2024-23897",
+        "kind": "cve",
+        "kev": true
+      },
+      {
+        "id": "partner-api.nimbussfb.example",
+        "label": "partner-api",
+        "kind": "asset",
+        "env": "Production",
+        "risk": 62,
+        "shadow": true,
+        "lookalike": false,
+        "criticality": "medium"
+      },
+      {
+        "id": "ip:203.0.113.40",
+        "label": "203.0.113.40\nAS64512",
+        "kind": "ip"
+      },
+      {
+        "id": "tech:microsoft:iis:10.0",
+        "label": "iis 10.0",
+        "kind": "tech"
+      },
+      {
+        "id": "tech:microsoft:asp.net:4.0",
+        "label": "asp.net 4.0",
+        "kind": "tech"
+      },
+      {
+        "id": "sandbox-api.nimbussfb.example",
+        "label": "sandbox-api",
+        "kind": "asset",
+        "env": "Sandbox",
+        "risk": 73,
+        "shadow": true,
+        "lookalike": false,
+        "criticality": "critical"
+      },
+      {
+        "id": "ip:13.200.10.60",
+        "label": "13.200.10.60\nAS16509",
+        "kind": "ip"
+      },
+      {
+        "id": "old-portal.nimbussfb.example",
+        "label": "old-portal",
+        "kind": "asset",
+        "env": "Production",
+        "risk": 62,
+        "shadow": true,
+        "lookalike": false,
+        "criticality": "medium"
+      },
+      {
+        "id": "ip:203.0.113.50",
+        "label": "203.0.113.50\nAS64512",
+        "kind": "ip"
+      },
+      {
+        "id": "tech:microsoft:asp.net:2.0",
+        "label": "asp.net 2.0",
+        "kind": "tech"
+      },
+      {
+        "id": "tech:microsoft:iis:7.5",
+        "label": "iis 7.5",
+        "kind": "tech"
+      },
+      {
+        "id": "tech:jquery:jquery:1.4.2",
+        "label": "jquery 1.4.2",
+        "kind": "tech"
+      },
+      {
+        "id": "sftp.nimbussfb.example",
+        "label": "sftp",
+        "kind": "asset",
+        "env": "Production",
+        "risk": 77,
+        "shadow": false,
+        "lookalike": false,
+        "criticality": "high"
+      },
+      {
+        "id": "ip:203.0.113.60",
+        "label": "203.0.113.60\nAS64512",
+        "kind": "ip"
+      },
+      {
+        "id": "tech:openbsd:openssh:8.9",
+        "label": "openssh 8.9",
+        "kind": "tech"
+      },
+      {
+        "id": "cve:CVE-2024-6387",
+        "label": "CVE-2024-6387",
+        "kind": "cve",
+        "kev": false
+      },
+      {
+        "id": "lb-mgmt.nimbussfb.example",
+        "label": "lb-mgmt",
+        "kind": "asset",
+        "env": "Production",
+        "risk": 75,
+        "shadow": true,
+        "lookalike": false,
+        "criticality": "high"
+      },
+      {
+        "id": "ip:203.0.113.70",
+        "label": "203.0.113.70\nAS64512",
+        "kind": "ip"
+      },
+      {
+        "id": "tech:apache:http_server:?",
+        "label": "http_server",
+        "kind": "tech"
+      },
+      {
+        "id": "cve:CVE-2022-1388",
+        "label": "CVE-2022-1388",
+        "kind": "cve",
+        "kev": true
+      },
+      {
+        "id": "nimbusmicrofin.example",
+        "label": "nimbusmicrofin.example",
+        "kind": "asset",
+        "env": "Production",
+        "risk": 62,
+        "shadow": true,
+        "lookalike": false,
+        "criticality": "medium"
+      },
+      {
+        "id": "nimbussfb-kyc-update.example",
+        "label": "nimbussfb-kyc-update.example",
+        "kind": "asset",
+        "env": "Production",
+        "risk": 86,
+        "shadow": false,
+        "lookalike": true,
+        "criticality": "high"
+      },
+      {
+        "id": "vendor:Razorpay",
+        "label": "Razorpay",
+        "kind": "vendor",
+        "risk": 94
+      },
+      {
+        "id": "vendor:Hotjar",
+        "label": "Hotjar",
+        "kind": "vendor",
+        "risk": 84
+      },
+      {
+        "id": "vendor:Freshchat",
+        "label": "Freshchat",
+        "kind": "vendor",
+        "risk": 74
+      },
+      {
+        "id": "vendor:Video-KYC vendor",
+        "label": "Video-KYC vendor",
+        "kind": "vendor",
+        "risk": 68
+      },
+      {
+        "id": "vendor:AWS Route 53",
+        "label": "AWS Route 53",
+        "kind": "vendor",
+        "risk": 65
+      },
+      {
+        "id": "vendor:Google Tag Manager",
+        "label": "Google Tag Manager",
+        "kind": "vendor",
+        "risk": 64
+      },
+      {
+        "id": "vendor:Akamai",
+        "label": "Akamai",
+        "kind": "vendor",
+        "risk": 63
+      },
+      {
+        "id": "vendor:Cloudflare",
+        "label": "Cloudflare",
+        "kind": "vendor",
+        "risk": 57
+      },
+      {
+        "id": "vendor:jsDelivr (open-source CDN)",
+        "label": "jsDelivr (open-source CDN)",
+        "kind": "vendor",
+        "risk": 50
+      },
+      {
+        "id": "vendor:Amazon Web Services",
+        "label": "Amazon Web Services",
+        "kind": "vendor",
+        "risk": 45
+      },
+      {
+        "id": "vendor:Freshdesk",
+        "label": "Freshdesk",
+        "kind": "vendor",
+        "risk": 43
+      },
+      {
+        "id": "vendor:Microsoft 365",
+        "label": "Microsoft 365",
+        "kind": "vendor",
+        "risk": 38
+      },
+      {
+        "id": "vendor:Twilio SendGrid",
+        "label": "Twilio SendGrid",
+        "kind": "vendor",
+        "risk": 26
+      },
+      {
+        "id": "vendor:Atlassian",
+        "label": "Atlassian",
+        "kind": "vendor",
+        "risk": 14
+      },
+      {
+        "id": "vendor:Darwinbox",
+        "label": "Darwinbox",
+        "kind": "vendor",
+        "risk": 11
+      },
+      {
+        "id": "vendor:Google",
+        "label": "Google",
+        "kind": "vendor",
+        "risk": 6
+      },
+      {
+        "id": "vendor:Atlassian Statuspage",
+        "label": "Atlassian Statuspage",
+        "kind": "vendor",
+        "risk": 6
+      }
+    ],
+    "edges": [
+      {
+        "from": "internet",
+        "to": "nimbussfb.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "www.nimbussfb.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "netbanking.nimbussfb.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "api.nimbussfb.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "api-uat.nimbussfb.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "uat-netbanking.nimbussfb.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "loans.nimbussfb.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "dev-loans.nimbussfb.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "kyc.nimbussfb.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "vpn.nimbussfb.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "mail.nimbussfb.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "careers.nimbussfb.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "support.nimbussfb.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "status.nimbussfb.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "assets.nimbussfb.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "promo-diwali.nimbussfb.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "grafana.nimbussfb.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "jenkins-qa.nimbussfb.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "partner-api.nimbussfb.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "sandbox-api.nimbussfb.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "old-portal.nimbussfb.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "sftp.nimbussfb.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "lb-mgmt.nimbussfb.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "nimbusmicrofin.example",
+        "rel": "EXPOSES"
+      },
+      {
+        "from": "internet",
+        "to": "nimbussfb-kyc-update.example",
+        "rel": "IMPERSONATES"
+      },
+      {
+        "from": "org",
+        "to": "nimbussfb.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "org",
+        "to": "www.nimbussfb.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "org",
+        "to": "netbanking.nimbussfb.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "org",
+        "to": "api.nimbussfb.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "org",
+        "to": "api-uat.nimbussfb.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "org",
+        "to": "uat-netbanking.nimbussfb.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "org",
+        "to": "loans.nimbussfb.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "org",
+        "to": "dev-loans.nimbussfb.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "org",
+        "to": "kyc.nimbussfb.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "org",
+        "to": "vpn.nimbussfb.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "org",
+        "to": "mail.nimbussfb.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "org",
+        "to": "careers.nimbussfb.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "org",
+        "to": "support.nimbussfb.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "org",
+        "to": "status.nimbussfb.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "org",
+        "to": "assets.nimbussfb.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "org",
+        "to": "promo-diwali.nimbussfb.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "org",
+        "to": "grafana.nimbussfb.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "org",
+        "to": "jenkins-qa.nimbussfb.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "org",
+        "to": "partner-api.nimbussfb.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "org",
+        "to": "sandbox-api.nimbussfb.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "org",
+        "to": "old-portal.nimbussfb.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "org",
+        "to": "sftp.nimbussfb.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "org",
+        "to": "lb-mgmt.nimbussfb.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "org",
+        "to": "nimbusmicrofin.example",
+        "rel": "OWNS"
+      },
+      {
+        "from": "nimbussfb.example",
+        "to": "ip:23.45.10.11",
+        "rel": "RESOLVES_TO"
+      },
+      {
+        "from": "nimbussfb.example",
+        "to": "tech:akamai:cdn:?",
+        "rel": "RUNS"
+      },
+      {
+        "from": "nimbussfb.example",
+        "to": "tech:jquery:jquery:1.12.4",
+        "rel": "RUNS"
+      },
+      {
+        "from": "nimbussfb.example",
+        "to": "tech:twbs:bootstrap:4.6.0",
+        "rel": "RUNS"
+      },
+      {
+        "from": "nimbussfb.example",
+        "to": "netbanking.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "nimbussfb.example",
+        "to": "www.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "nimbussfb.example",
+        "to": "dev-loans.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "nimbussfb.example",
+        "to": "loans.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "tech:jquery:jquery:1.12.4",
+        "to": "cve:CVE-2020-11022",
+        "rel": "VULNERABLE_TO"
+      },
+      {
+        "from": "tech:jquery:jquery:1.12.4",
+        "to": "cve:CVE-2020-11023",
+        "rel": "VULNERABLE_TO"
+      },
+      {
+        "from": "www.nimbussfb.example",
+        "to": "ip:23.45.10.11",
+        "rel": "RESOLVES_TO"
+      },
+      {
+        "from": "www.nimbussfb.example",
+        "to": "tech:akamai:cdn:?",
+        "rel": "RUNS"
+      },
+      {
+        "from": "www.nimbussfb.example",
+        "to": "tech:jquery:jquery:1.12.4",
+        "rel": "RUNS"
+      },
+      {
+        "from": "www.nimbussfb.example",
+        "to": "netbanking.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "www.nimbussfb.example",
+        "to": "nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "www.nimbussfb.example",
+        "to": "dev-loans.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "www.nimbussfb.example",
+        "to": "loans.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "netbanking.nimbussfb.example",
+        "to": "ip:23.45.10.12",
+        "rel": "RESOLVES_TO"
+      },
+      {
+        "from": "netbanking.nimbussfb.example",
+        "to": "tech:akamai:cdn:?",
+        "rel": "RUNS"
+      },
+      {
+        "from": "netbanking.nimbussfb.example",
+        "to": "tech:f5:big-ip:?",
+        "rel": "RUNS"
+      },
+      {
+        "from": "netbanking.nimbussfb.example",
+        "to": "tech:java:servlet_container:?",
+        "rel": "RUNS"
+      },
+      {
+        "from": "netbanking.nimbussfb.example",
+        "to": "www.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "netbanking.nimbussfb.example",
+        "to": "nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "netbanking.nimbussfb.example",
+        "to": "dev-loans.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "netbanking.nimbussfb.example",
+        "to": "loans.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "tech:f5:big-ip:?",
+        "to": "cve:CVE-2022-1388",
+        "rel": "VULNERABLE_TO"
+      },
+      {
+        "from": "api.nimbussfb.example",
+        "to": "ip:13.200.10.45",
+        "rel": "RESOLVES_TO"
+      },
+      {
+        "from": "api.nimbussfb.example",
+        "to": "tech:kong:gateway:3.4.2",
+        "rel": "RUNS"
+      },
+      {
+        "from": "api-uat.nimbussfb.example",
+        "to": "ip:13.200.10.21",
+        "rel": "RESOLVES_TO"
+      },
+      {
+        "from": "api-uat.nimbussfb.example",
+        "to": "tech:vmware:spring_boot:2.6.3",
+        "rel": "RUNS"
+      },
+      {
+        "from": "api-uat.nimbussfb.example",
+        "to": "tech:f5:nginx:1.18.0",
+        "rel": "RUNS"
+      },
+      {
+        "from": "api-uat.nimbussfb.example",
+        "to": "tech:vmware:spring_framework:5.3.15",
+        "rel": "RUNS"
+      },
+      {
+        "from": "tech:f5:nginx:1.18.0",
+        "to": "cve:CVE-2021-23017",
+        "rel": "VULNERABLE_TO"
+      },
+      {
+        "from": "tech:vmware:spring_framework:5.3.15",
+        "to": "cve:CVE-2022-22965",
+        "rel": "VULNERABLE_TO"
+      },
+      {
+        "from": "uat-netbanking.nimbussfb.example",
+        "to": "ip:203.0.113.25",
+        "rel": "RESOLVES_TO"
+      },
+      {
+        "from": "uat-netbanking.nimbussfb.example",
+        "to": "tech:apache:tomcat:9.0.30",
+        "rel": "RUNS"
+      },
+      {
+        "from": "uat-netbanking.nimbussfb.example",
+        "to": "tech:java:servlet_container:?",
+        "rel": "RUNS"
+      },
+      {
+        "from": "tech:apache:tomcat:9.0.30",
+        "to": "cve:CVE-2020-1938",
+        "rel": "VULNERABLE_TO"
+      },
+      {
+        "from": "loans.nimbussfb.example",
+        "to": "ip:13.200.11.9",
+        "rel": "RESOLVES_TO"
+      },
+      {
+        "from": "loans.nimbussfb.example",
+        "to": "tech:vercel:next.js:?",
+        "rel": "RUNS"
+      },
+      {
+        "from": "loans.nimbussfb.example",
+        "to": "tech:f5:nginx:?",
+        "rel": "RUNS"
+      },
+      {
+        "from": "loans.nimbussfb.example",
+        "to": "netbanking.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "loans.nimbussfb.example",
+        "to": "www.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "loans.nimbussfb.example",
+        "to": "nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "loans.nimbussfb.example",
+        "to": "dev-loans.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "dev-loans.nimbussfb.example",
+        "to": "ip:13.200.11.77",
+        "rel": "RESOLVES_TO"
+      },
+      {
+        "from": "dev-loans.nimbussfb.example",
+        "to": "tech:apache:http_server:2.4.49",
+        "rel": "RUNS"
+      },
+      {
+        "from": "dev-loans.nimbussfb.example",
+        "to": "netbanking.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "dev-loans.nimbussfb.example",
+        "to": "www.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "dev-loans.nimbussfb.example",
+        "to": "nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "dev-loans.nimbussfb.example",
+        "to": "loans.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "tech:apache:http_server:2.4.49",
+        "to": "cve:CVE-2021-41773",
+        "rel": "VULNERABLE_TO"
+      },
+      {
+        "from": "tech:apache:http_server:2.4.49",
+        "to": "cve:CVE-2021-42013",
+        "rel": "VULNERABLE_TO"
+      },
+      {
+        "from": "kyc.nimbussfb.example",
+        "to": "ip:104.18.2.3",
+        "rel": "RESOLVES_TO"
+      },
+      {
+        "from": "kyc.nimbussfb.example",
+        "to": "tech:cloudflare:cdn:?",
+        "rel": "RUNS"
+      },
+      {
+        "from": "vpn.nimbussfb.example",
+        "to": "ip:203.0.113.10",
+        "rel": "RESOLVES_TO"
+      },
+      {
+        "from": "vpn.nimbussfb.example",
+        "to": "tech:fortinet:fortios:?",
+        "rel": "RUNS"
+      },
+      {
+        "from": "tech:fortinet:fortios:?",
+        "to": "cve:CVE-2018-13379",
+        "rel": "VULNERABLE_TO"
+      },
+      {
+        "from": "careers.nimbussfb.example",
+        "to": "ip:13.126.1.1",
+        "rel": "RESOLVES_TO"
+      },
+      {
+        "from": "support.nimbussfb.example",
+        "to": "ip:52.66.1.1",
+        "rel": "RESOLVES_TO"
+      },
+      {
+        "from": "support.nimbussfb.example",
+        "to": "tech:freshworks:freshdesk:?",
+        "rel": "RUNS"
+      },
+      {
+        "from": "status.nimbussfb.example",
+        "to": "tech:atlassian:statuspage:?",
+        "rel": "RUNS"
+      },
+      {
+        "from": "assets.nimbussfb.example",
+        "to": "ip:52.219.1.1",
+        "rel": "RESOLVES_TO"
+      },
+      {
+        "from": "assets.nimbussfb.example",
+        "to": "tech:amazon:s3:?",
+        "rel": "RUNS"
+      },
+      {
+        "from": "promo-diwali.nimbussfb.example",
+        "to": "ip:52.219.2.2",
+        "rel": "RESOLVES_TO"
+      },
+      {
+        "from": "promo-diwali.nimbussfb.example",
+        "to": "tech:amazon:s3:?",
+        "rel": "RUNS"
+      },
+      {
+        "from": "grafana.nimbussfb.example",
+        "to": "ip:13.200.12.5",
+        "rel": "RESOLVES_TO"
+      },
+      {
+        "from": "grafana.nimbussfb.example",
+        "to": "tech:grafana:grafana:8.3.0",
+        "rel": "RUNS"
+      },
+      {
+        "from": "tech:grafana:grafana:8.3.0",
+        "to": "cve:CVE-2021-43798",
+        "rel": "VULNERABLE_TO"
+      },
+      {
+        "from": "jenkins-qa.nimbussfb.example",
+        "to": "ip:203.0.113.30",
+        "rel": "RESOLVES_TO"
+      },
+      {
+        "from": "jenkins-qa.nimbussfb.example",
+        "to": "tech:jenkins:jenkins:2.441",
+        "rel": "RUNS"
+      },
+      {
+        "from": "jenkins-qa.nimbussfb.example",
+        "to": "tech:java:servlet_container:?",
+        "rel": "RUNS"
+      },
+      {
+        "from": "tech:jenkins:jenkins:2.441",
+        "to": "cve:CVE-2024-23897",
+        "rel": "VULNERABLE_TO"
+      },
+      {
+        "from": "partner-api.nimbussfb.example",
+        "to": "ip:203.0.113.40",
+        "rel": "RESOLVES_TO"
+      },
+      {
+        "from": "partner-api.nimbussfb.example",
+        "to": "tech:microsoft:iis:10.0",
+        "rel": "RUNS"
+      },
+      {
+        "from": "partner-api.nimbussfb.example",
+        "to": "tech:microsoft:asp.net:4.0",
+        "rel": "RUNS"
+      },
+      {
+        "from": "sandbox-api.nimbussfb.example",
+        "to": "ip:13.200.10.60",
+        "rel": "RESOLVES_TO"
+      },
+      {
+        "from": "sandbox-api.nimbussfb.example",
+        "to": "tech:kong:gateway:3.4.2",
+        "rel": "RUNS"
+      },
+      {
+        "from": "old-portal.nimbussfb.example",
+        "to": "ip:203.0.113.50",
+        "rel": "RESOLVES_TO"
+      },
+      {
+        "from": "old-portal.nimbussfb.example",
+        "to": "tech:microsoft:asp.net:2.0",
+        "rel": "RUNS"
+      },
+      {
+        "from": "old-portal.nimbussfb.example",
+        "to": "tech:microsoft:iis:7.5",
+        "rel": "RUNS"
+      },
+      {
+        "from": "old-portal.nimbussfb.example",
+        "to": "tech:jquery:jquery:1.4.2",
+        "rel": "RUNS"
+      },
+      {
+        "from": "old-portal.nimbussfb.example",
+        "to": "nimbusmicrofin.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "tech:jquery:jquery:1.4.2",
+        "to": "cve:CVE-2020-11022",
+        "rel": "VULNERABLE_TO"
+      },
+      {
+        "from": "tech:jquery:jquery:1.4.2",
+        "to": "cve:CVE-2020-11023",
+        "rel": "VULNERABLE_TO"
+      },
+      {
+        "from": "sftp.nimbussfb.example",
+        "to": "ip:203.0.113.60",
+        "rel": "RESOLVES_TO"
+      },
+      {
+        "from": "sftp.nimbussfb.example",
+        "to": "tech:openbsd:openssh:8.9",
+        "rel": "RUNS"
+      },
+      {
+        "from": "tech:openbsd:openssh:8.9",
+        "to": "cve:CVE-2024-6387",
+        "rel": "VULNERABLE_TO"
+      },
+      {
+        "from": "lb-mgmt.nimbussfb.example",
+        "to": "ip:203.0.113.70",
+        "rel": "RESOLVES_TO"
+      },
+      {
+        "from": "lb-mgmt.nimbussfb.example",
+        "to": "tech:f5:big-ip:?",
+        "rel": "RUNS"
+      },
+      {
+        "from": "lb-mgmt.nimbussfb.example",
+        "to": "tech:apache:http_server:?",
+        "rel": "RUNS"
+      },
+      {
+        "from": "tech:apache:http_server:?",
+        "to": "cve:CVE-2021-41773",
+        "rel": "VULNERABLE_TO"
+      },
+      {
+        "from": "tech:apache:http_server:?",
+        "to": "cve:CVE-2021-42013",
+        "rel": "VULNERABLE_TO"
+      },
+      {
+        "from": "nimbusmicrofin.example",
+        "to": "ip:203.0.113.50",
+        "rel": "RESOLVES_TO"
+      },
+      {
+        "from": "nimbusmicrofin.example",
+        "to": "tech:microsoft:iis:7.5",
+        "rel": "RUNS"
+      },
+      {
+        "from": "nimbusmicrofin.example",
+        "to": "old-portal.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "vendor:Razorpay",
+        "to": "netbanking.nimbussfb.example",
+        "rel": "SUPPLIES"
+      },
+      {
+        "from": "vendor:Hotjar",
+        "to": "netbanking.nimbussfb.example",
+        "rel": "SUPPLIES"
+      },
+      {
+        "from": "vendor:Freshchat",
+        "to": "netbanking.nimbussfb.example",
+        "rel": "SUPPLIES"
+      },
+      {
+        "from": "vendor:Video-KYC vendor",
+        "to": "kyc.nimbussfb.example",
+        "rel": "SUPPLIES"
+      },
+      {
+        "from": "vendor:AWS Route 53",
+        "to": "nimbussfb.example",
+        "rel": "SUPPLIES"
+      },
+      {
+        "from": "vendor:Google Tag Manager",
+        "to": "loans.nimbussfb.example",
+        "rel": "SUPPLIES"
+      },
+      {
+        "from": "vendor:Google Tag Manager",
+        "to": "nimbussfb.example",
+        "rel": "SUPPLIES"
+      },
+      {
+        "from": "vendor:Google Tag Manager",
+        "to": "www.nimbussfb.example",
+        "rel": "SUPPLIES"
+      },
+      {
+        "from": "vendor:Akamai",
+        "to": "netbanking.nimbussfb.example",
+        "rel": "SUPPLIES"
+      },
+      {
+        "from": "vendor:Akamai",
+        "to": "www.nimbussfb.example",
+        "rel": "SUPPLIES"
+      },
+      {
+        "from": "vendor:Cloudflare",
+        "to": "kyc.nimbussfb.example",
+        "rel": "SUPPLIES"
+      },
+      {
+        "from": "vendor:jsDelivr (open-source CDN)",
+        "to": "nimbussfb.example",
+        "rel": "SUPPLIES"
+      },
+      {
+        "from": "vendor:Amazon Web Services",
+        "to": "assets.nimbussfb.example",
+        "rel": "SUPPLIES"
+      },
+      {
+        "from": "vendor:Amazon Web Services",
+        "to": "loans.nimbussfb.example",
+        "rel": "SUPPLIES"
+      },
+      {
+        "from": "vendor:Amazon Web Services",
+        "to": "promo-diwali.nimbussfb.example",
+        "rel": "SUPPLIES"
+      },
+      {
+        "from": "vendor:Freshdesk",
+        "to": "nimbussfb.example",
+        "rel": "SUPPLIES"
+      },
+      {
+        "from": "vendor:Freshdesk",
+        "to": "support.nimbussfb.example",
+        "rel": "SUPPLIES"
+      },
+      {
+        "from": "vendor:Microsoft 365",
+        "to": "nimbussfb.example",
+        "rel": "SUPPLIES"
+      },
+      {
+        "from": "vendor:Twilio SendGrid",
+        "to": "nimbussfb.example",
+        "rel": "SUPPLIES"
+      },
+      {
+        "from": "vendor:Atlassian",
+        "to": "nimbussfb.example",
+        "rel": "SUPPLIES"
+      },
+      {
+        "from": "vendor:Darwinbox",
+        "to": "careers.nimbussfb.example",
+        "rel": "SUPPLIES"
+      },
+      {
+        "from": "vendor:Google",
+        "to": "nimbussfb.example",
+        "rel": "SUPPLIES"
+      },
+      {
+        "from": "vendor:Atlassian Statuspage",
+        "to": "status.nimbussfb.example",
+        "rel": "SUPPLIES"
+      }
+    ]
+  },
+  "attack_paths": [
+    {
+      "finding": "uat-netbanking.nimbussfb.example|cve|CVE-2020-1938",
+      "score": 94,
+      "chain": [
+        "Internet",
+        "uat-netbanking.nimbussfb.example",
+        "CVE-2020-1938"
+      ],
+      "blast_radius": [],
+      "critical_assets_reachable": [],
+      "title": "CVE-2020-1938 \u2014 Apache Tomcat AJP 'Ghostcat' file read/inclusion"
+    },
+    {
+      "finding": "vendor|Razorpay",
+      "score": 89,
+      "chain": [
+        "Razorpay",
+        "trusted code/DNS path",
+        "netbanking.nimbussfb.example",
+        "customer credentials / OTP"
+      ],
+      "blast_radius": [
+        "dev-loans.nimbussfb.example",
+        "loans.nimbussfb.example",
+        "nimbussfb.example",
+        "www.nimbussfb.example"
+      ],
+      "critical_assets_reachable": [],
+      "title": "Razorpay (Payment gateway) \u2014 executes javascript inside our page on netbanking.nimbussfb.example"
+    },
+    {
+      "finding": "api-uat.nimbussfb.example|secret_leak|Spring Boot actuator exposes environment",
+      "score": 86,
+      "chain": [
+        "Internet",
+        "api-uat.nimbussfb.example",
+        "Spring Boot actuator exposes environment (may in"
+      ],
+      "blast_radius": [],
+      "critical_assets_reachable": [],
+      "title": "Spring Boot actuator exposes environment (may include secrets)"
+    },
+    {
+      "finding": "jenkins-qa.nimbussfb.example|cve|CVE-2024-23897",
+      "score": 86,
+      "chain": [
+        "Internet",
+        "jenkins-qa.nimbussfb.example",
+        "CVE-2024-23897"
+      ],
+      "blast_radius": [],
+      "critical_assets_reachable": [],
+      "title": "CVE-2024-23897 \u2014 Jenkins CLI arbitrary file read"
+    },
+    {
+      "finding": "nimbussfb-kyc-update.example|brand_impersonation|Look-alike domain hosting a credential/O",
+      "score": 86,
+      "chain": [
+        "Attacker",
+        "nimbussfb-kyc-update.example",
+        "SMS/email lure to customers",
+        "credential + OTP theft"
+      ],
+      "blast_radius": [],
+      "critical_assets_reachable": [],
+      "title": "Look-alike domain hosting a credential/OTP form (likely phishing)"
+    },
+    {
+      "finding": "dev-loans.nimbussfb.example|cve|CVE-2021-41773",
+      "score": 85,
+      "chain": [
+        "Internet",
+        "dev-loans.nimbussfb.example",
+        "CVE-2021-41773",
+        "shared TLS certificate key",
+        "netbanking.nimbussfb.example"
+      ],
+      "blast_radius": [
+        "loans.nimbussfb.example",
+        "netbanking.nimbussfb.example",
+        "nimbussfb.example",
+        "www.nimbussfb.example"
+      ],
+      "critical_assets_reachable": [
+        "netbanking.nimbussfb.example"
+      ],
+      "title": "CVE-2021-41773 \u2014 Apache HTTP Server path traversal / RCE"
+    },
+    {
+      "finding": "grafana.nimbussfb.example|cve|CVE-2021-43798",
+      "score": 85,
+      "chain": [
+        "Internet",
+        "grafana.nimbussfb.example",
+        "CVE-2021-43798"
+      ],
+      "blast_radius": [],
+      "critical_assets_reachable": [],
+      "title": "CVE-2021-43798 \u2014 Grafana plugin path traversal (arbitrary file read)"
+    },
+    {
+      "finding": "sftp.nimbussfb.example|cve|CVE-2024-6387",
+      "score": 77,
+      "chain": [
+        "Internet",
+        "sftp.nimbussfb.example",
+        "CVE-2024-6387"
+      ],
+      "blast_radius": [],
+      "critical_assets_reachable": [],
+      "title": "CVE-2024-6387 \u2014 OpenSSH 'regreSSHion' signal-handler race (RCE)"
+    }
+  ],
+  "vendor_concentration": [
+    [
+      "Google Tag Manager",
+      3
+    ],
+    [
+      "Amazon Web Services",
+      3
+    ],
+    [
+      "Akamai",
+      2
+    ],
+    [
+      "Freshdesk",
+      2
+    ],
+    [
+      "Razorpay",
+      1
+    ],
+    [
+      "Hotjar",
+      1
+    ],
+    [
+      "Freshchat",
+      1
+    ],
+    [
+      "Video-KYC vendor",
+      1
+    ],
+    [
+      "AWS Route 53",
+      1
+    ],
+    [
+      "Cloudflare",
+      1
+    ],
+    [
+      "jsDelivr (open-source CDN)",
+      1
+    ],
+    [
+      "Microsoft 365",
+      1
+    ],
+    [
+      "Twilio SendGrid",
+      1
+    ],
+    [
+      "Atlassian",
+      1
+    ],
+    [
+      "Darwinbox",
+      1
+    ],
+    [
+      "Google",
+      1
+    ],
+    [
+      "Atlassian Statuspage",
+      1
+    ]
+  ],
+  "changes": {
+    "changes": [
+      {
+        "host": "dev-loans.nimbussfb.example",
+        "type": "new_asset",
+        "detail": "First seen in this scan",
+        "hash": "ba41baa68fce"
+      },
+      {
+        "host": "nimbussfb-kyc-update.example",
+        "type": "new_asset",
+        "detail": "First seen in this scan",
+        "hash": "1ac524e04d1f"
+      },
+      {
+        "host": "api.nimbussfb.example",
+        "type": "modified",
+        "field": "http.paths",
+        "label": "Exposed endpoints changed",
+        "delta": {
+          "added": [
+            "/v2/upi/collect"
+          ],
+          "removed": []
+        },
+        "hash_before": "8bdd713e783c",
+        "hash_after": "193b1c028ae2"
+      },
+      {
+        "host": "api.nimbussfb.example",
+        "type": "modified",
+        "field": "tls.not_after",
+        "label": "Certificate renewed / replaced",
+        "delta": {
+          "from": "2026-01-20",
+          "to": "2027-01-20"
+        },
+        "hash_before": "8bdd713e783c",
+        "hash_after": "193b1c028ae2"
+      },
+      {
+        "host": "jenkins-qa.nimbussfb.example",
+        "type": "modified",
+        "field": "http.headers",
+        "label": "Server headers / versions changed",
+        "delta": {
+          "changed": {
+            "X-Jenkins": [
+              "2.426",
+              "2.441"
+            ]
+          }
+        },
+        "hash_before": "ef45e66a1ef2",
+        "hash_after": "114a1b89d239"
+      },
+      {
+        "host": "netbanking.nimbussfb.example",
+        "type": "modified",
+        "field": "http.scripts",
+        "label": "Third-party/first-party scripts changed",
+        "delta": {
+          "added": [
+            "https://static.hotjar.com/c/hotjar-3311.js?sv=6"
+          ],
+          "removed": []
+        },
+        "hash_before": "7dac1863ebcd",
+        "hash_after": "98d40adb9573"
+      },
+      {
+        "host": "promo-diwali.nimbussfb.example",
+        "type": "modified",
+        "field": "http.status",
+        "label": "HTTP status changed",
+        "delta": {
+          "from": 200,
+          "to": 404
+        },
+        "hash_before": "000b24500d26",
+        "hash_after": "b0234b6bb3c9"
+      },
+      {
+        "host": "promo-diwali.nimbussfb.example",
+        "type": "modified",
+        "field": "http.title",
+        "label": "Page content changed",
+        "delta": {
+          "from": "Diwali Dhamaka FD Offer",
+          "to": ""
+        },
+        "hash_before": "000b24500d26",
+        "hash_after": "b0234b6bb3c9"
+      }
+    ],
+    "unchanged_assets": 20,
+    "assets_compared": 24,
+    "new_findings": [
+      {
+        "id": "nimbussfb-kyc-update.example|brand_impersonation|Look-alike domain hosting a credential/O",
+        "host": "nimbussfb-kyc-update.example",
+        "type": "Brand / phishing",
+        "title": "Look-alike domain hosting a credential/OTP form (likely phishing)",
+        "score": 86,
+        "priority": "P1",
+        "evidence": [
+          "title: Nimbus SFB - Update your KYC to avoid account block",
+          "brand token in name, no infrastructure link to the bank",
+          "same favicon as the bank"
+        ],
+        "confidence": 0.81,
+        "breakdown": {
+          "severity": "critical",
+          "exploitability (est.)": 0.95,
+          "exposure": "internet-facing / login/admin surface",
+          "business criticality": "critical (not in CMDB; exposes a login surface)"
+        }
+      },
+      {
+        "id": "dev-loans.nimbussfb.example|cve|CVE-2021-41773",
+        "host": "dev-loans.nimbussfb.example",
+        "type": "Vulnerability",
+        "title": "CVE-2021-41773 \u2014 Apache HTTP Server path traversal / RCE",
+        "score": 85,
+        "priority": "P1",
+        "evidence": [
+          "Observed version 2.4.49 is inside the affected range",
+          "Technology detection confidence 0.95",
+          "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'"
+        ],
+        "confidence": 0.72,
+        "breakdown": {
+          "severity (CVSS)": 9.8,
+          "EPSS": 0.99992,
+          "CISA KEV": true,
+          "exposure": "internet-facing / Development on internet",
+          "business criticality": "high (inherited from production twin loans.nimbussfb.example)",
+          "applicability": "applies (0.72)"
+        }
+      },
+      {
+        "id": "dev-loans.nimbussfb.example|cve|CVE-2021-42013",
+        "host": "dev-loans.nimbussfb.example",
+        "type": "Vulnerability",
+        "title": "CVE-2021-42013 \u2014 Apache HTTP Server path traversal / RCE (incomplete fix of CVE-2021-41773)",
+        "score": 85,
+        "priority": "P1",
+        "evidence": [
+          "Observed version 2.4.49 is inside the affected range",
+          "Technology detection confidence 0.95",
+          "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'"
+        ],
+        "confidence": 0.72,
+        "breakdown": {
+          "severity (CVSS)": 9.8,
+          "EPSS": 0.99964,
+          "CISA KEV": true,
+          "exposure": "internet-facing / Development on internet",
+          "business criticality": "high (inherited from production twin loans.nimbussfb.example)",
+          "applicability": "applies (0.72)"
+        }
+      },
+      {
+        "id": "vendor|Hotjar",
+        "host": "netbanking.nimbussfb.example",
+        "type": "Third-party / supply chain",
+        "title": "Hotjar (Session-replay analytics) \u2014 executes javascript inside our page on netbanking.nimbussfb.example",
+        "score": 80,
+        "priority": "P1",
+        "evidence": [
+          "script: https://static.hotjar.com/c/hotjar-3311.js?sv=6 -> netbanking.nimbussfb.example"
+        ],
+        "confidence": 0.9,
+        "breakdown": {
+          "vendor risk": 84,
+          "dependent assets": 1,
+          "impact": "Hotjar script runs on netbanking.nimbussfb.example (customer login page); a compromise of the vendor or its CDN lets an attacker inject code that skims credentials/OTPs or session tokens (Magecart-style)."
+        }
+      },
+      {
+        "id": "promo-diwali.nimbussfb.example|subdomain_takeover|Dangling CNAME to deprovisioned S3 resou",
+        "host": "promo-diwali.nimbussfb.example",
+        "type": "Sub-domain takeover",
+        "title": "Dangling CNAME to deprovisioned S3 resource \u2014 sub-domain takeover possible",
+        "score": 73,
+        "priority": "P2",
+        "evidence": [
+          "CNAME -> nimbus-diwali-2025.s3-website.ap-south-1.amazonaws.com",
+          "response contains 'NoSuchBucket'"
+        ],
+        "confidence": 0.66,
+        "breakdown": {
+          "severity": "critical",
+          "exploitability (est.)": 0.9,
+          "exposure": "internet-facing",
+          "business criticality": "high (not in CMDB; default)"
+        }
+      },
+      {
+        "id": "dev-loans.nimbussfb.example|nonprod_exposed|Development environment reachable from t",
+        "host": "dev-loans.nimbussfb.example",
+        "type": "Misconfiguration",
+        "title": "Development environment reachable from the internet",
+        "score": 70,
+        "priority": "P2",
+        "evidence": [
+          "classifier drivers: dev, debug, true"
+        ],
+        "confidence": 0.95,
+        "breakdown": {
+          "severity": "high",
+          "exploitability (est.)": 0.5,
+          "exposure": "internet-facing / Development on internet",
+          "business criticality": "high (inherited from production twin loans.nimbussfb.example)"
+        }
+      },
+      {
+        "id": "api.nimbussfb.example|api|/v2/upi/collect",
+        "host": "api.nimbussfb.example",
+        "type": "API exposure",
+        "title": "REST API /v2/upi/collect: Not in the bank's API catalogue (shadow API)",
+        "score": 63,
+        "priority": "P2",
+        "evidence": [
+          "GET /v2/upi/collect -> HTTP 401 (application/json)",
+          "sensitive endpoints: /v2/upi/collect"
+        ],
+        "confidence": 0.7,
+        "breakdown": {
+          "auth": "oauth2-bearer",
+          "environment": "Production",
+          "documented": false,
+          "exposure": "internet-facing"
+        }
+      }
+    ],
+    "resolved_findings": [
+      {
+        "id": "api.nimbussfb.example|cert_expired|TLS certificate expired on 2026-01-20",
+        "host": "api.nimbussfb.example",
+        "type": "Misconfiguration",
+        "title": "TLS certificate expired on 2026-01-20",
+        "score": 62,
+        "priority": "P2",
+        "evidence": [
+          "issuer: DigiCert Global G2 TLS RSA SHA256 2020 CA1"
+        ],
+        "confidence": 0.98,
+        "breakdown": {
+          "severity": "medium",
+          "exploitability (est.)": 0.3,
+          "exposure": "internet-facing",
+          "business criticality": "critical (CMDB: open banking / mobile API)"
+        }
+      }
+    ]
+  },
+  "summary": {
+    "assets_discovered": 26,
+    "assets_owned": 24,
+    "shadow_assets": 11,
+    "lookalikes": 1,
+    "non_prod_exposed": 5,
+    "apis": 6,
+    "shadow_apis": 5,
+    "third_parties": 17,
+    "cve_candidates": 23,
+    "cve_suppressed": 5,
+    "cve_kev_applicable": 10,
+    "findings": 53,
+    "p1": 10,
+    "p2": 32,
+    "changes": 8,
+    "new_findings": 7
+  }
+}
