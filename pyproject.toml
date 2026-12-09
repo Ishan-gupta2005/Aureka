@@ -1,0 +1,9 @@
+[project]
+name = "surfaceiq-platform"
+version = "0.2.0"
+description = "SurfaceIQ intelligence platform (attribution, environment, CVE applicability, supply chain, risk, graph)"
+requires-python = ">=3.10"
+dependencies = ["fastapi", "uvicorn", "networkx", "requests", "dnspython"]
+
+[tool.setuptools]
+packages = ["surfaceiq", "surfaceiq.engines", "surfaceiq.intel", "surfaceiq.common", "surfaceiq.collectors"]

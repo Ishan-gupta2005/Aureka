@@ -1,0 +1,87 @@
+"""
+Bridge between the SurfaceIQ engine (our BBOT fork) and the SurfaceIQ intelligence platform.
+
+1. `http_to_obs()`    : BBOT HTTP_RESPONSE event data -> SurfaceIQ observation (used *inside* engine modules)
+2. `ndjson_to_scan()` : a whole BBOT NDJSON scan (output.json / surfaceiq.ndjson) -> SurfaceIQ scan snapshot
+                        consumed by every platform engine (attribution, environment, CVE, supply chain, risk...)
+"""
+import json
+import re
+from collections import defaultdict
+
+SCRIPT_RX = re.compile(r"<script[^>]+src=[\"']([^\"']+)", re.I)
+TRACK_RX = re.compile(r"\b(GTM-[A-Z0-9]{4,}|UA-\d{4,}-\d+|G-[A-Z0-9]{6,})\b")
+CANON = {"server": "Server", "x_powered_by": "X-Powered-By", "x_aspnet_version": "X-AspNet-Version", "via": "Via",
+         "x_jenkins": "X-Jenkins", "www_authenticate": "WWW-Authenticate", "strict_transport_security": "Strict-Transport-Security",
+         "x_frame_options": "X-Frame-Options", "x_hudson": "X-Hudson"}
+MARKERS = ["login-form", "password", "otp", "Whitelabel Error Page", "springdoc", "/remote/login", "/tmui/login.jsp",
+           "NoSuchBucket", "The specified bucket does not exist", "debug=true", "Apache Tomcat/", "\"version\":\""]
+
+
+def http_to_obs(d: dict) -> dict:
+    hdr = d.get("header") or {}
+    headers = {CANON.get(k, k.replace("_", "-").title()): v for k, v in hdr.items()}
+    cookies = [c.split("=", 1)[0].strip() for c in re.split(r",\s*(?=[A-Za-z0-9_.\-]+=)", hdr.get("set_cookie", "")) if "=" in c]
+    body = d.get("body") or ""
+    markers = []
+    for m in MARKERS:
+        i = body.find(m)
+        if i >= 0:
+            markers.append(body[i:i + 40] if m in ("Apache Tomcat/", "\"version\":\"") else m)
+    if re.search(r"type=[\"']password", body, re.I):
+        markers.append("login-form")
+    ci = d.get("cert_info") or {}
+    return {
+        "host": d.get("host"),
+        "http": {"status": d.get("status_code"), "title": d.get("title", ""), "headers": headers, "cookies": cookies,
+                 "scripts": SCRIPT_RX.findall(body)[:50], "body_markers": markers,
+                 "tracking_ids": sorted(set(TRACK_RX.findall(body))), "favicon": None, "paths": []},
+        "tls": ({"issuer": ci.get("issuer"), "subject_o": None, "sans": ci.get("sans") or [], "not_after": ci.get("not_after"),
+                 "protocols": [], "self_signed": False} if ci else None),
+    }
+
+
+def ndjson_to_scan(path, scan_id=None):
+    hosts = defaultdict(lambda: {"sources": set(), "dns": {}, "ip_info": [], "ports": set(), "tls": None, "http": None})
+    engine_findings, technologies = [], []
+    taken_at = None
+    for line in open(path, encoding="utf-8"):
+        line = line.strip()
+        if not line:
+            continue
+        e = json.loads(line)
+        # BBOT 3 serialises string data as "data" and dict data (HTTP_RESPONSE, FINDING, TECHNOLOGY...) as "data_json"
+        t, data, host = e.get("type"), e.get("data_json", e.get("data")), e.get("host")
+        taken_at = taken_at or e.get("timestamp")
+        if t == "SCAN":
+            scan_id = scan_id or (data.get("name") if isinstance(data, dict) else None)
+            continue
+        if not host:
+            continue
+        h = hosts[host]
+        h["sources"].add(e.get("module", "engine"))
+        if t == "DNS_NAME":
+            for rtype, vals in (e.get("dns_children") or {}).items():
+                vals = sorted(vals)
+                h["dns"][rtype] = vals[0] if rtype == "CNAME" else vals
+            for ip in e.get("resolved_hosts") or []:
+                if re.match(r"^\d+\.\d+\.\d+\.\d+$", ip) and ip not in [x["ip"] for x in h["ip_info"]]:
+                    h["ip_info"].append({"ip": ip})
+        elif t == "OPEN_TCP_PORT":
+            h["ports"].add(int(str(data).rsplit(":", 1)[-1]))
+        elif t == "HTTP_RESPONSE" and isinstance(data, dict):
+            o = http_to_obs(data)
+            if h["http"] is None or (data.get("path") in ("/", "")):
+                h["http"], h["tls"] = o["http"], o["tls"] or h["tls"]
+        elif t == "TECHNOLOGY":
+            technologies.append({"host": host, **data})
+        elif t in ("FINDING", "VULNERABILITY"):
+            engine_findings.append({"host": host, "module": e.get("module"), **data})
+    if isinstance(taken_at, (int, float)):  # BBOT 3 timestamps are epoch seconds
+        from datetime import datetime, timezone
+        taken_at = datetime.fromtimestamp(taken_at, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    obs = []
+    for host, h in hosts.items():
+        obs.append({**h, "host": host, "sources": sorted(h["sources"]), "ports": sorted(h["ports"])})
+    return {"scan_id": scan_id or "bbot-scan", "taken_at": taken_at, "observations": obs,
+            "engine_findings": engine_findings, "engine_technologies": technologies}

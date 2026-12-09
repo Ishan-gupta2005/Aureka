@@ -1,0 +1,147 @@
+{
+  "org": {
+    "name": "Nimbus Small Finance Bank Ltd",
+    "short": "Nimbus SFB",
+    "seed_domains": [
+      "nimbussfb.example"
+    ],
+    "brand_tokens": [
+      "nimbus",
+      "nsfb",
+      "nimbussfb"
+    ],
+    "known_tracking_ids": [
+      "GTM-NSFB01",
+      "UA-55501-1"
+    ],
+    "known_cert_orgs": [
+      "Nimbus Small Finance Bank Ltd"
+    ],
+    "known_favicon": "9f2b1c7e",
+    "known_asns": [
+      64512
+    ]
+  },
+  "cmdb": [
+    {
+      "host": "nimbussfb.example",
+      "owner": "Digital",
+      "criticality": "high",
+      "function": "public website"
+    },
+    {
+      "host": "www.nimbussfb.example",
+      "owner": "Digital",
+      "criticality": "high",
+      "function": "public website"
+    },
+    {
+      "host": "netbanking.nimbussfb.example",
+      "owner": "Retail Banking",
+      "criticality": "critical",
+      "function": "internet banking"
+    },
+    {
+      "host": "api.nimbussfb.example",
+      "owner": "Digital",
+      "criticality": "critical",
+      "function": "open banking / mobile API"
+    },
+    {
+      "host": "loans.nimbussfb.example",
+      "owner": "Lending",
+      "criticality": "high",
+      "function": "loan origination"
+    },
+    {
+      "host": "kyc.nimbussfb.example",
+      "owner": "Operations",
+      "criticality": "critical",
+      "function": "video KYC"
+    },
+    {
+      "host": "vpn.nimbussfb.example",
+      "owner": "IT Infra",
+      "criticality": "critical",
+      "function": "remote access"
+    },
+    {
+      "host": "mail.nimbussfb.example",
+      "owner": "IT Infra",
+      "criticality": "medium",
+      "function": "email"
+    },
+    {
+      "host": "careers.nimbussfb.example",
+      "owner": "HR",
+      "criticality": "low",
+      "function": "careers"
+    },
+    {
+      "host": "support.nimbussfb.example",
+      "owner": "Customer Service",
+      "criticality": "medium",
+      "function": "helpdesk"
+    },
+    {
+      "host": "status.nimbussfb.example",
+      "owner": "IT Infra",
+      "criticality": "low",
+      "function": "status page"
+    },
+    {
+      "host": "assets.nimbussfb.example",
+      "owner": "Digital",
+      "criticality": "medium",
+      "function": "static assets"
+    },
+    {
+      "host": "sftp.nimbussfb.example",
+      "owner": "Treasury",
+      "criticality": "high",
+      "function": "partner file exchange"
+    }
+  ],
+  "api_catalogue": [
+    {
+      "host": "api.nimbussfb.example",
+      "base": "/v1",
+      "type": "REST",
+      "spec": "/openapi.json"
+    }
+  ],
+  "cloud_inventory": [
+    {
+      "arn": "arn:aws:s3:::nimbus-static-assets",
+      "type": "AWS::S3::Bucket",
+      "region": "ap-south-1",
+      "public_endpoint": "nimbus-static-assets.s3.ap-south-1.amazonaws.com"
+    },
+    {
+      "arn": "arn:aws:ec2:ap-south-1:111122223333:instance/i-0abc1234",
+      "type": "AWS::EC2::Instance",
+      "region": "ap-south-1",
+      "public_ip": "13.200.10.21",
+      "tags": {
+        "env": "uat",
+        "app": "api"
+      }
+    },
+    {
+      "arn": "arn:aws:ec2:ap-south-1:111122223333:instance/i-0def5678",
+      "type": "AWS::EC2::Instance",
+      "region": "ap-south-1",
+      "public_ip": "13.200.10.45",
+      "tags": {
+        "env": "prod",
+        "app": "api-gateway"
+      }
+    },
+    {
+      "arn": "arn:aws:elasticloadbalancing:ap-south-1:111122223333:loadbalancer/app/loans-prod/1a2b",
+      "type": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+      "region": "ap-south-1",
+      "public_dns": "loans-prod-123.ap-south-1.elb.amazonaws.com"
+    }
+  ]
+}

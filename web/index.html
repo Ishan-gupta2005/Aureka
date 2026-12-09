@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SurfaceIQ — External Attack Surface & Supply-Chain Intelligence</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+<style>
+:root{--bg:#0B1020;--panel:#121A30;--panel2:#18223D;--line:#24304F;--text:#E6EAF5;--muted:#8A96B5;
+--accent:#F2A93B;--p1:#E5484D;--p2:#F2A93B;--p3:#3E9BF2;--p4:#5C6B8A;--ok:#30A46C;--violet:#8E7CF0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 "Segoe UI",Inter,Arial,sans-serif}
+header{display:flex;align-items:center;gap:16px;padding:14px 24px;border-bottom:1px solid var(--line);background:#0E1528}
+.logo{font-weight:700;font-size:18px;letter-spacing:.3px}.logo span{color:var(--accent)}
+.org{color:var(--muted);font-size:13px}.spacer{flex:1}
+.badge{font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.badge.safe{border-color:#1f5f43;color:#5fd39c}
+nav{display:flex;gap:4px;padding:0 24px;border-bottom:1px solid var(--line);background:#0E1528}
+nav a{padding:10px 14px;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;font-weight:500}
+nav a.on{color:var(--text);border-color:var(--accent)}
+main{padding:20px 24px}
+.kpis{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-size:26px;line-height:1.1}.kpi small{color:var(--muted);font-size:12px}
+.kpi.red b{color:var(--p1)}.kpi.amber b{color:var(--p2)}.kpi.violet b{color:var(--violet)}
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.card h3{margin:0 0 10px;font-size:14px;font-weight:600;color:#C9D2EA;display:flex;gap:8px;align-items:center}
+.card h3 .hint{font-weight:400;color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:12px}tr.click{cursor:pointer}tr.click:hover{background:var(--panel2)}
+.pri{display:inline-block;min-width:30px;text-align:center;font-weight:700;font-size:12px;padding:2px 6px;border-radius:5px;color:#fff}
+.P1{background:var(--p1)}.P2{background:#C7801A}.P3{background:#2A6FB3}.P4{background:var(--p4)}
+.score{font-weight:700}.host{font-family:Consolas,monospace;font-size:12.5px;color:#BFD0FF}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);margin:1px 3px 1px 0;color:#C9D2EA}
+.tag.kev{background:#4a1418;border-color:#7a2228;color:#ff9aa0}.tag.shadow{background:#3b2a0c;border-color:#6d4f12;color:#ffc970}
+.tag.np{background:#231b47;border-color:#43378a;color:#b9adff}.tag.sup{opacity:.55;text-decoration:line-through}
+.tag.ok{background:#0f3324;border-color:#1f5f43;color:#5fd39c}
+.path{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.path .n{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:12px}
+.path .n.first{border-color:#7a2228;color:#ff9aa0}.path .n.last{border-color:#6d4f12;color:#ffc970}
+.path .arr{color:var(--muted)}
+#graph{height:640px;background:#0A0F1E;border-radius:8px;border:1px solid var(--line)}
+.legend span{margin-right:14px;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.drawer{position:fixed;top:0;right:0;width:520px;height:100%;background:#0F1730;border-left:1px solid var(--line);padding:20px;overflow:auto;transform:translateX(100%);transition:.2s;z-index:9}
+.drawer.on{transform:none}.drawer h2{font-size:16px;margin:4px 0 10px}.drawer .x{float:right;cursor:pointer;color:var(--muted)}
+.ev li{margin-bottom:4px}.kv{display:grid;grid-template-columns:170px 1fr;gap:4px 10px;font-size:13px}.kv div:nth-child(odd){color:var(--muted)}
+.bar{height:6px;background:var(--panel2);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.change{display:grid;grid-template-columns:130px 260px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.muted{color:var(--muted)}.mono{font-family:Consolas,monospace;font-size:12px}
+.reason{font-size:12px;color:var(--muted);margin:2px 0 0 0;padding-left:16px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Surface<span>IQ</span></div>
+  <div class="org" id="org"></div>
+  <div class="spacer"></div>
+  <span class="badge safe">● Passive-only · authorised scope</span>
+  <span class="badge" id="scaninfo"></span>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<div class="drawer" id="drawer"></div>
+<script>
+const TABS=[["overview","Overview"],["graph","Attack-surface graph"],["assets","Assets & environments"],["vulns","CVE intelligence"],["apis","API inventory"],["vendors","Third parties"],["changes","Changes"]];
+let D=window.__DATA__;
+async function boot(){ if(!D){D=await (await fetch('/api/result')).json()} render(); }
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const short=h=>h.replace('.nimbussfb.example','');
+function render(){
+  document.getElementById('org').textContent=D.org.name+'  ·  seed: '+D.org.seed_domains.join(', ');
+  document.getElementById('scaninfo').textContent=D.scan.id+'  vs  '+D.scan.previous;
+  const tab=(location.hash||'#overview').slice(1);
+  document.getElementById('nav').innerHTML=TABS.map(([k,v])=>`<a href="#${k}" class="${k==tab?'on':''}">${v}</a>`).join('');
+  const m=document.getElementById('main'); m.innerHTML=(VIEWS[tab]||VIEWS.overview)();
+  if(tab==='graph') drawGraph();
+  m.querySelectorAll('[data-f]').forEach(r=>r.onclick=()=>openFinding(r.dataset.f));
+}
+window.onhashchange=render;
+function kpis(){const s=D.summary;const k=(v,l,c='')=>`<div class="kpi ${c}"><b>${v}</b><small>${l}</small></div>`;
+ return `<div class="kpis">${k(s.assets_owned,'assets attributed')}${k(s.shadow_assets,'shadow assets (not in CMDB)','amber')}${k(s.non_prod_exposed,'non-prod exposed','violet')}${k(s.apis+' / '+s.shadow_apis,'APIs / undocumented')}${k(s.third_parties,'third parties')}${k(s.cve_kev_applicable,'KEV CVEs applicable','red')}${k(s.cve_suppressed+' of '+s.cve_candidates,'CVE false positives cut')}${k(s.p1,'P1 risks','red')}</div>`}
+function frow(f){return `<tr class="click" data-f="${esc(f.id)}"><td><span class="pri ${f.priority}">${f.priority}</span></td><td class="score">${f.score}</td><td class="host">${esc(short(f.host))}</td><td>${esc(f.title)}<div class="muted" style="font-size:12px">${esc(f.type)} · confidence ${Math.round(f.confidence*100)}%</div></td></tr>`}
+function pathHtml(p){return `<div class="path">${p.chain.map((n,i)=>`<span class="n ${i==0?'first':''} ${i==p.chain.length-1?'last':''}">${esc(short(n))}</span>`).join('<span class="arr">→</span>')}<span class="spacer"></span><span class="pri ${p.score>=80?'P1':'P2'}">${p.score}</span></div>`}
+const VIEWS={
+overview:()=>`${kpis()}<div class="grid2"><div class="card"><h3>Prioritised risk queue <span class="hint">explainable 0–100 score · click a row for evidence</span></h3><table><tr><th></th><th>Score</th><th>Asset</th><th>Finding</th></tr>${D.findings.slice(0,12).map(frow).join('')}</table></div>
+<div><div class="card"><h3>Top attack paths <span class="hint">graph-derived</span></h3>${D.attack_paths.slice(0,6).map(pathHtml).join('')}</div>
+<div class="card"><h3>Since last scan <span class="hint">${D.changes.unchanged_assets} of ${D.changes.assets_compared} assets unchanged (hash match)</span></h3>${D.changes.new_findings.slice(0,6).map(f=>`<div class="path" data-f="${esc(f.id)}" style="cursor:pointer"><span class="tag shadow">NEW</span><span class="host">${esc(short(f.host))}</span><span>${esc(f.title.slice(0,70))}</span><span class="spacer"></span><span class="pri ${f.priority}">${f.score}</span></div>`).join('')}</div></div></div>`,
+graph:()=>`<div class="card"><h3>Attack-surface graph <span class="hint">Org → assets → IP/ASN → technology → CVE, with third-party suppliers and shared certificates. Node size = risk.</span></h3>
+<div class="legend"><span><i style="background:#F2A93B"></i>Organisation</span><span><i style="background:#3E9BF2"></i>Asset</span><span><i style="background:#FFB020;border:2px solid #fff"></i>Shadow asset</span><span><i style="background:#E5484D"></i>KEV CVE</span><span><i style="background:#8E7CF0"></i>Third party</span><span><i style="background:#4b5878"></i>Tech / IP</span><span><i style="background:#ff2d55"></i>Look-alike</span></div>
+<div id="graph"></div></div>`,
+assets:()=>`${kpis()}<div class="card"><h3>Asset inventory <span class="hint">attribution confidence · environment classifier · business criticality</span></h3><table><tr><th>Asset</th><th>Attribution</th><th>Evidence</th><th>Environment</th><th>Criticality</th><th>Tech</th><th>Risk</th></tr>
+${D.assets.map(a=>`<tr><td class="host">${esc(a.host)}<div class="muted" style="font-size:11px">${a.sources.join(', ')}</div></td><td>${a.attribution.label.replace('_',' ')} <b>${Math.round(a.attribution.confidence*100)}%</b>${a.attribution.shadow?' <span class="tag shadow">shadow</span>':''}</td><td style="font-size:12px;max-width:300px">${a.attribution.evidence.slice(0,3).map(esc).join('<br>')}</td><td>${a.environment.non_prod_exposed?`<span class="tag np">${a.environment.environment}</span>`:`<span class="tag">${a.environment.environment}</span>`} <span class="muted">${Math.round(a.environment.confidence*100)}%</span><div class="muted" style="font-size:11px">${a.environment.drivers.join(', ')}</div></td><td>${a.criticality}<div class="muted" style="font-size:11px">${esc(a.criticality_reason)}</div></td><td>${a.technologies.slice(0,3).map(t=>`<span class="tag">${esc(t.product.split(':')[1])} ${esc(t.version||'')}</span>`).join('')}</td><td class="score">${a.risk_max||''}</td></tr>`).join('')}</table></div>`,
+vulns:()=>{const rows=D.assets.flatMap(a=>a.cves.map(v=>({...v,host:a.host})));rows.sort((x,y)=>y.applicability-x.applicability);
+ return `<div class="card"><h3>CVE applicability engine <span class="hint">candidate CVEs from detected versions → evidence-based applicability → suppress false positives. CVSS from NVD, EPSS from FIRST, KEV from CISA (live-fetched).</span></h3><table><tr><th>Asset</th><th>CVE</th><th>CVSS</th><th>EPSS</th><th>KEV</th><th>Applicability</th><th>Why</th></tr>
+ ${rows.map(v=>`<tr><td class="host">${esc(short(v.host))}</td><td><span class="tag ${v.suppressed?'sup':''}">${v.cve}</span><div class="muted" style="font-size:11px">${esc(v.title)}</div></td><td>${v.cvss??'–'}</td><td>${v.epss!=null?(v.epss*100).toFixed(1)+'%':'–'}</td><td>${v.kev?'<span class="tag kev">KEV</span>':''}</td><td><b>${v.verdict}</b> ${Math.round(v.applicability*100)}%<div class="bar" style="width:110px"><i style="width:${v.applicability*100}%;background:${v.suppressed?'#5C6B8A':v.applicability>=.7?'#E5484D':'#F2A93B'}"></i></div></td><td><ul class="reason">${v.reasoning.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></td></tr>`).join('')}</table></div>`},
+apis:()=>`<div class="card"><h3>API inventory <span class="hint">REST / SOAP / GraphQL from OpenAPI, WSDL, introspection & gateway signals, compared against the bank's API catalogue</span></h3><table><tr><th>Host</th><th>Type</th><th>Docs</th><th>Auth</th><th>Env</th><th>Catalogue</th><th>Sensitive endpoints</th><th>Issues</th></tr>
+${D.apis.map(a=>`<tr><td class="host">${esc(short(a.host))}<div class="mono muted">${esc(a.path)}</div></td><td><span class="tag">${a.type}</span> ${a.version||''}</td><td>${a.documentation}</td><td>${a.auth=='none'?'<span class="tag kev">none</span>':esc(a.auth)}</td><td>${a.environment}</td><td>${a.documented_in_catalogue?'<span class="tag ok">documented</span>':'<span class="tag shadow">undocumented</span>'}</td><td class="mono">${a.sensitive_endpoints.map(esc).join('<br>')}</td><td style="font-size:12px">${a.issues.map(esc).join('<br>')}</td></tr>`).join('')}</table></div>`,
+vendors:()=>`<div class="card"><h3>Third-party & supply-chain intelligence <span class="hint">discovered from CNAME, NS, MX, SPF, TXT verification records and page scripts</span></h3><table><tr><th>Vendor</th><th>Category</th><th>Risk</th><th>Depends on it</th><th>Supply-chain path</th></tr>
+${D.third_parties.map(t=>`<tr><td><b>${esc(t.vendor)}</b></td><td>${esc(t.category)}</td><td class="score">${t.risk}<div class="bar" style="width:70px"><i style="width:${t.risk}%"></i></div></td><td>${t.dependent_assets.map(h=>`<span class="tag">${esc(short(h))}</span>`).join('')}</td><td style="font-size:12px;max-width:520px">${esc(t.paths[0].impact)}<div class="muted mono">${esc(t.paths[0].evidence)}</div></td></tr>`).join('')}</table></div>`,
+changes:()=>`<div class="card"><h3>Continuous monitoring <span class="hint">${D.scan.previous} → ${D.scan.id} · SHA-256 of normalised observations; ${D.changes.unchanged_assets}/${D.changes.assets_compared} assets skipped as unchanged</span></h3>
+${D.changes.changes.map(c=>`<div class="change"><div><span class="tag ${c.type=='new_asset'?'shadow':'np'}">${c.type.replace('_',' ')}</span></div><div class="host">${esc(c.host)}</div><div>${esc(c.label||c.detail)} <span class="mono muted">${esc(JSON.stringify(c.delta||''))}</span></div></div>`).join('')}</div>
+<div class="card"><h3>New risks introduced since last scan</h3><table>${D.changes.new_findings.map(frow).join('')}</table></div>`
+};
+function openFinding(id){const f=D.findings.find(x=>x.id===id);if(!f)return;const d=document.getElementById('drawer');
+ d.innerHTML=`<span class="x" onclick="this.parentNode.classList.remove('on')">✕ close</span><span class="pri ${f.priority}">${f.priority}</span> <span class="score" style="font-size:20px;margin-left:6px">${f.score}</span><span class="muted"> / 100</span>
+ <h2>${esc(f.title)}</h2><div class="host">${esc(f.host)}</div><p class="muted">${esc(f.type)} · confidence ${Math.round(f.confidence*100)}%</p>
+ <div class="card"><h3>Evidence</h3><ul class="ev">${f.evidence.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>
+ <div class="card"><h3>Why this score</h3><div class="kv">${Object.entries(f.breakdown).map(([k,v])=>`<div>${esc(k)}</div><div>${esc(v)}</div>`).join('')}</div></div>`;
+ d.classList.add('on')}
+function drawGraph(){const C={org:'#F2A93B',asset:'#3E9BF2',ip:'#4b5878',tech:'#4b5878',cve:'#E5484D',vendor:'#8E7CF0',internet:'#9aa7c7'};
+ const nodes=D.graph.nodes.map(n=>{let col=C[n.kind]||'#888',size=n.kind=='asset'?10+(n.risk||0)/6:n.kind=='org'?26:n.kind=='internet'?20:8;
+  if(n.kind=='cve'&&!n.kev)col='#c98a8a'; if(n.shadow)col='#FFB020'; if(n.lookalike)col='#ff2d55';
+  return {id:n.id,label:n.label,shape:n.kind=='cve'?'diamond':n.kind=='vendor'?'square':n.kind=='tech'?'dot':'dot',size,
+   color:{background:col,border:n.shadow?'#ffffff':col},borderWidth:n.shadow?2:1,font:{color:'#C9D2EA',size:n.kind=='asset'||n.kind=='org'?13:10,face:'Segoe UI'}}});
+ const E={SUPPLIES:'#8E7CF0',SHARES_CERT:'#F2A93B',VULNERABLE_TO:'#E5484D',IMPERSONATES:'#ff2d55'};
+ const edges=D.graph.edges.map(e=>({from:e.from,to:e.to,arrows:'to',color:{color:E[e.rel]||'#2c3a5e',opacity:.8},dashes:e.rel=='SHARES_CERT',width:E[e.rel]?1.6:1}));
+ new vis.Network(document.getElementById('graph'),{nodes:new vis.DataSet(nodes),edges:new vis.DataSet(edges)},
+  {physics:{solver:'forceAtlas2Based',forceAtlas2Based:{gravitationalConstant:-60,springLength:90},stabilization:{iterations:400}},interaction:{hover:true},edges:{smooth:{type:'continuous'}}});}
+boot();
+</script>
+</body>
+</html>
