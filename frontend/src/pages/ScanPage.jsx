@@ -4,7 +4,7 @@ import { useResult, loadResult, listSources, switchSource } from "../api/siq";
 import { Page, Card, Loading, Tag } from "../components/ui";
 
 const STAGES = [
-  { t: "Passive discovery", d: "BBOT engine", Icon: CircleStackIcon, mods: ["crt / certspotter (CT logs)", "passive DNS (otx, hackertarget, rapiddns…)", "dnsresolve · dnscaa · asn", "http (one GET per host) · sslcert", "baddns (dangling CNAME)"] },
+  { t: "Passive discovery", d: "Recon core", Icon: CircleStackIcon, mods: ["crt / certspotter (CT logs)", "passive DNS (otx, hackertarget, rapiddns…)", "dnsresolve · dnscaa · asn", "http (one GET per host) · sslcert", "baddns (dangling CNAME)"] },
   { t: "SurfaceIQ modules", d: "our engine plugins", Icon: CpuChipIcon, mods: ["siq_fingerprint", "siq_cve_intel", "siq_env_classifier", "siq_supply_chain", "output: surfaceiq"] },
   { t: "Intelligence platform", d: "FastAPI + engines", Icon: ShieldCheckIcon, mods: ["attribution model", "API inventory", "exposure checks", "risk scoring", "graph + attack paths", "change diff"] },
 ];
@@ -61,7 +61,7 @@ export default function ScanPage() {
   ] : null;
   const shownLines = live ? liveLines : lines.slice(0, shown);
   return (
-    <Page title="Engine & Scans" subtitle="SurfaceIQ engine = our fork of BBOT (Black Lantern Security) + SurfaceIQ modules, feeding the intelligence platform"
+    <Page title="Engine & Scans" subtitle="Passive-first discovery engine + four SurfaceIQ intelligence modules, feeding the intelligence platform"
       actions={<button onClick={rerun} disabled={busy} className="flex items-center gap-2 rounded-lg bg-emerald-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-400 disabled:opacity-50"><PlayIcon className="h-4 w-4" />{busy ? "Analysing…" : "Re-run analysis"}</button>}>
       <div className="mb-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
         {STAGES.map((s, i) => (

@@ -15,7 +15,7 @@ export default function AssetsPage() {
   if (!d) return <Loading />;
   const a = sel && d.assets.find((x) => x.host === sel);
   return (
-    <Page title="Assets & Attribution" subtitle="Outside-in discovery fused with CMDB and CloudSecure cloud inventory (inside-out)">
+    <Page title="Assets & Attribution" subtitle="Outside-in discovery fused with the CMDB and cloud inventory (inside-out)">
       <div className="mb-4 flex gap-2">
         {[["all", "All assets"], ["shadow", "Shadow (not in CMDB)"], ["nonprod", "Non-prod exposed"], ["lookalike", "Look-alikes"]].map(([k, l]) => (
           <button key={k} onClick={() => setFilter(k)} className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${filter === k ? "bg-emerald-500 text-white" : "bg-slate-800 text-slate-400 hover:text-white"}`}>{l}</button>

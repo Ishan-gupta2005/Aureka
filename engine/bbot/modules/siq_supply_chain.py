@@ -14,7 +14,7 @@ class siq_supply_chain(BaseModule):
     flags = ["passive", "safe", "surfaceiq"]
     meta = {
         "description": "SurfaceIQ: map vendors that serve, script, resolve or send mail for the organisation",
-        "author": "Team Kaali Topi",
+        "author": "SurfaceIQ team",
         "created_date": "2026-12-09",
     }
     scope_distance_modifier = 0

@@ -11,7 +11,7 @@ class siq_fingerprint(BaseModule):
     flags = ["passive", "safe", "surfaceiq"]
     meta = {
         "description": "SurfaceIQ: fingerprint technologies + exact versions from headers, cookies, scripts, banners, with evidence and noisy-OR confidence",
-        "author": "Team Kaali Topi",
+        "author": "SurfaceIQ team",
         "created_date": "2026-12-09",
     }
     per_hostport_only = False

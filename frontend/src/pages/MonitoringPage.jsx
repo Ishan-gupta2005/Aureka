@@ -9,7 +9,7 @@ export default function MonitoringPage() {
   if (!d) return <Loading />;
   const c = d.changes;
   return (
-    <Page title="Change Monitoring" subtitle={`${d.scan.previous} → ${d.scan.id} · normalised observation hashing (reused from CloudSecure) skips unchanged assets in O(1)`}>
+    <Page title="Change Monitoring" subtitle={`${d.scan.previous} → ${d.scan.id} · normalised observation hashing skips unchanged assets in O(1)`}>
       <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="rounded-xl border border-slate-800 bg-slate-800/50 p-5"><p className="text-sm text-slate-400">Assets compared</p><p className="mt-2 text-3xl font-bold text-white">{c.assets_compared}</p><p className="text-xs text-slate-500">{c.unchanged_assets} identical hashes skipped</p></div>
         <div className="rounded-xl border border-slate-800 bg-slate-800/50 p-5"><p className="text-sm text-slate-400">Security-relevant changes</p><p className="mt-2 text-3xl font-bold text-orange-400">{c.changes.length}</p><p className="text-xs text-slate-500">scripts, headers, endpoints, DNS, certs, ports</p></div>

@@ -1,7 +1,7 @@
 $ surfaceiq -t nimbussfb.example -p surfaceiq -om surfaceiq,json
 
-  SurfaceIQ  External Attack Surface & Supply-Chain Intelligence | Team Kaali Topi
-  engine: BBOT 3.1.0 by Black Lantern Security (AGPL-3.0) | passive-first, authorised targets only
+  SurfaceIQ  External Attack Surface & Supply-Chain Intelligence | SurfaceIQ team
+  engine: SurfaceIQ engine | passive-first, authorised targets only
 
 [INFO] Loaded preset: surfaceiq  (flags: subdomain-enum; required: safe; excluded: invasive, loud, portscan)
 [INFO] Scope: 1 authorised seed -> nimbussfb.example

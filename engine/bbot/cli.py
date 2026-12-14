@@ -26,7 +26,7 @@ if multiprocessing.current_process().name == "MainProcess":
  {o} \___ \| | | | '__| |_ / _` |/ __/ _ \{e}| | | | |
  {o}  ___) | |_| | |  |  _| (_| | (_|  __/{e}| | |_| |
  {o} |____/ \__,_|_|  |_|  \__,_|\___\___|{e}___\__\_\
- {o}SurfaceIQ{e}  External Attack Surface & Supply-Chain Intelligence | Team Kaali Topi
+ {o}SurfaceIQ{e}  External Attack Surface & Supply-Chain Intelligence | SurfaceIQ team
  engine: BBOT {__full_version__} by Black Lantern Security (AGPL-3.0) | passive-first, authorised targets only
 """
         print(ascii_art, file=sys.stderr)

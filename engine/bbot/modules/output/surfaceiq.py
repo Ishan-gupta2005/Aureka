@@ -10,7 +10,7 @@ from bbot.modules.output.base import BaseOutputModule
 
 class surfaceiq(BaseOutputModule):
     watched_events = ["*"]
-    meta = {"description": "Send scan results to the SurfaceIQ platform", "author": "Team Kaali Topi", "created_date": "2026-12-09"}
+    meta = {"description": "Send scan results to the SurfaceIQ platform", "author": "SurfaceIQ team", "created_date": "2026-12-09"}
 
     class Config(BaseModuleConfig):
         output_file: str = Field("", description="Output NDJSON file")

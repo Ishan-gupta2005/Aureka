@@ -11,7 +11,7 @@ export async function generatePDFReport(findings, summary, providerName, framewo
   doc.rect(0, 0, pageWidth, 40, "F");
   doc.setTextColor(16, 185, 129); // emerald-500
   doc.setFontSize(22);
-  doc.text("CloudSecure", 14, 20);
+  doc.text("SurfaceIQ", 14, 20);
   doc.setFontSize(10);
   doc.setTextColor(148, 163, 184); // slate-400
   doc.text("Cloud Security Posture Management Report", 14, 28);
@@ -109,7 +109,7 @@ export async function generatePDFReport(findings, summary, providerName, framewo
     doc.setFontSize(8);
     doc.setTextColor(148, 163, 184);
     doc.text(
-      `CloudSecure Report - Page ${i} of ${pageCount} - Generated ${now}`,
+      `SurfaceIQ Report - Page ${i} of ${pageCount} - Generated ${now}`,
       14,
       doc.internal.pageSize.getHeight() - 10
     );
@@ -153,7 +153,7 @@ export function generateCSVReport(findings, providerName, framework) {
   ]);
 
   const csv = [
-    `# CloudSecure Security Report`,
+    `# SurfaceIQ Security Report`,
     `# Provider: ${providerName}`,
     `# Framework: ${framework || "All"}`,
     `# Generated: ${new Date().toISOString()}`,
