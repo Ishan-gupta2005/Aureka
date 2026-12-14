@@ -29,7 +29,7 @@ const HEX = THEME.colors;
   const pres = new pptxgen();
   pres.layout = "LAYOUT_16x9"; // 10 x 5.625
   pres.title = "SurfaceIQ - External Attack Surface and Supply-Chain Intelligence";
-  pres.author = "Team Kaali Topi";
+  pres.author = "SurfaceIQ team";
   pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
   const C = pres.SchemeColor;
 
@@ -107,7 +107,7 @@ const HEX = THEME.colors;
   s.addText("See AU Bank's internet-facing estate the way an attacker does: every asset, API, vendor and exploitable weakness, ranked by real-world risk.", { placeholder: "body" });
   s.addText("AU BANK AUREKA  ·  UC4: EXTERNAL ATTACK SURFACE & THIRD-PARTY SUPPLY-CHAIN INTELLIGENCE", T({ x: 0.6, y: 1.0, w: 8.8, h: 0.35, fontSize: 11, bold: true, color: C.accent1, charSpacing: 1 }));
   s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: 4.35, w: 8.8, h: 0.01, fill: { color: "5B3A78" }, line: { color: "5B3A78" }, objectName: "rule" });
-  s.addText([{ text: "Team Kaali Topi", options: { bold: true, color: C.background1 } }, { text: "   ·   Idea phase submission with a working prototype", options: { color: "C9B8DA" } }], T({ x: 0.6, y: 4.5, w: 8.8, h: 0.35, fontSize: 13 }));
+  s.addText([{ text: "SurfaceIQ team", options: { bold: true, color: C.background1 } }, { text: "   ·   Idea phase submission with a working prototype", options: { color: "C9B8DA" } }], T({ x: 0.6, y: 4.5, w: 8.8, h: 0.35, fontSize: 13 }));
   s.addNotes("SurfaceIQ is a passive External Attack Surface Management and supply-chain intelligence platform built for a bank. We have a working prototype, shown on a fictional bank so we never touch real AU Bank assets without authorisation.");
 
   // ================= 2. Problem =================
@@ -346,7 +346,7 @@ const HEX = THEME.colors;
     s.addText(b, T({ x: 0.95, y: y + 0.36, w: 4.0, h: 0.62, fontSize: 10.5, color: C.text1, valign: "top" }));
   });
   card(s, 5.3, 1.12, 4.2, 3.95, HEX.dk2);
-  s.addText("Why Team Kaali Topi", T({ x: 5.55, y: 1.27, w: 3.8, h: 0.4, fontSize: 14, bold: true, color: C.accent1 }));
+  s.addText("Why SurfaceIQ team", T({ x: 5.55, y: 1.27, w: 3.8, h: 0.4, fontSize: 14, bold: true, color: C.accent1 }));
   bullets(s, [
     [{ text: "CloudSecure: ", b: true, c: "FFFFFF" }, { text: "our cloud-security posture platform (OPA rules for CIS, CERT-In, RBI, DPDP; Neo4j attack graphs). SurfaceIQ reuses its workers, change hashing and graph analytics.", c: "E8DDF0" }],
     [{ text: "Hands-on research ", b: true, c: "FFFFFF" }, { text: "on sub-domain takeover via dangling DNS, now a built-in detection.", c: "E8DDF0" }],
@@ -359,7 +359,7 @@ const HEX = THEME.colors;
   s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: "Close" });
   s.addText("Know your surface before attackers do.", { placeholder: "title" });
   s.addText("SurfaceIQ: discovery → attribution → exploitability → supply chain → one ranked, explainable queue for AU Bank's security team.", { placeholder: "body" });
-  s.addText("Team Kaali Topi  ·  Simran Raitani · Varada Dhapre · Janithashri · Shubham Sharma · Ishan Gupta (lead)", T({ x: 0.6, y: 4.5, w: 8.8, h: 0.35, fontSize: 12, color: "C9B8DA" }));
+  s.addText("SurfaceIQ team  ·  Simran Raitani · Varada Dhapre · Janithashri · Shubham Sharma · Ishan Gupta (lead)", T({ x: 0.6, y: 4.5, w: 8.8, h: 0.35, fontSize: 12, color: "C9B8DA" }));
   s.addText("Demo: python -m surfaceiq.pipeline  ·  uvicorn surfaceiq.server:app  (synthetic bank; no real AU Bank assets were scanned)", T({ x: 0.6, y: 4.85, w: 8.8, h: 0.3, fontSize: 9.5, color: "9B87AE" }));
   s.addNotes("Close with the one-line value proposition.");
 
