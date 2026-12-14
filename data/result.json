@@ -34,8 +34,8 @@
         "confidence": 0.81,
         "drivers": [
           "loans",
-          "bank",
-          "savings"
+          "savings",
+          "bank"
         ],
         "non_prod_exposed": false
       },
@@ -196,7 +196,7 @@
         "confidence": 0.85,
         "drivers": [
           "loans",
-          "bank",
+          "savings",
           "www"
         ],
         "non_prod_exposed": false
@@ -337,8 +337,8 @@
         "confidence": 0.96,
         "drivers": [
           "login",
-          "banking",
-          "internet"
+          "internet",
+          "banking"
         ],
         "non_prod_exposed": false
       },
@@ -720,8 +720,8 @@
         "confidence": 0.9,
         "drivers": [
           "uat",
-          "tomcat",
-          "internalca"
+          "internalca",
+          "tomcat"
         ],
         "non_prod_exposed": true
       },
@@ -983,8 +983,8 @@
         "environment": "Development",
         "confidence": 0.95,
         "drivers": [
-          "debug",
           "dev",
+          "debug",
           "true"
         ],
         "non_prod_exposed": true
@@ -1197,8 +1197,8 @@
         "confidence": 0.96,
         "drivers": [
           "login",
-          "remote",
-          "vpn"
+          "vpn",
+          "remote"
         ],
         "non_prod_exposed": false
       },
@@ -1821,7 +1821,7 @@
         "drivers": [
           "qa",
           "jenkins",
-          "selfsigned"
+          "internalca"
         ],
         "non_prod_exposed": true
       },
@@ -2046,8 +2046,8 @@
         "environment": "Sandbox",
         "confidence": 0.81,
         "drivers": [
-          "developer",
           "sandbox",
+          "developer",
           "api"
         ],
         "non_prod_exposed": true
@@ -2134,9 +2134,9 @@
         "environment": "Production",
         "confidence": 0.81,
         "drivers": [
-          "customer",
           "old",
-          "microfinance"
+          "microfinance",
+          "iis"
         ],
         "non_prod_exposed": false
       },
@@ -2387,8 +2387,8 @@
         "confidence": 0.91,
         "drivers": [
           "login",
-          "tmui",
-          "lb"
+          "mgmt",
+          "tmui"
         ],
         "non_prod_exposed": false
       },
@@ -2995,7 +2995,7 @@
       "score": 76,
       "priority": "P2",
       "evidence": [
-        "classifier drivers: uat, tomcat, internalca"
+        "classifier drivers: uat, internalca, tomcat"
       ],
       "confidence": 0.9,
       "breakdown": {
@@ -3152,7 +3152,7 @@
       "score": 70,
       "priority": "P2",
       "evidence": [
-        "classifier drivers: debug, dev, true"
+        "classifier drivers: dev, debug, true"
       ],
       "confidence": 0.95,
       "breakdown": {
@@ -3247,7 +3247,7 @@
       "score": 67,
       "priority": "P2",
       "evidence": [
-        "classifier drivers: developer, sandbox, api"
+        "classifier drivers: sandbox, developer, api"
       ],
       "confidence": 0.71,
       "breakdown": {
@@ -3489,7 +3489,7 @@
       "score": 61,
       "priority": "P2",
       "evidence": [
-        "classifier drivers: qa, jenkins, selfsigned"
+        "classifier drivers: qa, jenkins, internalca"
       ],
       "confidence": 0.65,
       "breakdown": {
@@ -5495,11 +5495,6 @@
       },
       {
         "from": "nimbussfb.example",
-        "to": "loans.nimbussfb.example",
-        "rel": "SHARES_CERT"
-      },
-      {
-        "from": "nimbussfb.example",
         "to": "www.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
@@ -5511,6 +5506,11 @@
       {
         "from": "nimbussfb.example",
         "to": "netbanking.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "nimbussfb.example",
+        "to": "loans.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
@@ -5540,22 +5540,22 @@
       },
       {
         "from": "www.nimbussfb.example",
-        "to": "loans.nimbussfb.example",
-        "rel": "SHARES_CERT"
-      },
-      {
-        "from": "www.nimbussfb.example",
-        "to": "nimbussfb.example",
-        "rel": "SHARES_CERT"
-      },
-      {
-        "from": "www.nimbussfb.example",
         "to": "dev-loans.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
         "from": "www.nimbussfb.example",
         "to": "netbanking.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "www.nimbussfb.example",
+        "to": "loans.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "www.nimbussfb.example",
+        "to": "nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
@@ -5580,22 +5580,22 @@
       },
       {
         "from": "netbanking.nimbussfb.example",
-        "to": "loans.nimbussfb.example",
-        "rel": "SHARES_CERT"
-      },
-      {
-        "from": "netbanking.nimbussfb.example",
         "to": "www.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
         "from": "netbanking.nimbussfb.example",
-        "to": "nimbussfb.example",
+        "to": "dev-loans.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
         "from": "netbanking.nimbussfb.example",
-        "to": "dev-loans.nimbussfb.example",
+        "to": "loans.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "netbanking.nimbussfb.example",
+        "to": "nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
@@ -5685,17 +5685,17 @@
       },
       {
         "from": "loans.nimbussfb.example",
-        "to": "nimbussfb.example",
-        "rel": "SHARES_CERT"
-      },
-      {
-        "from": "loans.nimbussfb.example",
         "to": "dev-loans.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
         "from": "loans.nimbussfb.example",
         "to": "netbanking.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "loans.nimbussfb.example",
+        "to": "nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
@@ -5710,22 +5710,22 @@
       },
       {
         "from": "dev-loans.nimbussfb.example",
-        "to": "loans.nimbussfb.example",
-        "rel": "SHARES_CERT"
-      },
-      {
-        "from": "dev-loans.nimbussfb.example",
         "to": "www.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
         "from": "dev-loans.nimbussfb.example",
-        "to": "nimbussfb.example",
+        "to": "netbanking.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
         "from": "dev-loans.nimbussfb.example",
-        "to": "netbanking.nimbussfb.example",
+        "to": "loans.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "dev-loans.nimbussfb.example",
+        "to": "nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
@@ -6107,7 +6107,7 @@
       "chain": [
         "Internet",
         "api-uat.nimbussfb.example",
-        "Spring Boot actuator exposes environment (may in"
+        "Spring Boot actuator exposes environment (may include secrets)"
       ],
       "blast_radius": [],
       "critical_assets_reachable": [],
@@ -6460,7 +6460,7 @@
         "score": 70,
         "priority": "P2",
         "evidence": [
-          "classifier drivers: debug, dev, true"
+          "classifier drivers: dev, debug, true"
         ],
         "confidence": 0.95,
         "breakdown": {
