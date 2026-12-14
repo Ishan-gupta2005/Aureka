@@ -14,7 +14,7 @@ export async function generatePDFReport(findings, summary, providerName, framewo
   doc.text("SurfaceIQ", 14, 20);
   doc.setFontSize(10);
   doc.setTextColor(148, 163, 184); // slate-400
-  doc.text("Cloud Security Posture Management Report", 14, 28);
+  doc.text("External Attack Surface & Supply-Chain Intelligence Report", 14, 28);
   doc.text(now, 14, 35);
 
   // Provider info
