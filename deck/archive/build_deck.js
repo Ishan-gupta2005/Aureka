@@ -359,7 +359,7 @@ const HEX = THEME.colors;
   s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: "Close" });
   s.addText("Know your surface before attackers do.", { placeholder: "title" });
   s.addText("SurfaceIQ: discovery → attribution → exploitability → supply chain → one ranked, explainable queue for AU Bank's security team.", { placeholder: "body" });
-  s.addText("SurfaceIQ team  ·  Simran Raitani · Varada Dhapre · Janithashri · Shubham Sharma · Ishan Gupta (lead)", T({ x: 0.6, y: 4.5, w: 8.8, h: 0.35, fontSize: 12, color: "C9B8DA" }));
+  s.addText("SurfaceIQ team  ·  Ishan Gupta · Parv Mittal · Aniket Chawardol · Priyansh Kumar", T({ x: 0.6, y: 4.5, w: 8.8, h: 0.35, fontSize: 12, color: "C9B8DA" }));
   s.addText("Demo: python -m surfaceiq.pipeline  ·  uvicorn surfaceiq.server:app  (synthetic bank; no real AU Bank assets were scanned)", T({ x: 0.6, y: 4.85, w: 8.8, h: 0.3, fontSize: 9.5, color: "9B87AE" }));
   s.addNotes("Close with the one-line value proposition.");
 
