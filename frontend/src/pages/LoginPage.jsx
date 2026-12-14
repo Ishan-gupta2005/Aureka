@@ -18,7 +18,7 @@ export default function LoginPage() {
             ))}
           </div>
         </div>
-        <p className="text-xs text-slate-600">Team Kaali Topi | AU Bank Aureka · UC4</p>
+        <p className="text-xs text-slate-600">AU Bank Aureka · UC4 prototype</p>
       </div>
       <div className="flex flex-1 items-center justify-center p-8">
         <div className="w-full max-w-md">

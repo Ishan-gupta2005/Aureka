@@ -17,7 +17,7 @@ class siq_cve_intel(BaseModule):
     flags = ["passive", "safe", "surfaceiq"]
     meta = {
         "description": "SurfaceIQ: map fingerprinted versions to CVEs, enrich with CVSS/EPSS/KEV, judge applicability",
-        "author": "Team Kaali Topi",
+        "author": "SurfaceIQ team",
         "created_date": "2026-12-09",
     }
 

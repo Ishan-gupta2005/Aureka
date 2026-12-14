@@ -11,7 +11,7 @@ class siq_env_classifier(BaseModule):
     flags = ["passive", "safe", "surfaceiq"]
     meta = {
         "description": "SurfaceIQ: Naive-Bayes environment classifier; flags non-production systems exposed to the internet",
-        "author": "Team Kaali Topi",
+        "author": "SurfaceIQ team",
         "created_date": "2026-12-09",
     }
     per_host_only = True

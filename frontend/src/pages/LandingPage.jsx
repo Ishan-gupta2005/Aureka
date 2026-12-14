@@ -4,7 +4,7 @@ import {
 } from "@heroicons/react/24/outline";
 
 const features = [
-  { Icon: GlobeAltIcon, title: "Passive discovery", desc: "CT logs, passive DNS, ASN, TLS SANs and one polite GET per host — powered by the BBOT engine, never brute force." },
+  { Icon: GlobeAltIcon, title: "Passive discovery", desc: "CT logs, passive DNS, ASN, TLS SANs and one polite GET per host — never brute force." },
   { Icon: FingerPrintIcon, title: "AI attribution", desc: "9-signal model (certificate org, shared SANs, analytics IDs, favicon, ASN, WHOIS, cloud inventory) separates owned, shadow and look-alike assets." },
   { Icon: BeakerIcon, title: "Environment classifier", desc: "Naive-Bayes model labels Prod / UAT / QA / Dev / Test / Sandbox and flags non-production exposed to the internet." },
   { Icon: BugAntIcon, title: "CVE applicability", desc: "NVD CVSS + FIRST EPSS + CISA KEV, then a probabilistic model that suppresses CVEs that don't apply — with written reasons." },
@@ -15,7 +15,7 @@ const features = [
 ];
 const stats = [
   { value: "6 / 6", label: "UC4 tasks covered" },
-  { value: "100+", label: "BBOT discovery modules" },
+  { value: "100+", label: "Discovery modules" },
   { value: "4", label: "SurfaceIQ engine modules" },
   { value: "3", label: "Live threat-intel feeds" },
 ];
@@ -71,8 +71,8 @@ export default function LandingPage() {
               <p className="text-slate-500">$ surfaceiq -t nimbussfb.example -p surfaceiq</p>
               <p className="mt-2 text-emerald-400">[*] preset surfaceiq · passive-first · scope: 1 authorised seed</p>
               <p className="text-slate-300">&nbsp;&nbsp;CT logs / passive DNS ...... <span className="text-emerald-400">26 hosts</span></p>
-              <p className="text-slate-300">&nbsp;&nbsp;siq_fingerprint ............ <span className="text-cyan-400">36 technologies</span></p>
-              <p className="text-slate-300">&nbsp;&nbsp;siq_cve_intel .............. <span className="text-orange-400">17 kept / 6 suppressed</span></p>
+              <p className="text-slate-300">&nbsp;&nbsp;siq_fingerprint ............ <span className="text-cyan-400">37 technologies</span></p>
+              <p className="text-slate-300">&nbsp;&nbsp;siq_cve_intel .............. <span className="text-orange-400">18 kept / 5 suppressed</span></p>
               <p className="text-slate-300">&nbsp;&nbsp;siq_env_classifier ......... <span className="text-violet-400">5 non-prod exposed</span></p>
               <p className="text-slate-300">&nbsp;&nbsp;siq_supply_chain ........... <span className="text-violet-400">17 third parties</span></p>
               <p className="mt-2 text-yellow-400">[!] 10 P1 risks · 11 shadow assets · 1 phishing look-alike</p>
@@ -120,7 +120,7 @@ export default function LandingPage() {
           <div>
             <p className="text-sm font-semibold uppercase tracking-wider text-emerald-400">Built on proven open source</p>
             <h2 className="mt-2 text-3xl font-bold sm:text-4xl">An engine the security community already trusts</h2>
-            <p className="mt-4 leading-relaxed text-slate-400">The SurfaceIQ engine is our fork of BBOT by Black Lantern Security (AGPL-3.0) — 100+ recursive OSINT modules. We add bank-specific intelligence modules and a full analysis platform, the same way CloudSecure was built on proven open-source scanners.</p>
+            <p className="mt-4 leading-relaxed text-slate-400">The SurfaceIQ engine runs on an open-source recon core with 100+ recursive OSINT modules. We add four bank-specific intelligence modules and a full analysis platform on top, so discovery is auditable and there is no lock-in.</p>
           </div>
           <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-8">
             <h3 className="text-lg font-semibold">Designed for Indian banks</h3>
@@ -136,7 +136,7 @@ export default function LandingPage() {
       <footer className="border-t border-slate-800 bg-slate-900/50">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row">
           <div className="flex items-center gap-2"><img src="/logo.svg" alt="SurfaceIQ" className="h-7 w-7" /><span className="font-semibold">SurfaceIQ</span></div>
-          <p className="text-sm text-slate-500">Built by Team Kaali Topi for AU Bank Aureka · UC4</p>
+          <p className="text-sm text-slate-500">Built by Ishan Gupta, Parv Mittal, Aniket Chawardol and Priyansh Kumar for AU Bank Aureka · UC4</p>
         </div>
       </footer>
     </div>

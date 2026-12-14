@@ -1,6 +1,6 @@
 """
 Replay the SurfaceIQ engine modules over the synthetic Nimbus SFB scan and write:
-  data/demo/engine_replay.ndjson   - BBOT-format events (what `surfaceiq -t nimbussfb.example -p surfaceiq` emits)
+  data/demo/engine_replay.ndjson   - engine-format events (what `surfaceiq -t nimbussfb.example -p surfaceiq` emits)
   frontend/public/engine-log.txt   - console transcript shown on the Engine & Scans page
 
 The target is fictional (nimbussfb.example), so this is a replay of our module logic on synthetic
@@ -26,8 +26,8 @@ def main():
     emit = lambda t, host, data, mod, tags=(): ev.append({"type": t, "host": host, "data": data, "module": mod, "tags": list(tags), "timestamp": ts})
     w("$ surfaceiq -t nimbussfb.example -p surfaceiq -om surfaceiq,json")
     w("")
-    w("  SurfaceIQ  External Attack Surface & Supply-Chain Intelligence | Team Kaali Topi")
-    w("  engine: BBOT 3.1.0 by Black Lantern Security (AGPL-3.0) | passive-first, authorised targets only")
+    w("  SurfaceIQ  External Attack Surface & Supply-Chain Intelligence | SurfaceIQ team")
+    w("  engine: SurfaceIQ engine | passive-first, authorised targets only")
     w("")
     w("[INFO] Loaded preset: surfaceiq  (flags: subdomain-enum; required: safe; excluded: invasive, loud, portscan)")
     w("[INFO] Scope: 1 authorised seed -> nimbussfb.example")

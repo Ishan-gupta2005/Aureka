@@ -1,5 +1,5 @@
 flag_descriptions = {
-    "surfaceiq": "SurfaceIQ bank attack-surface intelligence modules (Team Kaali Topi)",
+    "surfaceiq": "SurfaceIQ bank attack-surface intelligence modules (SurfaceIQ team)",
     "active": "Makes active connections to target systems",
     "affiliates": "Discovers affiliated hostnames/domains",
     "baddns": "Runs all modules from the DNS auditing tool BadDNS",
