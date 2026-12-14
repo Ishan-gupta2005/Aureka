@@ -35,7 +35,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
-        {app.map(([path, P]) => <Route key={path} path={path} element={<AppLayout><P /></AppLayout>} />)}
+        {app.map(([path, P]) => <Route key={path} path={path} element={<AppLayout key={path}><P /></AppLayout>} />)}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

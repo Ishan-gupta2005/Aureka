@@ -20,7 +20,7 @@ export default function SupplyChainPage() {
               <YAxis tick={{ fill: "#64748b", fontSize: 11 }} axisLine={false} tickLine={false} domain={[0, 100]} />
               <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "#33415555" }} />
               <RBar dataKey="risk" isAnimationActive={false} radius={[4, 4, 0, 0]} onClick={(_, i) => setSel(i)}>
-                {tp.map((t, i) => <Cell key={i} cursor="pointer" fill={i === sel ? "#10b981" : t.risk >= 80 ? "#ef4444" : t.risk >= 60 ? "#f97316" : "#475569"} />)}
+                {tp.map((t, i) => <Cell key={i} cursor="pointer" stroke={i === sel ? "#e2e8f0" : "none"} strokeWidth={2} fill={t.risk >= 80 ? "#ef4444" : t.risk >= 60 ? "#f97316" : "#475569"} />)}
               </RBar>
             </BarChart>
           </ResponsiveContainer>

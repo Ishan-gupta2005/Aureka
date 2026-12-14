@@ -135,7 +135,7 @@ def attack_paths(result, g):
         elif f["type"] == "Sub-domain takeover":
             chain = ["Attacker", f"claims {(a['dns'] or {}).get('CNAME')}", f["host"], "phishing / cookie theft on bank domain"]
         else:
-            step = f["title"].split(" — ")[0][:48]
+            step = f["title"].split(" — ")[0][:72]
             chain = ["Internet", f["host"], step] + (["shared TLS certificate key", crit_reach[0]] if crit_reach else [])
         paths.append({"finding": f["id"], "score": f["score"], "chain": chain, "blast_radius": br,
                       "critical_assets_reachable": crit_reach, "title": f["title"]})
