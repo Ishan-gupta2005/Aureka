@@ -9,19 +9,27 @@ explainable 0-100 risk score, draws an attack-surface graph and diffs every scan
 > No real AU Bank asset was scanned. Live discovery (`/api/discover`) only runs for domains listed in
 > `AUTHORISED_TARGETS`, and is passive: CT logs, public DNS, one TLS handshake and one HTTPS GET per host.
 
+## Submission
+
+- Deck: [deck/SurfaceIQ_Aureka_UC4.pdf](deck/SurfaceIQ_Aureka_UC4.pdf) (`.pptx` alongside)
+- Prototype video: [video/SurfaceIQ_demo_final.mp4](video/SurfaceIQ_demo_final.mp4)
+- Screenshots: [deck/shots/](deck/shots/)
+
 ## Run
+
+Full setup for teammates (console, engine, deck, video): **[SETUP.md](SETUP.md)**. Quick start:
 
 ```
 pip install -r requirements.txt
 python tools/make_demo_data.py         # synthetic bank: 2 scan snapshots + CMDB + API catalogue + cloud inventory
 python tools/refresh_intel.py          # optional: re-pull CVSS/EPSS/KEV (cached in data/intel_cache.json)
 python -m surfaceiq.pipeline           # run all engines -> data/result.json
-uvicorn surfaceiq.server:app --port 8090    # dashboard at http://localhost:8090
-python tools/build_static.py           # or: self-contained dist/dashboard.html (no server)
+uvicorn surfaceiq.server:app --port 8090    # API (+ legacy dashboard) at http://localhost:8090
+npm --prefix frontend install && npm --prefix frontend run dev   # web console at http://localhost:3100
 ```
 
-Deck: `deck/build_deck.js` → `deck/SurfaceIQ_AU_Bank_Aureka_UC4.pptx` (`npm install` in `deck/`, then
-`NODE_PATH=./node_modules node build_deck.js`).
+Deck: `deck/build_deck_v5.js` → `deck/SurfaceIQ_Aureka_UC4.pptx` (`npm install` in `deck/`, then
+`NODE_PATH=./node_modules node build_deck_v5.js`). Older decks are in `deck/archive/`.
 
 ## Map to UC4 tasks
 
