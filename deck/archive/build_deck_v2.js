@@ -103,8 +103,8 @@ function caption(s, text, x, y, w) {
     { text: "Platform: ", options: { bold: true, color: INK } },
     { text: "attribution, CVE applicability, supply-chain paths, risk scoring, monitoring", options: { color: MUTED } },
   ], T({ x: 0.6, y: 4.0, w: 6.3, h: 0.8, fontSize: 12.5 }));
-  s.addText("TEAM NAME : KAALI TOPI", T({ x: 0.6, y: 5.25, w: 6, h: 0.45, fontFace: HFONT, fontSize: 22, color: "111111" }));
-  s.addText("Simran Raitani  |  Varada Dhapre  |  Janithashri  |  Shubham Sharma  |  Ishan Gupta", T({ x: 0.6, y: 5.75, w: 6.6, h: 0.35, fontSize: 13.5, color: INK }));
+  s.addText("SURFACEIQ TEAM", T({ x: 0.6, y: 5.25, w: 6, h: 0.45, fontFace: HFONT, fontSize: 22, color: "111111" }));
+  s.addText("Ishan Gupta  |  Parv Mittal  |  Aniket Chawardol  |  Priyansh Kumar", T({ x: 0.6, y: 5.75, w: 6.6, h: 0.35, fontSize: 13.5, color: INK }));
   shot(s, "dashboard", 7.35, 1.35, 5.55);
   caption(s, "Working prototype · SurfaceIQ console (synthetic bank)", 7.35, 4.88, 5.55);
 
