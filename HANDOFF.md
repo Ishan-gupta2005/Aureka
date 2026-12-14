@@ -56,6 +56,7 @@ seed domain ──► SurfaceIQ Engine (engine/, BBOT 3.1.0 fork, `surfaceiq` CL
 | `tools/record_video.js` | Scripted, captioned screen recording of the console (1080p). Needs `playwright-core`, `ffmpeg-static` and Chrome. The submitted cut is `video/SurfaceIQ_demo_final.mp4`; drafts are git-ignored. |
 | `deck/shots/` | Console screenshots used in the deck |
 | `docs/LIVE_DEMO.md`, `docs/VIDEO_SCRIPT.md` | How to run a live demo; a 90-second video shot list |
+| `docs/WEBINAR_2026-12-14.md` | Bank's UC4 explainer webinar: key requirements + full transcript |
 | `web/index.html`, `dist/dashboard.html` | **Legacy V1 dashboard.** The API still serves it at `/`. Superseded by `frontend/`. |
 
 ## 3. How to run
@@ -128,24 +129,63 @@ The script strips the ZIP folder entries itself (PowerPoint 2010 needs that). Ex
 5. **Auth is demo-only** (hard-coded token from CloudSecure's `AuthContext`). There is no RBAC.
 6. **No LLM features.** No API key was available. Any "AI analyst / triage summary" must be optional and labelled honestly.
 7. `web/index.html` (V1) is still served at the API root and could confuse people. Retire it or redirect to the console.
-8. **Unconfirmed deck details:**
-   - the team-member names on the title slide were copied from the CloudSecure pitch
-   - the "AUREKA · AU Small Finance Bank · UC4" header is text only, with no logos used
+8. The deck's "AUREKA · AU Small Finance Bank · UC4" header is text only, with no logos used. Team names are now correct: Ishan Gupta, Parv Mittal, Aniket Chawardol, Priyansh Kumar.
 
-## 5. Next steps (in priority order)
+## 5. Next phase: after the 2026-12-14 webinar (START HERE)
 
-1. **Real engine run.** On a machine with sudo:
-   - install `p7zip-full libssl-dev`
-   - register a cheap domain (or use one the team owns) with a few sub-domains
-   - run `surfaceiq -t <domain> -p surfaceiq -om surfaceiq,json -c modules.surfaceiq.api_url=...`
-   - fix whatever breaks in `siq_*.handle_event`, then record the live part of the video
-2. **Merge engine findings into the platform.** Map `baddns` and `siq_*` FINDING events into `findings` (dedupe by host + type) instead of only counting them. Add tests using `tools/make_bbot_fixture.py`.
-3. **Record the prototype video** using `docs/VIDEO_SCRIPT.md`. Final pass on the deck: names, wording, slide order.
-4. **CMDB and API-catalogue import** for live domains: a small upload or edit UI that writes `data/live/<domain>/org.json`. This enables shadow-asset and shadow-API detection on live scans.
-5. **Engine tests:** run each `siq_*` module through BBOT's module test harness (`bbot/test/test_step_2/module_tests/`).
-6. **Packaging:** a `docker-compose.yml` (engine + API + console) and a scheduled-scan runner (cron / APScheduler) for continuous monitoring.
-7. **Optional, clearly labelled LLM triage:** a summary per P1 finding generated *only* from the stored evidence, with a deterministic fallback when no API key is set.
-8. **Production hardening:** SSO/RBAC, SIEM export, retire the V1 dashboard, more CVE knowledge-base coverage (currently 13 CVEs), an attribution feedback loop.
+**Status (2026-12-14):** the idea-phase submission is pushed (deck v5, video, screenshots). The bank's webinar changed the goal: the final product must run on **AU Bank's real public estate from a single seed domain**, and discovery is scored as **coverage %** against the bank's own asset list. Notes and full transcript: [docs/WEBINAR_2026-12-14.md](docs/WEBINAR_2026-12-14.md).
+
+**Blocked on:** `Bank_EASM_Product_Roadmap.docx`, which HackerEarth will share. When it arrives:
+1. Save it as `docs/Bank_EASM_Product_Roadmap.docx`.
+2. Read its sections 3 (capability maturity), 4 (evaluation gates), 5 (success measures) and 6 (guardrails). Update this plan to match.
+3. Confirm the **authorised scope** in writing: the exact seed domain, and whether active validation is allowed.
+4. **Do not scan any real AU Bank asset before step 3.** Until then, build and test on a domain or lab we own.
+
+### Gap analysis against the webinar
+
+| Phase | Ask | SurfaceIQ today | Work needed |
+|---|---|---|---|
+| 0–1 Discover | Seed domain → all assets, including APKs and cloud; coverage % | Passive engine; only ever run on synthetic data | **Real engine run** (see known gap 1). Make recall as high as possible: CT logs, passive DNS, permutations, favicon/analytics pivots, APK and mobile-API discovery. Scope allow-list |
+| Continuous | Rescan every 1–2 days; "new in last 2 days"; AI provenance note per new asset | Hash-based scan diff; no scheduler | Scheduler (port CloudSecure Celery Beat, or APScheduler); dashboard panel; provenance field on assets |
+| 2 Fingerprint | Versions → CVEs, API type, misconfigurations, ports | `siq_fingerprint`, CVE applicability (13-CVE knowledge base) | Merge engine findings (known gap 2); grow the CVE knowledge base; misconfiguration checks as rules |
+| 3 Supply chain | SaaS tenants (`au.<vendor>.com` + logo), vendor misconfigs, compromised libraries | Vendor mapping, script and CNAME vendors | **Logo/favicon matching** as an attribution signal; per-vendor misconfiguration checks; JS library → OSV/advisory mapping |
+| 4 Threat intel (**new**) | Leaked credentials and assets on the dark web, IOCs (panel is "really interested") | None | New `threat_intel` engine and page. Lawful sources only; matches are leads until corroborated; keep source, timestamp and confidence |
+| 5 Safe exploitation (**new**) | AI validates a finding with one harmless proof, then stops | None | Port CloudSecure's `active_validator.py` pattern (see below). Demo **only** on our own DVWA / Juice Shop lab |
+| 6 Validate | Precision and recall, FP/FN, coverage, freshness, explainability | CVE suppression with reasons | Evaluation harness on a lab with a known asset list; confidence shown everywhere |
+| LLM | Explanations, triage, provenance | None | **Bedrock (ap-south-1) or a local Hugging Face/Ollama model only.** No direct third-party API that keeps data. Deterministic fallback |
+
+**Operating rules from the bank.** Scans must be throttled and human-like, or the team gets blocked. Exploitation never deletes or disrupts anything.
+
+### Team split (2 people)
+
+| Recon and security | AI and platform |
+|---|---|
+| Phases 0–2: real engine run, discovery recall, throttling, scope allow-list | Scheduler, "new assets" panel, change alerts |
+| Phase 3: logo attribution, SaaS misconfigs, library supply chain | Phase 4: threat-intel engine and page |
+| Phase 5: safe validator + vulnerable lab | LLM layer (Bedrock/local): provenance notes, explanations, triage |
+| | Phase 6: evaluation harness and metrics in the UI |
+
+Agree the data contract first: the NDJSON event shape and the `result.json` schema.
+
+### Reuse from CloudSecure (`D:\Interview Prep\Cloud-Secure`)
+
+Already reused: `common/hashing.py`, `common/throttle.py`, and the React UI. Do **not** copy its `.env`.
+
+| File | Use |
+|---|---|
+| `backend-fastapi/worker/jobs/rule_engine/active_validator.py` | Safe-probe pattern: read-only, tagged, 5 s timeout, 1 probe per resource per scan, 20 per minute, true/false-positive classification. Becomes `surfaceiq/engines/validator.py` with HTTP probes (Phase 5 + FP reduction) |
+| `backend-fastapi/worker/celery_app.py` (`beat_schedule`) | Periodic scans for continuous monitoring |
+| `backend-fastapi/worker/jobs/inventory/config_drift.py` | "What changed" logic |
+| `backend-fastapi/worker/jobs/rule_engine/` (OPA/Rego) + RBI/DPDP mapping | Exposure and misconfiguration rules mapped to RBI guidelines |
+| `backend-fastapi/worker/jobs/attack_engine/`, `app/services/gds_service.py` | Neo4j attack paths (shortest path from the internet) if networkx stops scaling |
+| `IaC_backend/app/services/ai_service.py` (Sarvam AI) | Indian LLM option. Check its data-retention terms first; Bedrock Mumbai is the safer default |
+
+### Still open from the prototype phase
+- Register or own a test domain, then do the real engine run and fix `siq_*.handle_event` (known gap 1).
+- Merge engine `FINDING`/`TECHNOLOGY` events into the risk queue (known gap 2).
+- CMDB/API-catalogue import for live domains, and engine module tests.
+- Packaging: `docker-compose.yml` (engine + API + console).
+- Retire the V1 dashboard at `/`; SSO/RBAC; SIEM export.
 
 ## 6. Environment gotchas (original dev machine)
 
