@@ -507,7 +507,7 @@ export default function GraphCanvas({
                   stroke={inPath ? "#fca5a5" : "#cbd5e1"}
                   strokeWidth={inPath ? 2 : 1}
                 />
-                <text x="0" y={labelY} textAnchor="middle" fontSize="10" fill={dim ? "#64748b" : "#e2e8f0"}>
+                <text x="0" y={labelY} textAnchor="middle" fontSize="13" fill={dim ? "#64748b" : "#e2e8f0"}>
                   {shortNodeLabel(n)}
                 </text>
               </g>
