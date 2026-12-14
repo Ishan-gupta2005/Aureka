@@ -20,7 +20,7 @@ const HFONT = "Impact", BFONT = "Calibri";
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.333 x 7.5
 pres.title = "SurfaceIQ - AU Bank Aureka UC4";
-pres.author = "Team Kaali Topi";
+pres.author = "SurfaceIQ team";
 pres.theme = { headFontFace: HFONT, bodyFontFace: BFONT };
 
 const W = 13.333;
@@ -43,7 +43,7 @@ pres.defineSlideMaster({
     { rect: { x: 0, y: 7.3, w: W, h: 0.2, fill: { color: TEAL }, line: { color: TEAL } } },
     { text: { text: "AUREKA", options: { x: 10.75, y: 0.28, w: 2.2, h: 0.34, fontFace: HFONT, fontSize: 20, color: BLUE, align: "right", margin: 0 } } },
     { text: { text: "AU Small Finance Bank · UC4", options: { x: 10.25, y: 0.62, w: 2.7, h: 0.22, fontFace: BFONT, fontSize: 9, color: MUTED, align: "right", margin: 0 } } },
-    { text: { text: "SurfaceIQ · Team Kaali Topi", options: { x: 0.45, y: 7.02, w: 4, h: 0.22, fontFace: BFONT, fontSize: 9, color: "9CA3AF", margin: 0 } } },
+    { text: { text: "SurfaceIQ · SurfaceIQ team", options: { x: 0.45, y: 7.02, w: 4, h: 0.22, fontFace: BFONT, fontSize: 9, color: "9CA3AF", margin: 0 } } },
   ],
   slideNumber: { x: 12.45, y: 7.0, w: 0.5, h: 0.25, fontFace: BFONT, fontSize: 9, color: "9CA3AF", align: "right" },
 });
@@ -494,7 +494,7 @@ function caption(s, text, x, y, w) {
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Close" });
   s.addImage({ data: "image/png;base64," + logo.toString("base64"), x: 5.92, y: 1.3, w: 1.5, h: 1.5 });
   s.addText("THANK YOU", T({ x: 0.5, y: 3.0, w: 12.33, h: 1.1, fontFace: HFONT, fontSize: 64, color: "111111", align: "center" }));
-  s.addText("SurfaceIQ · Team Kaali Topi", T({ x: 0.5, y: 4.15, w: 12.33, h: 0.5, fontFace: HFONT, fontSize: 22, color: BLUE, align: "center" }));
+  s.addText("SurfaceIQ · SurfaceIQ team", T({ x: 0.5, y: 4.15, w: 12.33, h: 0.5, fontFace: HFONT, fontSize: 22, color: BLUE, align: "center" }));
   s.addText("Know your bank's internet-facing surface and supply chain before attackers do.", T({ x: 0.5, y: 4.75, w: 12.33, h: 0.4, fontSize: 15, color: MUTED, align: "center" }));
 
   const out = path.join(__dirname, "SurfaceIQ_AU_Bank_Aureka_UC4_v2.pptx");

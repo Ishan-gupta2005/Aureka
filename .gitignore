@@ -13,7 +13,12 @@ deck/render/
 deck/render2/
 deck/*.tmp
 dist/
-shots/
+/shots/
+video_work/
+
+# demo video: only the final cut is tracked; drafts stay local
+video/*
+!video/SurfaceIQ_demo_final.mp4
 
 # secrets & local config
 .env
