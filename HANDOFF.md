@@ -5,7 +5,7 @@
 ## 1. Context
 
 - **Event:** AU Small Finance Bank's *Aureka* hackathon, **Use Case 4: External Attack Surface Management + third-party supply-chain intelligence.** The idea-phase submission is a PPT, plus screenshots and a prototype video.
-- **Team:** Kaali Topi. This team also built *CloudSecure*, a CSPM tool that wrapped open-source scanners (Prowler) behind its own CLI and UI. SurfaceIQ deliberately repeats that pattern: **fork a trusted open-source engine, rebrand its CLI, add our own intelligence modules, and put a CloudSecure-style console on top.**
+- **Team:** Ishan Gupta, Parv Mittal, Aniket Chawardol, Priyansh Kumar (no team name). This team also built *CloudSecure*, a CSPM tool that wrapped open-source scanners (Prowler) behind its own CLI and UI. SurfaceIQ deliberately repeats that pattern: **fork a trusted open-source engine, rebrand its CLI, add our own intelligence modules, and put a CloudSecure-style console on top.**
 - **What UC4 asks for:** six capabilities, all covered:
   1. discover and attribute assets
   2. classify environments and inventory APIs
@@ -52,7 +52,8 @@ seed domain ──► SurfaceIQ Engine (engine/, BBOT 3.1.0 fork, `surfaceiq` CL
 | `frontend/` | Fork of CloudSecure's React UI. Pages: Dashboard, Engine & Scans, Assets, Attack Graph, API Inventory, Risk Queue, CVE Intelligence, Supply Chain, Change Monitoring, Reports. |
 | `tools/` | `make_demo_data.py` (synthetic bank), `refresh_intel.py`, `make_engine_replay.py` (console log + NDJSON), `make_bbot_fixture.py` (test scans built with BBOT's event classes) |
 | `tests/` | `test_ingest.py` (6 tests) + `fixtures/siqlab_scan*.ndjson` (fictional `siqlab.example`) |
-| `deck/build_deck_v2.js` | **Current deck** (20 slides, CloudSecure pitch style) → `SurfaceIQ_AU_Bank_Aureka_UC4_v2.pptx/.pdf`. `build_deck.js` is the rejected V1. |
+| `deck/build_deck_v5.js` | **Current deck** (15 slides, dark console style) → `deck/SurfaceIQ_Aureka_UC4.pptx/.pdf`. Older V1/V2 decks and scripts are in `deck/archive/`. |
+| `tools/record_video.js` | Scripted, captioned screen recording of the console (1080p). Needs `playwright-core`, `ffmpeg-static` and Chrome. The submitted cut is `video/SurfaceIQ_demo_final.mp4`; drafts are git-ignored. |
 | `deck/shots/` | Console screenshots used in the deck |
 | `docs/LIVE_DEMO.md`, `docs/VIDEO_SCRIPT.md` | How to run a live demo; a 90-second video shot list |
 | `web/index.html`, `dist/dashboard.html` | **Legacy V1 dashboard.** The API still serves it at `/`. Superseded by `frontend/`. |
@@ -101,10 +102,10 @@ On this Windows machine, add `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1` (the global nump
 **Deck:**
 
 ```bash
-cd deck && npm install && NODE_PATH=./node_modules node build_deck_v2.js
+cd deck && npm install && NODE_PATH=./node_modules node build_deck_v5.js
 ```
 
-Then strip the ZIP folder entries (see `pptx` tooling notes) and export a PDF from PowerPoint.
+The script strips the ZIP folder entries itself (PowerPoint 2010 needs that). Export the PDF from PowerPoint.
 
 ## 4. Status: verified vs not
 
