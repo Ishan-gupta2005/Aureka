@@ -48,17 +48,50 @@ TRAIN = [
     ("legacy old microfinance iis aspnet", "Production"),
     ("promo campaign offer diwali s3", "Production"),
     ("partner api wsdl soap neft", "Production"),
+    # Position matters: an environment word in the leftmost hostname label (dev-loans, uat.api) names the
+    # environment, unlike the same word in a page. tokens() emits these as host_<word>.
+    ("host_dev host_development", "Development"),
+    ("host_dev debug", "Development"),
+    ("host_uat host_preprod host_stg host_staging", "UAT"),
+    ("host_uat acceptance", "UAT"),
+    ("host_qa host_perf", "QA"),
+    ("host_test host_testing", "Testing"),
+    ("host_sandbox host_sbx", "Sandbox"),
 ]
 
-TOKEN_RX = re.compile(r"[a-z]+[0-9]*")
+ENV_HEADERS = {"server", "x-powered-by", "via", "x-aspnet-version", "x-jenkins", "x-hudson", "www-authenticate",
+               "x-generator", "x-environment", "x-env"}
+
+# words that, as the leftmost hostname label (or a part of it), name an environment
+HOST_ENV_WORDS = {"dev", "development", "uat", "preprod", "stg", "staging", "qa", "perf", "test", "testing",
+                  "sandbox", "sbx"}
+
+TOKEN_RX = re.compile(r"[a-z]+[0-9]*(?:_[a-z]+)?")
+
+
+# second-level labels that sit under a ccTLD (example.co.in): part of the suffix, not of the name
+_SLD = {"co", "com", "org", "net", "gov", "ac", "edu", "res", "firm", "gen", "ind", "nic"}
+
+
+def host_labels(host):
+    """Hostname labels without the public suffix: `hr-portal.ishan-gupta.dev` -> hr-portal, ishan-gupta.
+    The TLD says nothing about the environment (a .dev domain is not a dev server)."""
+    labels = host.lower().split(".")
+    if len(labels) > 1:
+        labels = labels[:-1]
+        if len(labels) > 1 and labels[-1] in _SLD:
+            labels = labels[:-1]
+    return labels
 
 
 def tokens(obs):
-    parts = [obs["host"].replace(".", " ").replace("-", " ")]
+    parts = [" ".join(host_labels(obs["host"])).replace("-", " ")]
     http = obs.get("http") or {}
     tls = obs.get("tls") or {}
     parts.append(http.get("title") or "")
-    parts.extend((http.get("headers") or {}).values())
+    # only headers that describe the software; Location, cookies, CSP etc. hold URLs whose words
+    # (including the hostname's own TLD, e.g. '.dev') say nothing about the environment
+    parts.extend(v for k, v in (http.get("headers") or {}).items() if k.lower() in ENV_HEADERS)
     parts.extend(http.get("body_markers") or [])
     if tls.get("self_signed"):
         parts.append("selfsigned")
@@ -69,6 +102,8 @@ def tokens(obs):
         parts.append("internalca")
     if any("swagger" in s for s in http.get("scripts") or []):
         parts.append("swagger")
+    first = host_labels(obs["host"])[0] if obs.get("host") else ""
+    parts.extend(f"host_{w}" for w in re.findall(r"[a-z]+", first) if w in HOST_ENV_WORDS)
     toks = TOKEN_RX.findall(" ".join(parts).lower())
     return [t for t in toks if t not in {"nimbussfb", "example", "nimbus", "sfb", "com", "www2"}]
 
