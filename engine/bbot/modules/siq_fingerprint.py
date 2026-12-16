@@ -1,7 +1,7 @@
 # SurfaceIQ module: evidence-based technology & version fingerprinting (passive: reuses responses BBOT already fetched)
 from bbot.modules.base import BaseModule
 
-from surfaceiq.bbot_bridge import http_to_obs
+from surfaceiq.bbot_bridge import http_event_to_obs
 from surfaceiq.engines import techdetect
 
 
@@ -17,7 +17,7 @@ class siq_fingerprint(BaseModule):
     per_hostport_only = False
 
     async def handle_event(self, event):
-        obs = http_to_obs(event.data)
+        obs = http_event_to_obs(event)
         for t in techdetect.detect(obs):
             vendor, product = t["product"].split(":", 1)
             ver = t.get("version") or ""
