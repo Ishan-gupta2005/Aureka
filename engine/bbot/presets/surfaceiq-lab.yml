@@ -61,4 +61,3 @@ config:
   # keep it gentle even on our own estate: the same rate we will use later on the bank
   dns:
     threads: 5
-    brute_threads: 0

@@ -28,5 +28,3 @@ output_modules:
 config:
   scope:
     strict: false
-  dns:
-    brute_threads: 0
