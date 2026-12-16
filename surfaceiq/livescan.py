@@ -16,6 +16,7 @@ from pathlib import Path
 
 from surfaceiq import pipeline
 from surfaceiq.bbot_bridge import ndjson_to_scan
+from surfaceiq.intel import threat
 
 ROOT = Path(__file__).resolve().parents[1]
 LIVE = ROOT / "data" / "live"
@@ -94,6 +95,7 @@ def reanalyse(domain):
     r["scan"]["engine_findings"] = len(scan.get("engine_findings", []))
     r["scan"]["engine_technologies"] = len(scan.get("engine_technologies", []))
     r["scan"]["target"] = domain
+    threat.attach(r, d / "threat_intel.json")
     (d / "result.json").write_text(json.dumps(r, indent=2, default=str))
     set_active("live", domain)
     return r

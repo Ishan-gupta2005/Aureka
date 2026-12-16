@@ -7,6 +7,7 @@ API inventory -> exposures -> third parties -> risk -> graph & attack paths -> c
 import json
 from pathlib import Path
 
+from surfaceiq.intel import threat
 from surfaceiq.engines import apis, attribution, environment, exposures, graph, monitor, risk, techdetect, thirdparty, vulns
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -151,6 +152,7 @@ def run(prev_path=DEMO / "scan_previous.json", curr_path=DEMO / "scan_current.js
     curr = json.loads(Path(curr_path).read_text())
     prev = json.loads(Path(prev_path).read_text()) if prev_path and Path(prev_path).exists() else EMPTY_SCAN
     r = build(curr, prev, ctx)
+    threat.attach(r, Path(curr_path).parent / "threat_intel.json")
     Path(out_path).write_text(json.dumps(r, indent=2, default=str))
     return r
 

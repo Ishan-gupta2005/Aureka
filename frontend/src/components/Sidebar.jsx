@@ -1,7 +1,7 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import {
   Squares2X2Icon, CommandLineIcon, GlobeAltIcon, ShareIcon, ExclamationTriangleIcon, BugAntIcon,
-  CodeBracketSquareIcon, LinkIcon, ArrowPathIcon, DocumentChartBarIcon,
+  CodeBracketSquareIcon, LinkIcon, ArrowPathIcon, DocumentChartBarIcon, ShieldExclamationIcon,
 } from "@heroicons/react/24/outline";
 import { useAuth } from "../context/AuthContext";
 import { useResult } from "../api/siq";
@@ -19,6 +19,7 @@ const groups = [
   { label: "Intelligence", items: [
     { to: "/findings", label: "Risk Queue", Icon: ExclamationTriangleIcon },
     { to: "/vulnerabilities", label: "CVE Intelligence", Icon: BugAntIcon },
+    { to: "/threat-intel", label: "Threat Intelligence", Icon: ShieldExclamationIcon },
     { to: "/supply-chain", label: "Supply Chain", Icon: LinkIcon },
     { to: "/monitoring", label: "Change Monitoring", Icon: ArrowPathIcon },
     { to: "/reports", label: "Reports", Icon: DocumentChartBarIcon },

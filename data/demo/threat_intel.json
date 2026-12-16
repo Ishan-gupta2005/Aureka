@@ -1,0 +1,125 @@
+{
+  "seed": "nimbussfb.example",
+  "generated_at": "2026-12-09T02:05:00+00:00",
+  "synthetic": true,
+  "sources": {
+    "terms": [
+      "nimbus sfb",
+      "nimbussfb"
+    ],
+    "dnstwist": "ok, 3 registered look-alike(s)",
+    "OpenPhish": "ok, 1 match(es)",
+    "PhishTank": "ok, 0 match(es)",
+    "Phishing.Database": "ok, 0 match(es)",
+    "ransomware.live:nimbussfb": "ok, 1 result(s)",
+    "URLhaus": "skipped: set ABUSECH_AUTH_KEY (free at auth.abuse.ch)"
+  },
+  "leads": [
+    {
+      "id": "TI-demo001",
+      "type": "phishing_url",
+      "indicator": "http://nimbussfb-netbanking.login-verify.example/otp/confirm",
+      "title": "Phishing URL using the brand on nimbussfb-netbanking.login-verify.example",
+      "source": "OpenPhish",
+      "source_url": null,
+      "first_seen": "2026-12-08",
+      "observed_at": "2026-12-09T02:05:00+00:00",
+      "confidence": 0.8,
+      "severity": "HIGH",
+      "evidence": [
+        "listed in the OpenPhish feed as an active phishing URL",
+        "matches brand term(s): nimbussfb",
+        "path asks for an OTP: credential + OTP harvesting"
+      ],
+      "status": "lead",
+      "host": "nimbussfb-netbanking.login-verify.example"
+    },
+    {
+      "id": "TI-demo002",
+      "type": "lookalike_domain",
+      "indicator": "nimbussfb-kyc-update.example",
+      "title": "Registered look-alike domain nimbussfb-kyc-update.example",
+      "source": "dnstwist + DNS",
+      "source_url": null,
+      "first_seen": "2026-12-08",
+      "observed_at": "2026-12-09T02:05:00+00:00",
+      "confidence": 0.85,
+      "severity": "HIGH",
+      "evidence": [
+        "permutation type: addition",
+        "resolves to 198.51.100.77",
+        "has mail servers (mx.mail-host.example): can send or receive email as the look-alike",
+        "also seen by SurfaceIQ discovery: page title 'Nimbus SFB - Update your KYC to avoid account block'"
+      ],
+      "status": "lead",
+      "verdict": "suspicious"
+    },
+    {
+      "id": "TI-demo003",
+      "type": "ransomware_mention",
+      "indicator": "Acme Payroll Services",
+      "title": "Ransomware claim against 'Acme Payroll Services' mentions the organisation",
+      "source": "ransomware.live",
+      "source_url": null,
+      "first_seen": "2026-11-29",
+      "observed_at": "2026-12-09T02:05:00+00:00",
+      "confidence": 0.4,
+      "severity": "MEDIUM",
+      "evidence": [
+        "group: examplelocker",
+        "claimed victim: Acme Payroll Services (IN, Business Services)",
+        "post excerpt: \"…we have payroll files for clients including nimbussfb.example and other lenders…\"",
+        "unverified criminal claim: corroborate before acting; may indicate a third-party (supplier) breach"
+      ],
+      "status": "lead",
+      "group": "examplelocker",
+      "relation": "mentioned_by_third_party"
+    },
+    {
+      "id": "TI-demo004",
+      "type": "lookalike_domain",
+      "indicator": "nirnbussfb.example",
+      "title": "Registered look-alike domain nirnbussfb.example",
+      "source": "dnstwist + DNS",
+      "source_url": null,
+      "first_seen": null,
+      "observed_at": "2026-12-09T02:05:00+00:00",
+      "confidence": 0.7,
+      "severity": "MEDIUM",
+      "evidence": [
+        "permutation type: homoglyph ('m' -> 'rn')",
+        "has mail servers (mx.cheapmail.example): can send or receive email as the look-alike"
+      ],
+      "status": "lead",
+      "verdict": "suspicious"
+    },
+    {
+      "id": "TI-demo005",
+      "type": "lookalike_domain",
+      "indicator": "nimbussfb.example.in",
+      "title": "Look-alike nimbussfb.example.in shares the organisation's nameservers",
+      "source": "dnstwist + DNS",
+      "source_url": null,
+      "first_seen": null,
+      "observed_at": "2026-12-09T02:05:00+00:00",
+      "confidence": 0.3,
+      "severity": "INFO",
+      "evidence": [
+        "permutation type: tld-swap",
+        "nameservers ns1.nimbus-dns.example",
+        "likely a defensive registration"
+      ],
+      "status": "lead",
+      "verdict": "probably_owned"
+    }
+  ],
+  "summary": {
+    "leads": 5,
+    "by_type": {
+      "lookalike_domain": 3,
+      "phishing_url": 1,
+      "ransomware_mention": 1
+    },
+    "high": 2
+  }
+}

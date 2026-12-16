@@ -3,3 +3,4 @@ uvicorn>=0.29
 networkx>=3.0
 requests>=2.31
 dnspython>=2.4
+dnstwist>=20250130
