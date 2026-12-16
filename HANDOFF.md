@@ -192,6 +192,19 @@ Already reused: `common/hashing.py`, `common/throttle.py`, and the React UI. Do 
 - Packaging: `docker-compose.yml` (engine + API + console).
 - Retire the V1 dashboard at `/`; SSO/RBAC; SIEM export.
 
+## Before making the repo public (planned 2026-12-20)
+
+The repo is private until then; the submission's Repository URL stays blank until it's public.
+
+- [ ] Remove `docs/WEBINAR_2026-12-14.md`: it's the bank's own webinar transcript.
+- [ ] Trim `HANDOFF.md` to a public-facing status: drop team task splits, AWS/account notes and internal planning.
+- [ ] Close or delete the internal task issues (#1–#4), or check their text is fine to publish.
+- [ ] Confirm no real AU Bank scan output is tracked: `git ls-files | grep -i aubank` should return docs only. `data/live/` is ignored, and screenshots are kept in `D:\Desktop\Aureka_PPT_assets` outside the repo.
+- [ ] Rerun the secret scan: `git grep -nIE "AKIA[0-9A-Z]{16}|ghp_|gho_|sk-|PRIVATE KEY"`.
+- [ ] Keep the engine's AGPL-3.0 `LICENSE` and BBOT credit, and add a top-level LICENSE note for our code.
+- [ ] Old commits stay visible once public; anything sensitive in history needs a rewrite first.
+- [ ] Then: GitHub → Settings → General → Change visibility → Public, and add the URL to the submission.
+
 ## 6. Environment gotchas (original dev machine)
 
 - **Windows + Git Bash + PowerShell.** The global Python 3.13 numpy segfaults, so avoid importing it, and set `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1` for pytest.
