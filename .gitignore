@@ -32,3 +32,6 @@ video/*
 Thumbs.db
 .vscode/
 .idea/
+
+# Vercel CLI project link (local)
+.vercel/
