@@ -57,6 +57,9 @@ seed domain ──► SurfaceIQ Engine (engine/, BBOT 3.1.0 fork, `surfaceiq` CL
 | `deck/shots/` | Console screenshots used in the deck |
 | `docs/LIVE_DEMO.md`, `docs/VIDEO_SCRIPT.md` | How to run a live demo; a 90-second video shot list |
 | `docs/WEBINAR_2026-12-14.md` | Bank's UC4 explainer webinar: key requirements + full transcript |
+| `docs/CONTRACTS.md`, `ai/` | Input/output contracts and sample fixtures for the decoupled AI services (GitHub issues #1–#4) |
+| `docs/TEST_ESTATE.md` | Fake bank on `ishan-gupta.dev` with a known answer key; which scan profile to use where |
+| `engine/bbot/presets/surfaceiq-passive.yml` / `surfaceiq-lab.yml` | Passive-only profile (safe for the real AU Bank seed) / active lab profile (our own domains only) |
 | `web/index.html`, `dist/dashboard.html` | **Legacy V1 dashboard.** The API still serves it at `/`. Superseded by `frontend/`. |
 
 ## 3. How to run
@@ -135,7 +138,9 @@ The script strips the ZIP folder entries itself (PowerPoint 2010 needs that). Ex
 
 **Status (2026-12-14):** the idea-phase submission is pushed (deck v5, video, screenshots). The bank's webinar changed the goal: the final product must run on **AU Bank's real public estate from a single seed domain**, and discovery is scored as **coverage %** against the bank's own asset list. Notes and full transcript: [docs/WEBINAR_2026-12-14.md](docs/WEBINAR_2026-12-14.md).
 
-**Blocked on:** `Bank_EASM_Product_Roadmap.docx`, which HackerEarth will share. When it arrives:
+**Decided 2026-12-17:** passive-only on the real AU Bank seed now (`surfaceiq-passive` profile); full and active testing on our own `ishan-gupta.dev` test estate first; local models only (Ollama; AWS account is on the free plan, which blocks Bedrock); threat intel is the headline. One teammate builds the AI services in `ai/` from GitHub issues #1–#4; two teammates update the PPT; ~4 days to the next deadline.
+
+**Still waiting on:** `Bank_EASM_Product_Roadmap.docx`, which HackerEarth will share. When it arrives:
 1. Save it as `docs/Bank_EASM_Product_Roadmap.docx`.
 2. Read its sections 3 (capability maturity), 4 (evaluation gates), 5 (success measures) and 6 (guardrails). Update this plan to match.
 3. Confirm the **authorised scope** in writing: the exact seed domain, and whether active validation is allowed.

@@ -1,0 +1,50 @@
+description: SurfaceIQ passive-only - safe for the real AU Bank seed. Sends nothing to the target's web servers; only third-party OSINT (CT logs, passive DNS, archives, code/app stores) and normal DNS resolution.
+
+flags:
+  - subdomain-enum
+  - code-enum         # GitHub/Postman/Docker Hub/app stores: leaked endpoints, APKs, secrets
+
+require_flags:
+  - safe
+
+exclude_flags:
+  - active            # nothing that connects to the target's own servers
+  - invasive
+  - loud
+  - portscan
+
+exclude_modules:
+  - dehashed          # paid breach data: the bank's guardrails forbid buying leaked data
+  - credshed
+  - git_clone         # clones whole repos; too heavy for a laptop. Enable per run if needed
+  - docker_pull
+
+modules:
+  - crt
+  - certspotter
+  - otx
+  - rapiddns
+  - wayback
+  - urlscan
+  - leakix
+  - azure_tenant
+  - postman
+  - dockerhub
+  - code_repository
+  - google_playstore  # find the bank's Android apps
+  - apkpure           # download them from the third-party mirror (no traffic to the bank)
+  - jadx              # decompile locally -> API endpoints, hostnames
+  - trufflehog        # secrets in downloaded code/apps
+  - siq_supply_chain  # vendors from DNS (CNAME/NS/MX/SPF/TXT)
+
+output_modules:
+  - surfaceiq
+  - json
+
+config:
+  scope:
+    strict: false
+  dns:
+    brute_threads: 0
+  # API keys (free tiers) go in ~/.config/bbot/bbot.yml, never in git:
+  #   modules: { github_codesearch: { api_key: ... }, securitytrails: { api_key: ... }, virustotal: { api_key: ... }, chaos: { api_key: ... } }
