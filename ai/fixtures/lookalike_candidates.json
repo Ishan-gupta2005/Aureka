@@ -1,0 +1,75 @@
+{
+  "org": {
+    "name": "Nimbus Small Finance Bank",
+    "seed_domains": [
+      "nimbussfb.example"
+    ],
+    "brand_keywords": [
+      "nimbus",
+      "nimbussfb",
+      "nimbus sfb"
+    ]
+  },
+  "owned_domains": [
+    "nimbussfb.example"
+  ],
+  "candidates": [
+    {
+      "domain": "nimbussfb-kyc-update.example",
+      "source": "ct_log",
+      "first_seen": "2026-12-08",
+      "page_title": "Nimbus SFB - Update your KYC to avoid account block",
+      "cert_org": null,
+      "favicon_matches_org": true,
+      "expected": "impersonation"
+    },
+    {
+      "domain": "nimbus-travel.example",
+      "source": "ct_log",
+      "first_seen": "2026-11-02",
+      "page_title": "Nimbus Travels - Holiday Packages",
+      "cert_org": "Nimbus Travels Pvt Ltd",
+      "favicon_matches_org": false,
+      "expected": "benign"
+    },
+    {
+      "domain": "nimbussfb.example.login-secure.example",
+      "source": "openphish",
+      "first_seen": "2026-12-07",
+      "page_title": "Sign in to Nimbus Net Banking",
+      "cert_org": null,
+      "favicon_matches_org": true,
+      "expected": "impersonation"
+    },
+    {
+      "domain": "nirnbussfb.example",
+      "source": "dnstwist",
+      "first_seen": null,
+      "page_title": null,
+      "cert_org": null,
+      "registered": true,
+      "mx": true,
+      "favicon_matches_org": false,
+      "expected": "suspicious"
+    },
+    {
+      "domain": "nimbusfb.example",
+      "source": "dnstwist",
+      "first_seen": null,
+      "page_title": null,
+      "cert_org": null,
+      "registered": false,
+      "favicon_matches_org": false,
+      "expected": "benign"
+    },
+    {
+      "domain": "loans.nimbussfb.example",
+      "source": "ct_log",
+      "first_seen": "2025-04-10",
+      "page_title": "Nimbus SFB Loans",
+      "cert_org": "Nimbus Small Finance Bank Ltd",
+      "favicon_matches_org": true,
+      "expected": "owned"
+    }
+  ]
+}

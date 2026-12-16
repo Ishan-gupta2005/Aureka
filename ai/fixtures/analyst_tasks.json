@@ -1,0 +1,390 @@
+[
+  {
+    "task": "attribution",
+    "id": "attr:nimbussfb.example",
+    "org": {
+      "name": "Nimbus Small Finance Bank",
+      "seed_domains": [
+        "nimbussfb.example"
+      ],
+      "brand_keywords": [
+        "nimbus",
+        "nimbussfb",
+        "nimbus sfb"
+      ]
+    },
+    "asset": {
+      "host": "nimbussfb.example"
+    },
+    "evidence": [
+      "subdomain of seed domain",
+      "certificate O='Nimbus Small Finance Bank Ltd'",
+      "certificate SAN shared with loans.nimbussfb.example",
+      "analytics ID GTM-NSFB01 matches organisation",
+      "favicon hash matches organisation",
+      "discovered via seed",
+      "page title = 'Nimbus Small Finance Bank | Savings, FD, Loans'",
+      "certificate O='Nimbus Small Finance Bank Ltd'",
+      "certificate issuer='DigiCert Global G2 TLS RSA SHA256 2020 CA1'",
+      "DNS A = 23.45.10.11",
+      "DNS MX = nimbussfb-example.mail.protection.outlook.com",
+      "DNS NS = ns-512.awsdns-00.net, ns-1024.awsdns-00.org",
+      "DNS TXT = v=spf1 include:spf.protection.outlook.com include:sendgrid.net include:_spf.freshdesk.com -all, atlassian-domain-verification=Zx81, google-site-verification=abc123"
+    ],
+    "baseline": {
+      "label": "owned",
+      "confidence": 1.0
+    }
+  },
+  {
+    "task": "attribution",
+    "id": "attr:mail.nimbussfb.example",
+    "org": {
+      "name": "Nimbus Small Finance Bank",
+      "seed_domains": [
+        "nimbussfb.example"
+      ],
+      "brand_keywords": [
+        "nimbus",
+        "nimbussfb",
+        "nimbus sfb"
+      ]
+    },
+    "asset": {
+      "host": "mail.nimbussfb.example"
+    },
+    "evidence": [
+      "subdomain of seed domain",
+      "discovered via dns",
+      "DNS CNAME = o, u, t, l, o, o, k, ., o, f, f, i, c, e, 3, 6, 5, ., c, o, m"
+    ],
+    "baseline": {
+      "label": "likely_owned",
+      "confidence": 0.69
+    }
+  },
+  {
+    "task": "attribution",
+    "id": "attr:nimbussfb-kyc-update.example",
+    "org": {
+      "name": "Nimbus Small Finance Bank",
+      "seed_domains": [
+        "nimbussfb.example"
+      ],
+      "brand_keywords": [
+        "nimbus",
+        "nimbussfb",
+        "nimbus sfb"
+      ]
+    },
+    "asset": {
+      "host": "nimbussfb-kyc-update.example"
+    },
+    "evidence": [
+      "favicon hash matches organisation",
+      "discovered via ct_log_brand_watch",
+      "page title = 'Nimbus SFB - Update your KYC to avoid account block'",
+      "certificate issuer=\"R11 (Let's Encrypt)\"",
+      "DNS A = 198.51.100.66"
+    ],
+    "baseline": {
+      "label": "lookalike",
+      "confidence": 0.35
+    }
+  },
+  {
+    "task": "attribution",
+    "id": "attr:nimbus-travel.example",
+    "org": {
+      "name": "Nimbus Small Finance Bank",
+      "seed_domains": [
+        "nimbussfb.example"
+      ],
+      "brand_keywords": [
+        "nimbus",
+        "nimbussfb",
+        "nimbus sfb"
+      ]
+    },
+    "asset": {
+      "host": "nimbus-travel.example"
+    },
+    "evidence": [
+      "discovered via ct_log_brand_watch",
+      "page title = 'Nimbus Travels - Holiday Packages'",
+      "certificate issuer=\"R11 (Let's Encrypt)\"",
+      "DNS A = 192.0.2.80"
+    ],
+    "baseline": {
+      "label": "unrelated",
+      "confidence": 0.14
+    }
+  },
+  {
+    "task": "cve_applicability",
+    "id": "cve:netbanking.nimbussfb.example:CVE-2021-44228",
+    "org": {
+      "name": "Nimbus Small Finance Bank",
+      "seed_domains": [
+        "nimbussfb.example"
+      ],
+      "brand_keywords": [
+        "nimbus",
+        "nimbussfb",
+        "nimbus sfb"
+      ]
+    },
+    "asset": {
+      "host": "netbanking.nimbussfb.example"
+    },
+    "cve": {
+      "cve": "CVE-2021-44228",
+      "title": "Log4Shell JNDI lookup RCE",
+      "product": "apache:log4j",
+      "cvss": 10.0,
+      "epss": 0.99999,
+      "kev": true
+    },
+    "evidence": [
+      "open port 443",
+      "model note: Candidate only because a Java stack was detected; no Log4j evidence at all",
+      "model note: Cannot verify externally (prior 0.8): Log4j 2 actually on the classpath and logging attacker input"
+    ],
+    "baseline": {
+      "verdict": "unlikely",
+      "applicability": 0.12,
+      "suppressed": true
+    }
+  },
+  {
+    "task": "cve_applicability",
+    "id": "cve:netbanking.nimbussfb.example:CVE-2022-1388",
+    "org": {
+      "name": "Nimbus Small Finance Bank",
+      "seed_domains": [
+        "nimbussfb.example"
+      ],
+      "brand_keywords": [
+        "nimbus",
+        "nimbussfb",
+        "nimbus sfb"
+      ]
+    },
+    "asset": {
+      "host": "netbanking.nimbussfb.example"
+    },
+    "cve": {
+      "cve": "CVE-2022-1388",
+      "title": "F5 BIG-IP iControl REST authentication bypass",
+      "product": "f5:big-ip",
+      "cvss": 9.8,
+      "epss": 0.99954,
+      "kev": true
+    },
+    "evidence": [
+      "technology f5:big-ip version=None confidence=0.85",
+      "technology evidence: cookie = 'BIGipServerpool_netbanking'",
+      "open port 443",
+      "model note: Product detected but version not observable",
+      "model note: Technology detection confidence 0.85",
+      "model note: Precondition NOT met: Only a BIG-IP persistence cookie seen; management interface NOT exposed"
+    ],
+    "baseline": {
+      "verdict": "unlikely",
+      "applicability": 0.06,
+      "suppressed": true
+    }
+  },
+  {
+    "task": "cve_applicability",
+    "id": "cve:uat-netbanking.nimbussfb.example:CVE-2020-1938",
+    "org": {
+      "name": "Nimbus Small Finance Bank",
+      "seed_domains": [
+        "nimbussfb.example"
+      ],
+      "brand_keywords": [
+        "nimbus",
+        "nimbussfb",
+        "nimbus sfb"
+      ]
+    },
+    "asset": {
+      "host": "uat-netbanking.nimbussfb.example"
+    },
+    "cve": {
+      "cve": "CVE-2020-1938",
+      "title": "Apache Tomcat AJP 'Ghostcat' file read/inclusion",
+      "product": "apache:tomcat",
+      "cvss": 9.8,
+      "epss": 0.9927,
+      "kev": true
+    },
+    "evidence": [
+      "technology apache:tomcat version=9.0.30 confidence=0.97",
+      "technology evidence: header:Server = 'Apache-Coyote/1.1'",
+      "technology evidence: body = 'Apache Tomcat/9.0.30'",
+      "open port 443",
+      "open port 8009",
+      "open port 8443",
+      "model note: Observed version 9.0.30 is inside the affected range",
+      "model note: Technology detection confidence 0.97",
+      "model note: Precondition met: TCP 8009 (AJP) observed open in passive internet-scan data"
+    ],
+    "baseline": {
+      "verdict": "applies",
+      "applicability": 0.92,
+      "suppressed": false
+    }
+  },
+  {
+    "task": "cve_applicability",
+    "id": "cve:vpn.nimbussfb.example:CVE-2018-13379",
+    "org": {
+      "name": "Nimbus Small Finance Bank",
+      "seed_domains": [
+        "nimbussfb.example"
+      ],
+      "brand_keywords": [
+        "nimbus",
+        "nimbussfb",
+        "nimbus sfb"
+      ]
+    },
+    "asset": {
+      "host": "vpn.nimbussfb.example"
+    },
+    "cve": {
+      "cve": "CVE-2018-13379",
+      "title": "FortiOS SSL-VPN path traversal (credential disclosure)",
+      "product": "fortinet:fortios",
+      "cvss": 9.1,
+      "epss": 0.99999,
+      "kev": true
+    },
+    "evidence": [
+      "technology fortinet:fortios version=None confidence=0.97",
+      "technology evidence: cookie = 'SVPNCOOKIE'",
+      "technology evidence: body = '/remote/login'",
+      "open port 443",
+      "open port 10443",
+      "model note: Product detected but version not observable — cannot confirm affected range",
+      "model note: Technology detection confidence 0.97",
+      "model note: Precondition met: SSL-VPN login portal (/remote/login) is internet-facing"
+    ],
+    "baseline": {
+      "verdict": "possible",
+      "applicability": 0.34,
+      "suppressed": false
+    }
+  },
+  {
+    "task": "cve_applicability",
+    "id": "cve:grafana.nimbussfb.example:CVE-2021-43798",
+    "org": {
+      "name": "Nimbus Small Finance Bank",
+      "seed_domains": [
+        "nimbussfb.example"
+      ],
+      "brand_keywords": [
+        "nimbus",
+        "nimbussfb",
+        "nimbus sfb"
+      ]
+    },
+    "asset": {
+      "host": "grafana.nimbussfb.example"
+    },
+    "cve": {
+      "cve": "CVE-2021-43798",
+      "title": "Grafana plugin path traversal (arbitrary file read)",
+      "product": "grafana:grafana",
+      "cvss": 7.5,
+      "epss": 0.9723,
+      "kev": true
+    },
+    "evidence": [
+      "technology grafana:grafana version=8.3.0 confidence=0.97",
+      "technology evidence: cookie = 'grafana_session'",
+      "technology evidence: body = '\"version\":\"8.3.0\"'",
+      "open port 443",
+      "open port 3000",
+      "model note: Observed version 8.3.0 is inside the affected range",
+      "model note: Technology detection confidence 0.97"
+    ],
+    "baseline": {
+      "verdict": "applies",
+      "applicability": 0.92,
+      "suppressed": false
+    }
+  },
+  {
+    "task": "provenance",
+    "id": "prov:dev-loans.nimbussfb.example",
+    "org": {
+      "name": "Nimbus Small Finance Bank",
+      "seed_domains": [
+        "nimbussfb.example"
+      ],
+      "brand_keywords": [
+        "nimbus",
+        "nimbussfb",
+        "nimbus sfb"
+      ]
+    },
+    "asset": {
+      "host": "dev-loans.nimbussfb.example"
+    },
+    "evidence": [
+      "subdomain of seed domain",
+      "certificate O='Nimbus Small Finance Bank Ltd'",
+      "certificate SAN shared with loans.nimbussfb.example",
+      "analytics ID GTM-NSFB01 matches organisation",
+      "favicon hash matches organisation",
+      "discovered via ct_log",
+      "page title = 'Loans - DEV build #482'",
+      "certificate O='Nimbus Small Finance Bank Ltd'",
+      "certificate issuer='DigiCert Global G2 TLS RSA SHA256 2020 CA1'",
+      "DNS A = 13.200.11.77",
+      "environment=Development (confidence 0.95)"
+    ],
+    "change": {
+      "host": "dev-loans.nimbussfb.example",
+      "type": "new_asset",
+      "detail": "First seen in this scan",
+      "hash": "ba41baa68fce"
+    }
+  },
+  {
+    "task": "provenance",
+    "id": "prov:nimbussfb-kyc-update.example",
+    "org": {
+      "name": "Nimbus Small Finance Bank",
+      "seed_domains": [
+        "nimbussfb.example"
+      ],
+      "brand_keywords": [
+        "nimbus",
+        "nimbussfb",
+        "nimbus sfb"
+      ]
+    },
+    "asset": {
+      "host": "nimbussfb-kyc-update.example"
+    },
+    "evidence": [
+      "favicon hash matches organisation",
+      "discovered via ct_log_brand_watch",
+      "page title = 'Nimbus SFB - Update your KYC to avoid account block'",
+      "certificate issuer=\"R11 (Let's Encrypt)\"",
+      "DNS A = 198.51.100.66",
+      "environment=Production (confidence 0.88)"
+    ],
+    "change": {
+      "host": "nimbussfb-kyc-update.example",
+      "type": "new_asset",
+      "detail": "First seen in this scan",
+      "hash": "1ac524e04d1f"
+    }
+  }
+]
