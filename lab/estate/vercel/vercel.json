@@ -1,0 +1,286 @@
+{
+  "outputDirectory": "public",
+  "cleanUrls": false,
+  "rewrites": [
+    {
+      "source": "/graphql",
+      "has": [
+        {
+          "type": "host",
+          "value": "api.ishan-gupta.dev"
+        }
+      ],
+      "destination": "/api/graphql"
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "mobile-api.ishan-gupta.dev"
+        }
+      ],
+      "destination": "/api/mobile"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "api.ishan-gupta.dev"
+        }
+      ],
+      "destination": "/sites/api/index.json"
+    },
+    {
+      "source": "/favicon.ico",
+      "has": [
+        {
+          "type": "host",
+          "value": "netbanking.ishan-gupta.dev"
+        }
+      ],
+      "destination": "/favicon.ico"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "netbanking.ishan-gupta.dev"
+        }
+      ],
+      "destination": "/sites/netbanking/index.html"
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "netbanking.ishan-gupta.dev"
+        }
+      ],
+      "destination": "/sites/netbanking/:path*"
+    },
+    {
+      "source": "/favicon.ico",
+      "has": [
+        {
+          "type": "host",
+          "value": "uat-netbanking.ishan-gupta.dev"
+        }
+      ],
+      "destination": "/favicon.ico"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "uat-netbanking.ishan-gupta.dev"
+        }
+      ],
+      "destination": "/sites/uat-netbanking/index.html"
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "uat-netbanking.ishan-gupta.dev"
+        }
+      ],
+      "destination": "/sites/uat-netbanking/:path*"
+    },
+    {
+      "source": "/favicon.ico",
+      "has": [
+        {
+          "type": "host",
+          "value": "dev-loans.ishan-gupta.dev"
+        }
+      ],
+      "destination": "/favicon.ico"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "dev-loans.ishan-gupta.dev"
+        }
+      ],
+      "destination": "/sites/dev-loans/index.html"
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "dev-loans.ishan-gupta.dev"
+        }
+      ],
+      "destination": "/sites/dev-loans/:path*"
+    },
+    {
+      "source": "/favicon.ico",
+      "has": [
+        {
+          "type": "host",
+          "value": "hr-portal.ishan-gupta.dev"
+        }
+      ],
+      "destination": "/favicon.ico"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "hr-portal.ishan-gupta.dev"
+        }
+      ],
+      "destination": "/sites/hr-portal/index.html"
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "hr-portal.ishan-gupta.dev"
+        }
+      ],
+      "destination": "/sites/hr-portal/:path*"
+    },
+    {
+      "source": "/favicon.ico",
+      "has": [
+        {
+          "type": "host",
+          "value": "api-docs.ishan-gupta.dev"
+        }
+      ],
+      "destination": "/favicon.ico"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "api-docs.ishan-gupta.dev"
+        }
+      ],
+      "destination": "/sites/api-docs/index.html"
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "api-docs.ishan-gupta.dev"
+        }
+      ],
+      "destination": "/sites/api-docs/:path*"
+    },
+    {
+      "source": "/favicon.ico",
+      "has": [
+        {
+          "type": "host",
+          "value": "api.ishan-gupta.dev"
+        }
+      ],
+      "destination": "/favicon.ico"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "api.ishan-gupta.dev"
+        }
+      ],
+      "destination": "/sites/api/index.html"
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "api.ishan-gupta.dev"
+        }
+      ],
+      "destination": "/sites/api/:path*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "uat-netbanking.ishan-gupta.dev"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Powered-By",
+          "value": "Servlet/4.0 JSP/2.3 (Apache Tomcat/9.0.30 Java/1.8.0_241)"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "dev-loans.ishan-gupta.dev"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Powered-By",
+          "value": "PHP/7.4.3"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "api.ishan-gupta.dev"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "X-API-Version",
+          "value": "2.3.1"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "netbanking.ishan-gupta.dev"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    }
+  ]
+}
