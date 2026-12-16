@@ -44,7 +44,5 @@ output_modules:
 config:
   scope:
     strict: false
-  dns:
-    brute_threads: 0
   # API keys (free tiers) go in ~/.config/bbot/bbot.yml, never in git:
   #   modules: { github_codesearch: { api_key: ... }, securitytrails: { api_key: ... }, virustotal: { api_key: ... }, chaos: { api_key: ... } }
