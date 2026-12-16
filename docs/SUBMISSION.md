@@ -44,7 +44,14 @@ Active checks on AU Bank wait for written authorisation of the scope.
 - **Environment classifier:** Naive Bayes over hostname, title and server headers, with hostname-position features; Prod/UAT/QA/Dev/Test/Sandbox.
 - **CVE applicability:** P(applies) from version range, detection confidence, preconditions and distro backports. It suppresses CVEs that can't apply here and writes the reason.
 - **[UPDATE]** **Local LLM analyst** (runs on our machine; no bank data goes to a third-party AI): explains each verdict with cited evidence and says what it can't confirm.
-- **[UPDATE]** **Threat intelligence:** look-alike and phishing domains targeting the bank (certificate logs, domain permutations, phishing feeds), leaked code and keys on public repositories, IOC feeds. Lawful public sources only, and every match is treated as a lead until corroborated.
+- **Threat intelligence** (built; the console's Threat Intelligence page): who is targeting the bank right now. Sources:
+  registered look-alike domains (domain permutations, DNS lookups only), active phishing URLs carrying the brand
+  (OpenPhish, PhishTank, Phishing.Database), and ransomware leak-site claims (ransomware.live public metadata).
+  Lawful public sources only, and every match is a lead until an analyst corroborates it. On `aubank.in` it
+  separated real signals from noise:
+  - parked domains held by a domain marketplace are down-ranked
+  - `au.bank.in` sits in RBI's bank-only `.bank.in` registry, so it's an ownership question, not an attack
+  - an Itaú phishing kit no longer matches "aubank"
 
 **Safe by design (the bank's guardrails):**
 - passive-first, with a separate passive-only scan profile for the real target

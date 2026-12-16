@@ -10,6 +10,7 @@ import FindingsPage from "./pages/FindingsPage";
 import VulnsPage from "./pages/VulnsPage";
 import ApisPage from "./pages/ApisPage";
 import SupplyChainPage from "./pages/SupplyChainPage";
+import ThreatIntelPage from "./pages/ThreatIntelPage";
 import MonitoringPage from "./pages/MonitoringPage";
 import ReportsPage from "./pages/ReportsPage";
 
@@ -25,7 +26,7 @@ function AppLayout({ children }) {
 // Prototype: console routes are open (demo analyst); production adds SSO/RBAC as in CloudSecure.
 const app = [
   ["/dashboard", DashboardPage], ["/scan", ScanPage], ["/assets", AssetsPage], ["/graph", GraphPage],
-  ["/findings", FindingsPage], ["/vulnerabilities", VulnsPage], ["/apis", ApisPage], ["/supply-chain", SupplyChainPage],
+  ["/findings", FindingsPage], ["/vulnerabilities", VulnsPage], ["/apis", ApisPage], ["/supply-chain", SupplyChainPage], ["/threat-intel", ThreatIntelPage],
   ["/monitoring", MonitoringPage], ["/reports", ReportsPage],
 ];
 
