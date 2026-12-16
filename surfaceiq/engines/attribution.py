@@ -53,7 +53,8 @@ def _features(obs, org, attributed_names, cloud_endpoints):
     f["f_tracking"] = bool(tids)
     if tids:
         ev.append(f"analytics ID {sorted(tids)[0]} matches organisation")
-    f["f_favicon"] = http.get("favicon") == org["known_favicon"]
+    # both sides must exist: on a live scan with no known favicon, None == None is not a match
+    f["f_favicon"] = bool(http.get("favicon")) and http.get("favicon") == org.get("known_favicon")
     if f["f_favicon"]:
         ev.append("favicon hash matches organisation")
     asns = {i.get("asn") for i in obs.get("ip_info") or []}
@@ -70,6 +71,16 @@ def _features(obs, org, attributed_names, cloud_endpoints):
     if f["f_cloud_inv"]:
         ev.append("matches CloudSecure cloud inventory (inside-out)")
     return f, ev
+
+
+# BBOT names DNS-record discoveries after the record type: a host whose only sources are these was found
+# because one of the organisation's own records points at it (CNAME/MX/NS targets, SPF includes).
+DNS_POINTER_SOURCES = {"CNAME", "MX", "NS", "SOA", "TXT", "PTR", "SRV", "A", "AAAA"}
+
+
+def _dns_pointer_only(obs):
+    src = set(obs.get("sources") or [])
+    return bool(src) and src <= DNS_POINTER_SOURCES
 
 
 def _impersonates(obs, org):
@@ -98,6 +109,9 @@ def attribute(observations, org, cmdb, cloud_inventory):
                 label = "owned"
             elif p >= 0.55:
                 label = "likely_owned"
+            elif not f["f_suffix"] and _dns_pointer_only(obs):
+                label = "unrelated"   # third-party infrastructure the org's DNS points at: a dependency, not an impersonator
+                ev = ev + [f"third-party infrastructure referenced by the organisation's DNS ({', '.join(sorted(obs['sources']))})"]
             elif f["f_brand"] and not infra_link and (f["f_favicon"] or _impersonates(obs, org)):
                 label = "lookalike"   # brand + bank favicon/name, but no infrastructure link -> impersonation
             else:
