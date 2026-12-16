@@ -1,0 +1,57 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "Perimeter Bank API",
+  "version": "2.3.1"
+ },
+ "servers": [
+  {
+   "url": "https://api.ishan-gupta.dev"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "bearer": {
+    "type": "http",
+    "scheme": "bearer"
+   }
+  }
+ },
+ "paths": {
+  "/v1/accounts/{id}": {
+   "get": {
+    "summary": "Account summary",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/v1/rates": {
+   "get": {
+    "summary": "Public interest rates (no auth)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ }
+}

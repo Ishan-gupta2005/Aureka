@@ -1,0 +1,65 @@
+{
+  "org": {
+    "name": "Perimeter Bank (test estate)",
+    "seed_domains": [
+      "ishan-gupta.dev"
+    ],
+    "brand_keywords": [
+      "perimeter bank",
+      "perimeterbank"
+    ]
+  },
+  "assets": [
+    {
+      "host": "netbanking.ishan-gupta.dev",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "uat-netbanking.ishan-gupta.dev",
+      "owned": true,
+      "environment": "UAT"
+    },
+    {
+      "host": "dev-loans.ishan-gupta.dev",
+      "owned": true,
+      "environment": "Development"
+    },
+    {
+      "host": "hr-portal.ishan-gupta.dev",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "api.ishan-gupta.dev",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "api-docs.ishan-gupta.dev",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "mobile-api.ishan-gupta.dev",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "careers.ishan-gupta.dev",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "corp.ishan-gupta.dev",
+      "owned": true,
+      "environment": "Production"
+    }
+  ],
+  "notes": {
+    "corp": "MX/SPF only, no website",
+    "hr-portal": "not linked anywhere; only certificate logs reveal it",
+    "mobile-api": "only referenced inside netbanking's /app.js",
+    "api-docs": "spec lists /v1/internal/kyc, missing from the public spec"
+  }
+}
