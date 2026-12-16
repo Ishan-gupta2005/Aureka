@@ -1,0 +1,155 @@
+{
+  "org": {
+    "name": "Nimbus Small Finance Bank",
+    "seed_domains": [
+      "nimbussfb.example"
+    ],
+    "brand_keywords": [
+      "nimbus",
+      "nimbussfb",
+      "nimbus sfb"
+    ]
+  },
+  "assets": [
+    {
+      "host": "nimbussfb.example",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "www.nimbussfb.example",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "netbanking.nimbussfb.example",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "api.nimbussfb.example",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "api-uat.nimbussfb.example",
+      "owned": true,
+      "environment": "UAT"
+    },
+    {
+      "host": "uat-netbanking.nimbussfb.example",
+      "owned": true,
+      "environment": "UAT"
+    },
+    {
+      "host": "loans.nimbussfb.example",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "dev-loans.nimbussfb.example",
+      "owned": true,
+      "environment": "Development"
+    },
+    {
+      "host": "kyc.nimbussfb.example",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "vpn.nimbussfb.example",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "mail.nimbussfb.example",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "careers.nimbussfb.example",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "support.nimbussfb.example",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "status.nimbussfb.example",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "assets.nimbussfb.example",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "promo-diwali.nimbussfb.example",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "grafana.nimbussfb.example",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "jenkins-qa.nimbussfb.example",
+      "owned": true,
+      "environment": "QA"
+    },
+    {
+      "host": "partner-api.nimbussfb.example",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "sandbox-api.nimbussfb.example",
+      "owned": true,
+      "environment": "Sandbox"
+    },
+    {
+      "host": "old-portal.nimbussfb.example",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "sftp.nimbussfb.example",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "lb-mgmt.nimbussfb.example",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "nimbusmicrofin.example",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "nimbussfb-kyc-update.example",
+      "owned": false,
+      "environment": "Production"
+    },
+    {
+      "host": "nimbus-travel.example",
+      "owned": false,
+      "environment": "Production"
+    },
+    {
+      "host": "hr-portal.nimbussfb.example",
+      "owned": true,
+      "environment": "Production"
+    },
+    {
+      "host": "sandbox-api.nimbussfb.example",
+      "owned": true,
+      "environment": "Sandbox"
+    }
+  ]
+}

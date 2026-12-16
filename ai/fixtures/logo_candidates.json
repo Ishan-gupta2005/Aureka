@@ -1,0 +1,35 @@
+{
+  "org": {
+    "name": "Nimbus Small Finance Bank",
+    "seed_domains": [
+      "nimbussfb.example"
+    ],
+    "brand_keywords": [
+      "nimbus",
+      "nimbussfb",
+      "nimbus sfb"
+    ]
+  },
+  "reference_logos": [
+    "ai/fixtures/logos/org_logo.png",
+    "ai/fixtures/logos/org_favicon.ico"
+  ],
+  "candidates": [
+    {
+      "id": "nimbus.freshdesk.example",
+      "screenshot": "ai/fixtures/logos/cand_saas_tenant.png",
+      "expected": true
+    },
+    {
+      "id": "nimbussfb-kyc-update.example",
+      "screenshot": "ai/fixtures/logos/cand_phish.png",
+      "expected": true
+    },
+    {
+      "id": "nimbus-travel.example",
+      "screenshot": "ai/fixtures/logos/cand_unrelated.png",
+      "expected": false
+    }
+  ],
+  "note": "Image files are not in git yet: drop sample PNGs here (see ai/README.md)."
+}
