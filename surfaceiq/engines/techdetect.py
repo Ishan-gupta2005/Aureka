@@ -23,6 +23,9 @@ SIGNATURES = [
     ("microsoft:asp.net", "framework", "header:X-Powered-By", r"^ASP\.NET$", 0.8, None),
     ("vercel:next.js", "framework", "header:X-Powered-By", r"^Next\.js", 0.85, None),
     ("apache:tomcat", "app server", "body", r"Apache Tomcat/(\d+\.\d+\.\d+)", 0.9, 1),
+    ("apache:tomcat", "app server", "header:X-Powered-By", r"Apache Tomcat/(\d+\.\d+\.\d+)", 0.9, 1),
+    ("php:php", "language", "header:X-Powered-By", r"^PHP/(\d+\.\d+\.\d+)", 0.95, 1),
+    ("apache:http_server", "web server", "body", r"<address>Apache/(\d+\.\d+\.\d+)", 0.85, 1),
     ("apache:tomcat", "app server", "header:Server", r"^Apache-Coyote", 0.7, None),
     ("java:servlet_container", "language/runtime", "cookie", r"^JSESSIONID", 0.6, None),
     ("vmware:spring_boot", "framework", "body", r"Whitelabel Error Page|springdoc", 0.75, None),
@@ -87,6 +90,11 @@ def _evidence_sources(obs):
             yield "actuator", f"spring-boot {info['spring-boot']}"
 
 
+# (product, source) pairs that can only *support* a detection, never establish one on their own.
+# A bare JSON "version" field is any versioned service; it only means Grafana next to Grafana evidence.
+SUPPORTING_ONLY = {("grafana:grafana", "body")}
+
+
 def detect(obs):
     found = {}
     for source, value in _evidence_sources(obs):
@@ -97,7 +105,8 @@ def detect(obs):
             if not m:
                 continue
             t = found.setdefault(product, {"product": product, "category": cat, "version": None,
-                                           "evidence": [], "_confs": []})
+                                           "evidence": [], "_confs": [], "_sources": set()})
+            t["_sources"].add(source)
             if vg and m.group(vg):
                 t["version"] = m.group(vg)
             t["evidence"].append(f"{source} = '{value}'")
@@ -118,8 +127,11 @@ def detect(obs):
         for rx, name in DISTRO:
             if re.search(rx, banner):
                 distro = name
+    found = {p: t for p, t in found.items()
+             if not t.get("_sources") or not t["_sources"] <= {s for prod, s in SUPPORTING_ONLY if prod == p}}
     out = []
     for t in found.values():
+        t.pop("_sources", None)
         p = 1.0
         for c in t.pop("_confs"):
             p *= (1 - c)
