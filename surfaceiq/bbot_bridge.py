@@ -1,7 +1,7 @@
 """
 Bridge between the SurfaceIQ engine (our BBOT fork) and the SurfaceIQ intelligence platform.
 
-1. `http_to_obs()`    : BBOT HTTP_RESPONSE event data -> SurfaceIQ observation (used *inside* engine modules)
+1. `http_event_to_obs()` / `http_to_obs()` : BBOT HTTP_RESPONSE event (or its data) -> SurfaceIQ observation
 2. `ndjson_to_scan()` : a whole BBOT NDJSON scan (output.json / surfaceiq.ndjson) -> SurfaceIQ scan snapshot
                         consumed by every platform engine (attribution, environment, CVE, supply chain, risk...)
 """
@@ -15,19 +15,23 @@ CANON = {"server": "Server", "x_powered_by": "X-Powered-By", "x_aspnet_version":
          "x_jenkins": "X-Jenkins", "www_authenticate": "WWW-Authenticate", "strict_transport_security": "Strict-Transport-Security",
          "x_frame_options": "X-Frame-Options", "x_hudson": "X-Hudson"}
 MARKERS = ["login-form", "password", "otp", "Whitelabel Error Page", "springdoc", "/remote/login", "/tmui/login.jsp",
-           "NoSuchBucket", "The specified bucket does not exist", "debug=true", "Apache Tomcat/", "\"version\":\""]
+           "NoSuchBucket", "The specified bucket does not exist", "debug=true", "Apache Tomcat/", "\"version\":\"",
+           "<address>Apache/"]
+# markers whose following text carries a version, kept as a 40-character snippet instead of the bare marker
+SNIPPET_MARKERS = ("Apache Tomcat/", "\"version\":\"", "<address>Apache/")
 
 
-def http_to_obs(d: dict) -> dict:
+def http_to_obs(d: dict, body: str | None = None) -> dict:
+    """`body` overrides d["body"]: BBOT 3 keeps the response body off the event data (see `http_event_to_obs`)."""
     hdr = d.get("header") or {}
     headers = {CANON.get(k, k.replace("_", "-").title()): v for k, v in hdr.items()}
     cookies = [c.split("=", 1)[0].strip() for c in re.split(r",\s*(?=[A-Za-z0-9_.\-]+=)", hdr.get("set_cookie", "")) if "=" in c]
-    body = d.get("body") or ""
+    body = body if body is not None else (d.get("body") or "")
     markers = []
     for m in MARKERS:
         i = body.find(m)
         if i >= 0:
-            markers.append(body[i:i + 40] if m in ("Apache Tomcat/", "\"version\":\"") else m)
+            markers.append(body[i:i + 40] if m in SNIPPET_MARKERS else m)
     if re.search(r"type=[\"']password", body, re.I):
         markers.append("login-form")
     ci = d.get("cert_info") or {}
@@ -39,6 +43,12 @@ def http_to_obs(d: dict) -> dict:
         "tls": ({"issuer": ci.get("issuer"), "subject_o": None, "sans": ci.get("sans") or [], "not_after": ci.get("not_after"),
                  "protocols": [], "self_signed": False} if ci else None),
     }
+
+
+def http_event_to_obs(event) -> dict:
+    """Observation from a live BBOT HTTP_RESPONSE event. In BBOT 3 the body is not in `event.data`
+    (it can be spilled to disk); `event.body` is the only reliable way to read it."""
+    return http_to_obs(event.data, body=getattr(event, "body", None))
 
 
 def ndjson_to_scan(path, scan_id=None):

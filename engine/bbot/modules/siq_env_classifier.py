@@ -1,7 +1,7 @@
 # SurfaceIQ module: ML environment classification (Prod/UAT/QA/Dev/Test/Sandbox) of every web asset
 from bbot.modules.base import BaseModule
 
-from surfaceiq.bbot_bridge import http_to_obs
+from surfaceiq.bbot_bridge import http_event_to_obs
 from surfaceiq.engines import environment
 
 
@@ -16,8 +16,15 @@ class siq_env_classifier(BaseModule):
     }
     per_host_only = True
 
+    async def filter_event(self, event):
+        # judge the page itself, not the redirect to it (BBOT applies per_host_only only after this accepts)
+        status = event.data.get("status_code") or 0
+        if 300 <= status < 400:
+            return False, f"redirect ({status})"
+        return True
+
     async def handle_event(self, event):
-        env = environment.classify(http_to_obs(event.data))
+        env = environment.classify(http_event_to_obs(event))
         if not env["non_prod_exposed"]:
             return
         await self.emit_event(

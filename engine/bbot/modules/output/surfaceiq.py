@@ -9,7 +9,9 @@ from bbot.modules.output.base import BaseOutputModule
 
 
 class surfaceiq(BaseOutputModule):
-    watched_events = ["*"]
+    # HTTP_RESPONSE is in the default omit_event_types; naming it here opts this module back in,
+    # because the platform fingerprints and classifies from the raw responses.
+    watched_events = ["*", "HTTP_RESPONSE"]
     meta = {"description": "Send scan results to the SurfaceIQ platform", "author": "SurfaceIQ team", "created_date": "2026-12-09"}
 
     class Config(BaseModuleConfig):
@@ -18,13 +20,19 @@ class surfaceiq(BaseOutputModule):
 
     _preserve_graph = True
 
+    max_body_bytes = 200_000
+
     async def setup(self):
         self._prep_output_dir("surfaceiq.ndjson")
         self.api_url = self.config.get("api_url", "")
         return True
 
     async def handle_event(self, event):
-        self.file.write(json.dumps(event.json()) + "\n")
+        j = event.json()
+        if event.type == "HTTP_RESPONSE" and isinstance(j.get("data_json"), dict):
+            # BBOT 3 keeps the body off the event data; the platform needs it (capped to keep the file small)
+            j["data_json"]["body"] = (event.body or "")[: self.max_body_bytes]
+        self.file.write(json.dumps(j) + "\n")
         self.file.flush()
 
     async def cleanup(self):

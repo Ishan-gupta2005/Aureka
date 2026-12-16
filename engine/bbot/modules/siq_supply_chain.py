@@ -4,7 +4,7 @@ import re
 
 from bbot.modules.base import BaseModule
 
-from surfaceiq.bbot_bridge import http_to_obs
+from surfaceiq.bbot_bridge import http_event_to_obs
 from surfaceiq.engines.thirdparty import CATEGORY_RISK, MECHANISM, PROVIDERS
 
 
@@ -53,7 +53,7 @@ class siq_supply_chain(BaseModule):
                 else:
                     await self._match(event, "txt", txt)
         else:
-            obs = http_to_obs(event.data)
+            obs = http_event_to_obs(event)
             login = "login-form" in obs["http"]["body_markers"]
             for s in obs["http"]["scripts"]:
                 if s.startswith("http"):
