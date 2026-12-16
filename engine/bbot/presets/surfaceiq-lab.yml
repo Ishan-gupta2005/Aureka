@@ -1,0 +1,64 @@
+description: SurfaceIQ lab - passive sources plus light active checks. ONLY for targets we own (ishan-gupta.dev test estate, DVWA/Juice Shop). Never for the real AU Bank seed until scope is confirmed in writing.
+
+flags:
+  - subdomain-enum
+  - code-enum
+
+require_flags:
+  - safe
+
+# Not inherited from surfaceiq-passive on purpose: BBOT merges exclude_flags additively,
+# so "active" would silently drop every module below.
+exclude_flags:
+  - invasive
+  - loud
+  - portscan
+
+exclude_modules:
+  - dehashed
+  - credshed
+  - git_clone
+  - docker_pull
+
+modules:
+  - crt
+  - certspotter
+  - otx
+  - rapiddns
+  - wayback
+  - urlscan
+  - leakix
+  - azure_tenant
+  - postman
+  - dockerhub
+  - code_repository
+  - google_playstore
+  - apkpure
+  - jadx
+  - trufflehog
+  - siq_supply_chain
+  - http              # one GET per web root
+  - sslcert
+  - baddns            # dangling CNAME / takeover
+  - favicon           # favicon hash for attribution
+  - gowitness         # screenshots -> ai/logo_match
+  - retirejs          # vulnerable JS libraries (supply chain)
+  - graphql_introspection
+  - siq_fingerprint
+  - siq_cve_intel
+  - siq_env_classifier
+
+output_modules:
+  - surfaceiq
+  - json
+
+config:
+  scope:
+    strict: false
+  web:
+    http_timeout: 10
+    http_max_redirects: 3
+  # keep it gentle even on our own estate: the same rate we will use later on the bank
+  dns:
+    threads: 5
+    brute_threads: 0
