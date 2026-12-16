@@ -51,6 +51,12 @@ def http_event_to_obs(event) -> dict:
     return http_to_obs(event.data, body=getattr(event, "body", None))
 
 
+def _response_rank(data: dict) -> tuple:
+    """Which HTTP response best describes a host: a real page beats a redirect to it (http:// -> https://
+    is a 3xx with no content), and the root page beats deeper paths."""
+    status = data.get("status_code") or 0
+    return (not 300 <= status < 400, data.get("path") in ("/", ""), status == 200)
+
 def ndjson_to_scan(path, scan_id=None):
     hosts = defaultdict(lambda: {"sources": set(), "dns": {}, "ip_info": [], "ports": set(), "tls": None, "http": None})
     engine_findings, technologies = [], []
@@ -81,8 +87,10 @@ def ndjson_to_scan(path, scan_id=None):
             h["ports"].add(int(str(data).rsplit(":", 1)[-1]))
         elif t == "HTTP_RESPONSE" and isinstance(data, dict):
             o = http_to_obs(data)
-            if h["http"] is None or (data.get("path") in ("/", "")):
-                h["http"], h["tls"] = o["http"], o["tls"] or h["tls"]
+            rank = _response_rank(data)
+            if h["http"] is None or rank > h["_http_rank"]:
+                h["http"], h["_http_rank"] = o["http"], rank
+            h["tls"] = o["tls"] or h["tls"]
         elif t == "TECHNOLOGY":
             technologies.append({"host": host, **data})
         elif t in ("FINDING", "VULNERABILITY"):
@@ -92,6 +100,7 @@ def ndjson_to_scan(path, scan_id=None):
         taken_at = datetime.fromtimestamp(taken_at, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     obs = []
     for host, h in hosts.items():
+        h.pop("_http_rank", None)
         obs.append({**h, "host": host, "sources": sorted(h["sources"]), "ports": sorted(h["ports"])})
     return {"scan_id": scan_id or "bbot-scan", "taken_at": taken_at, "observations": obs,
             "engine_findings": engine_findings, "engine_technologies": technologies}
