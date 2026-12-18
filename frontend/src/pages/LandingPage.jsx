@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import {
-  GlobeAltIcon, FingerPrintIcon, BeakerIcon, BugAntIcon, LinkIcon, ShareIcon, ArrowPathIcon, ShieldCheckIcon, CheckCircleIcon,
+  ArrowPathIcon, BeakerIcon, BugAntIcon, CheckCircleIcon, CpuChipIcon, FingerPrintIcon, GlobeAltIcon, LinkIcon, ShareIcon, ShieldCheckIcon, ShieldExclamationIcon,
 } from "@heroicons/react/24/outline";
 
 const features = [
@@ -10,14 +10,16 @@ const features = [
   { Icon: BugAntIcon, title: "CVE applicability", desc: "NVD CVSS + FIRST EPSS + CISA KEV, then a probabilistic model that suppresses CVEs that don't apply — with written reasons." },
   { Icon: LinkIcon, title: "Supply-chain intelligence", desc: "Vendors from CNAME, NS, MX, SPF, TXT and page scripts, with risk scores and Magecart-style attack paths on login pages." },
   { Icon: ShareIcon, title: "Attack-surface graph", desc: "Org → asset → tech → CVE → vendor graph with blast radius through shared certificates and infrastructure." },
-  { Icon: ArrowPathIcon, title: "Continuous monitoring", desc: "Hash-based change detection: only changed assets are diffed, and alerts fire on new risk, not noise." },
-  { Icon: ShieldCheckIcon, title: "Regulator-ready", desc: "Evidence and confidence on every finding; exports aligned to RBI outsourcing & IT-governance directions and CERT-In 6-hour reporting." },
+  { Icon: ArrowPathIcon, title: "Continuous monitoring", desc: "Scheduled re-scans, first/last-seen history and hash-based diffs: new assets in the last 48 hours, alerts on new risk, not noise." },
+  { Icon: ShieldExclamationIcon, title: "Threat intelligence", desc: "Look-alike domains, brand phishing URLs and ransomware leak-site claims from lawful public sources, each kept as an evidence-backed lead." },
+  { Icon: CpuChipIcon, title: "Local AI analyst", desc: "A local LLM explains each verdict with cited evidence and says what it can't confirm. No bank data goes to a third-party AI." },
+  { Icon: ShieldCheckIcon, title: "Measured, not claimed", desc: "Scored against a known answer key: recall, precision, false positives and evidence quality, versus rule-based baselines." },
 ];
 const stats = [
-  { value: "6 / 6", label: "UC4 tasks covered" },
-  { value: "100+", label: "Discovery modules" },
-  { value: "4", label: "SurfaceIQ engine modules" },
-  { value: "3", label: "Live threat-intel feeds" },
+  { value: "7 / 7", label: "Roadmap phases covered" },
+  { value: "8 / 9", label: "Test-estate assets found from one domain" },
+  { value: "0", label: "Web requests to AU Bank in passive mode" },
+  { value: "100%", label: "Findings with evidence" },
 ];
 const steps = [
   { num: "01", title: "Scope", desc: "Add authorised seed domains. Anything outside the allow-list is refused." },

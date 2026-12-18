@@ -27,7 +27,9 @@ from surfaceiq import ai_enrich, livescan, ops
 from surfaceiq.intel import threat
 
 PROFILES = {"passive": "engine/bbot/presets/surfaceiq-passive.yml", "lab": "engine/bbot/presets/surfaceiq-lab.yml"}
-HEAVY = "apkpure,jadx,trufflehog"  # downloads + decompiles apps: run separately on a machine with disk to spare
+# apkpure/jadx/trufflehog download and decompile apps (disk-heavy); gowitness needs Chromium, whose one-time install
+# asks for sudo and would block an unattended run. Run them by hand where those are available.
+HEAVY = "apkpure,jadx,trufflehog,gowitness"
 
 
 def _engine(cmd):
