@@ -61,7 +61,7 @@ Then copy `data/result.json` to `frontend/public/demo-result.json` so the bundle
 python -m pytest tests/test_ingest.py
 ```
 
-All 6 tests should pass. If pytest crashes while loading an unrelated global plugin, set `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1` first (PowerShell: `$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`).
+All tests should pass (`python -m pytest tests ai/tests`). If pytest crashes while loading an unrelated global plugin, set `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1` first (PowerShell: `$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`).
 
 ## 6. The scan engine (optional, Linux or WSL only)
 
@@ -75,6 +75,31 @@ surfaceiq --help
 ```
 
 Before the first real scan, run `sudo apt-get install p7zip-full libssl-dev`. **Only scan domains the team owns or has written permission to test.** Live-scan steps, WSL networking notes and the scope allow-list (`AUTHORISED_TARGETS`) are in [docs/LIVE_DEMO.md](docs/LIVE_DEMO.md).
+
+## 6a. Local AI analyst (optional, recommended)
+
+The AI services in `ai/` run fully locally. Without a model they fall back to their rule engines, and everything still works.
+
+1. Install Ollama from https://ollama.com.
+2. Pull the model: `ollama pull qwen3.5:2b`. It's about 2 GB and runs on a CPU-only laptop. To use a different model, set `SIQ_LLM_MODEL`.
+3. Review a result with the AI analyst: `python -m surfaceiq.ai_enrich demo`, or `python -m surfaceiq.ai_enrich <live-domain>`. Answers are cached, so re-analysis never re-runs the model for an unchanged question.
+
+## 6b. Threat intelligence, supply-chain intelligence, monitoring and evaluation
+
+```bash
+# threat intel for a domain: look-alikes (DNS only), phishing feeds, ransomware leak-site claims
+python -m surfaceiq.intel.threat <domain> --brand "<brand name>" --out data/live/<domain>/threat_intel.json
+# vendor KEV records + library advisories (needs internet; results cached in data/intel/)
+python -m surfaceiq.intel.supply refresh data/result.json
+# continuous monitoring: scan, analyse, threat intel and AI review every 24 h (engine in WSL on Windows)
+python -m surfaceiq.scheduler --target <domain> --every 24h
+# score a result against an answer key (recall, precision, false positives, rule baselines)
+python -m ai.eval data/test_estate/ground_truth.json data/live/ishan-gupta.dev/result.json --md
+```
+
+Real-target outputs live in `data/live/` and are git-ignored. **Never commit real bank data.**
+
+The API writes an audit trail to `data/audit.log`, and analyst workflow decisions to `data/workflow.json`; both are git-ignored. Write calls need the headers `X-SIQ-User` and `X-SIQ-Role: analyst`.
 
 ## 7. Rebuild the deck (optional)
 
