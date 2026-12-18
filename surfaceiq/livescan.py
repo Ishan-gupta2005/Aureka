@@ -16,8 +16,8 @@ from pathlib import Path
 
 from surfaceiq import pipeline
 from surfaceiq.bbot_bridge import ndjson_to_scan
-from surfaceiq import ai_enrich
-from surfaceiq.intel import threat
+from surfaceiq import ai_enrich, history
+from surfaceiq.intel import supply, threat
 
 ROOT = Path(__file__).resolve().parents[1]
 LIVE = ROOT / "data" / "live"
@@ -69,6 +69,8 @@ def ingest_ndjson(text, target=None, authorised=None):
     if cur.exists():
         cur.replace(prev)
     cur.write_text(json.dumps(scan, default=str))
+    hist = history.update(history.load(d / "history.json"), scan)
+    history.save(d / "history.json", hist)
 
     r = reanalyse(domain)
     return {"domain": domain, "scan_id": scan["scan_id"], "summary": r["summary"]}
@@ -97,6 +99,8 @@ def reanalyse(domain):
     r["scan"]["engine_technologies"] = len(scan.get("engine_technologies", []))
     r["scan"]["target"] = domain
     threat.attach(r, d / "threat_intel.json")
+    supply.attach(r)
+    history.attach(r, history.load(d / "history.json"))
     ai_enrich.enrich(r, d / "ai_cache.json", use_llm=False)  # cached LLM answers; rules for anything new
     (d / "result.json").write_text(json.dumps(r, indent=2, default=str))
     set_active("live", domain)

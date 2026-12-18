@@ -160,6 +160,10 @@ def run(prev_path=DEMO / "scan_previous.json", curr_path=DEMO / "scan_current.js
     prev = json.loads(Path(prev_path).read_text()) if prev_path and Path(prev_path).exists() else EMPTY_SCAN
     r = build(curr, prev, ctx)
     threat.attach(r, Path(curr_path).parent / "threat_intel.json")
+    from surfaceiq.intel import supply
+    from surfaceiq import history
+    supply.attach(r)
+    history.attach(r, history.update(history.update({}, prev), curr))
     from surfaceiq import ai_enrich
     ai_enrich.enrich(r, Path(curr_path).parent / "ai_cache.json", use_llm=False)
     Path(out_path).write_text(json.dumps(r, indent=2, default=str))

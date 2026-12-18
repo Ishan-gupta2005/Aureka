@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useResult, short } from "../api/siq";
-import { Page, Card, Loading, Tag, Pri } from "../components/ui";
+import { Page, Card, Loading, Tag, Pri, Th, Td } from "../components/ui";
 import FindingDrawer from "../components/FindingDrawer";
 
 export default function MonitoringPage() {
@@ -15,6 +15,31 @@ export default function MonitoringPage() {
         <div className="rounded-xl border border-slate-800 bg-slate-800/50 p-5"><p className="text-sm text-slate-400">Security-relevant changes</p><p className="mt-2 text-3xl font-bold text-orange-400">{c.changes.length}</p><p className="text-xs text-slate-500">scripts, headers, endpoints, DNS, certs, ports</p></div>
         <div className="rounded-xl border border-slate-800 bg-slate-800/50 p-5"><p className="text-sm text-slate-400">New risks introduced</p><p className="mt-2 text-3xl font-bold text-red-400">{c.new_findings.length}</p><p className="text-xs text-slate-500">{c.resolved_findings.length} resolved since last scan</p></div>
       </div>
+      <Card className="mb-4" title={`New assets in the last ${d.summary.new_assets_window_h || 48} hours`}
+        hint="First seen after the baseline scan · with the AI analyst's account of where each came from">
+        {!d.new_assets?.length ? <p className="text-sm text-slate-500">No new assets in this window. Scans repeat on a schedule (python -m surfaceiq.scheduler --every 24h).</p> : (
+          <table className="w-full">
+            <thead className="border-b border-slate-800"><tr><Th>Asset</Th><Th>First seen (UTC)</Th><Th>Attribution</Th><Th>Environment</Th><Th>Risk</Th><Th>Where it came from</Th></tr></thead>
+            <tbody className="divide-y divide-slate-800">
+              {d.new_assets.map((n) => {
+                const a = d.assets.find((x) => x.host === n.host);
+                const prov = a?.ai?.provenance;
+                return (
+                  <tr key={n.host}>
+                    <Td className="font-mono text-xs text-emerald-400">{short(n.host)}</Td>
+                    <Td className="font-mono text-xs text-slate-400">{String(n.first_seen).slice(0, 16).replace("T", " ")}</Td>
+                    <Td><Tag tone={n.label === "lookalike" ? "red" : "emerald"}>{n.label.replace("_", " ")}</Tag></Td>
+                    <Td className="text-xs text-slate-300">{n.environment}</Td>
+                    <Td className="text-xs text-slate-300">{n.risk_max || "–"}</Td>
+                    <Td className="max-w-md text-xs text-slate-400">{prov?.summary || `found via ${n.sources.join(", ")}`}
+                      {prov && <span className="ml-1 text-[10px] text-violet-300">({prov.fallback ? "rule engine" : "local LLM"})</span>}</Td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        )}
+      </Card>
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         <Card title="Change timeline">
           <ol className="relative ml-2 border-l border-slate-700">
