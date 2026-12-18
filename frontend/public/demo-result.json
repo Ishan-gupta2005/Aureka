@@ -1102,17 +1102,16 @@
       "ai": {
         "provenance": {
           "verdict": "explained",
-          "confidence": 0.9,
-          "summary": "dev-loans.nimbussfb.example was found via ct_log (first seen in this scan); hosted at 13.200.11.77 with a certificate from DigiCert Global G2 TLS RSA SHA256 2020 CA1; exposed because it is a Development environment that serves 'Loans - DEV build #482' publicly.",
+          "confidence": 1.0,
+          "summary": "The new asset dev-loans.nimbussfb.example was discovered via ct_log and is hosted at DNS A = 13.200.11.77 within the organization's seed domain. It is exposed as a legitimate development build with a page title indicating active loan functionality.",
           "reasons": [
-            "Discovered via ct_log",
-            "Hosted at 13.200.11.77",
-            "Environment classified as Development (confidence 0.99)",
-            "A non-production build is reachable from the internet"
+            "The subdomain dev-loans.nimbussfb.example is explicitly listed as a seed domain.",
+            "It is hosted at DNS A = 13.200.11.77 within the organization's internal network.",
+            "The page title 'Loans - DEV build #482' and environment=Development confirm it is an active development asset."
           ],
           "uncertain": [],
-          "model": "rules",
-          "fallback": true
+          "model": "qwen3.5:2b",
+          "fallback": false
         }
       }
     },
@@ -1361,18 +1360,15 @@
       "ai": {
         "attribution": {
           "verdict": "likely_owned",
-          "confidence": 0.7,
-          "summary": "mail.nimbussfb.example is likely owned (it is under nimbussfb.example) but has no independent ownership evidence.",
+          "confidence": 0.85,
+          "summary": "Asset mail.nimbussfb.example is a subdomain of the seed domain nimbussfb.example and appears to belong to the organization based on DNS discovery.",
           "reasons": [
-            "mail.nimbussfb.example is inside the seed domain nimbussfb.example",
-            "Points (CNAME) to outlook.office365.com, a third-party service"
+            "Evidence [0] confirms mail.nimbussfb.example is a subdomain of seed domain nimbussfb.example.",
+            "Evidence [1] shows discovery via DNS, and Evidence [2] indicates the CNAME points to an external service (outlook.office365.com), which does not provide independent ownership proof."
           ],
-          "uncertain": [
-            "No certificate organisation, shared SAN or analytics ID ties it to the org",
-            "Cannot confirm the outlook.office365.com tenant behind the CNAME belongs to the org"
-          ],
-          "model": "rules",
-          "fallback": true
+          "uncertain": [],
+          "model": "qwen3.5:2b",
+          "fallback": false
         }
       }
     },
@@ -1450,18 +1446,15 @@
       "ai": {
         "attribution": {
           "verdict": "likely_owned",
-          "confidence": 0.7,
-          "summary": "careers.nimbussfb.example is likely owned (it is under nimbussfb.example) but has no independent ownership evidence.",
+          "confidence": 0.85,
+          "summary": "The host careers.nimbussfb.example is inside the seed domain and has a page title explicitly mentioning 'Nimbus SFB', supporting an ownership verdict.",
           "reasons": [
-            "careers.nimbussfb.example is inside the seed domain nimbussfb.example",
-            "Points (CNAME) to nimbussfb.darwinbox.in, a third-party service"
+            "Host careers.nimbussfb.example is inside seed domain nimbussfb.example.",
+            "Page title 'Careers at Nimbus SFB' confirms organizational context."
           ],
-          "uncertain": [
-            "No certificate organisation, shared SAN or analytics ID ties it to the org",
-            "Cannot confirm the nimbussfb.darwinbox.in tenant behind the CNAME belongs to the org"
-          ],
-          "model": "rules",
-          "fallback": true
+          "uncertain": [],
+          "model": "qwen3.5:2b",
+          "fallback": false
         }
       }
     },
@@ -1549,18 +1542,15 @@
       "ai": {
         "attribution": {
           "verdict": "likely_owned",
-          "confidence": 0.7,
-          "summary": "support.nimbussfb.example is likely owned (it is under nimbussfb.example) but has no independent ownership evidence.",
+          "confidence": 0.85,
+          "summary": "Asset support.nimbussfb.example is inside the seed domain and has a page title matching the organization's brand keywords, supporting a likely ownership verdict.",
           "reasons": [
-            "support.nimbussfb.example is inside the seed domain nimbussfb.example",
-            "Points (CNAME) to nimbussfb.freshdesk.com, a third-party service"
+            "Evidence [0] confirms host is inside seed domain.",
+            "Evidence [2] provides page title 'Nimbus SFB Support' matching brand keywords."
           ],
-          "uncertain": [
-            "No certificate organisation, shared SAN or analytics ID ties it to the org",
-            "Cannot confirm the nimbussfb.freshdesk.com tenant behind the CNAME belongs to the org"
-          ],
-          "model": "rules",
-          "fallback": true
+          "uncertain": [],
+          "model": "qwen3.5:2b",
+          "fallback": false
         }
       }
     },
@@ -1640,18 +1630,16 @@
       "ai": {
         "attribution": {
           "verdict": "likely_owned",
-          "confidence": 0.7,
-          "summary": "status.nimbussfb.example is likely owned (it is under nimbussfb.example) but has no independent ownership evidence.",
+          "confidence": 0.85,
+          "summary": "Asset likely belongs to Nimbus Small Finance Bank Ltd based on seed domain inclusion and matching page title, though direct ownership proof is absent.",
           "reasons": [
-            "status.nimbussfb.example is inside the seed domain nimbussfb.example",
-            "Points (CNAME) to nimbussfb.statuspage.io, a third-party service"
+            "Host is inside seed domain (evidence [0]) but lacks certificate or analytics proof of ownership.",
+            "Page title 'Nimbus SFB Status' matches brand keywords (evidence [2]).",
+            "DNS CNAME points to statuspage.io rather than direct org control."
           ],
-          "uncertain": [
-            "No certificate organisation, shared SAN or analytics ID ties it to the org",
-            "Cannot confirm the nimbussfb.statuspage.io tenant behind the CNAME belongs to the org"
-          ],
-          "model": "rules",
-          "fallback": true
+          "uncertain": [],
+          "model": "qwen3.5:2b",
+          "fallback": false
         }
       }
     },
@@ -1800,18 +1788,15 @@
       "ai": {
         "attribution": {
           "verdict": "likely_owned",
-          "confidence": 0.7,
-          "summary": "promo-diwali.nimbussfb.example is likely owned (it is under nimbussfb.example) but has no independent ownership evidence.",
+          "confidence": 0.95,
+          "summary": "Asset promo-diwali.nimbussfb.example is inside seed domain nimbussfb.example, supporting likely ownership despite lack of certificate or analytics ID proof.",
           "reasons": [
-            "promo-diwali.nimbussfb.example is inside the seed domain nimbussfb.example",
-            "Points (CNAME) to nimbus-diwali-2025.s3-website.ap-south-1.amazonaws.com, a third-party service"
+            "Host is inside seed domain (evidence [0]) but lacks certificate or analytics ID proof of ownership.",
+            "Discovery via passive_dns and CT logs confirms presence within the organization's DNS structure."
           ],
-          "uncertain": [
-            "No certificate organisation, shared SAN or analytics ID ties it to the org",
-            "Cannot confirm the nimbus-diwali-2025.s3-website.ap-south-1.amazonaws.com tenant behind the CNAME belongs to the org"
-          ],
-          "model": "rules",
-          "fallback": true
+          "uncertain": [],
+          "model": "qwen3.5:2b",
+          "fallback": false
         }
       }
     },
@@ -1925,16 +1910,15 @@
       "ai": {
         "attribution": {
           "verdict": "likely_owned",
-          "confidence": 0.7,
-          "summary": "grafana.nimbussfb.example is likely owned (it is under nimbussfb.example) but has no independent ownership evidence.",
+          "confidence": 0.85,
+          "summary": "Asset grafana.nimbussfb.example is likely owned as it resides within the seed domain but lacks specific ownership identifiers like certificate SAN or analytics ID.",
           "reasons": [
-            "grafana.nimbussfb.example is inside the seed domain nimbussfb.example"
+            "Host is inside seed domain (evidence [0]) but lacks certificate SAN or analytics ID matching the organization (evidence [3]).",
+            "Page title 'Grafana' and subdomain structure suggest internal usage rather than impersonation."
           ],
-          "uncertain": [
-            "No certificate organisation, shared SAN or analytics ID ties it to the org"
-          ],
-          "model": "rules",
-          "fallback": true
+          "uncertain": [],
+          "model": "qwen3.5:2b",
+          "fallback": false
         }
       }
     },
@@ -2859,34 +2843,29 @@
       "ai": {
         "attribution": {
           "verdict": "lookalike",
-          "confidence": 0.81,
-          "summary": "nimbussfb-kyc-update.example looks like an impersonation of the org: it reuses the brand outside nimbussfb.example with no ownership evidence.",
+          "confidence": 0.85,
+          "summary": "Asset nimbussfb-kyc-update.example is a lookalike due to external domain with matching brand assets but no ownership proof.",
           "reasons": [
-            "nimbussfb-kyc-update.example is outside the seed domain nimbussfb.example",
-            "Favicon hash matches the org's, on a domain outside the seed",
-            "Title uses urgency / account-action words: update, kyc, block",
-            "Certificate is from a free CA, not the org's usual issuer"
+            "Host is outside seed domains but has a favicon hash matching the organization.",
+            "Evidence [0] confirms brand reuse without ownership proof.",
+            "Evidence [1] indicates discovery via CT logs rather than direct asset ownership."
           ],
-          "uncertain": [
-            "No certificate organisation is given, so the operator is unknown"
-          ],
-          "model": "rules",
-          "fallback": true
+          "uncertain": [],
+          "model": "qwen3.5:2b",
+          "fallback": false
         },
         "provenance": {
           "verdict": "explained",
-          "confidence": 0.7,
-          "summary": "nimbussfb-kyc-update.example was found via ct_log_brand_watch (first seen in this scan); hosted at 198.51.100.66 with a certificate from R11 (Let's Encrypt); exposed because it imitates the org's brand ('Nimbus SFB - Update your KYC to avoid account block') outside its domains.",
+          "confidence": 0.86,
+          "summary": "The asset was discovered via ct_log_brand_watch and is hosted at DNS A 198.51.100.66 outside the seed domains. It is exposed as a likely impersonation due to matching brand keywords and favicon hash.",
           "reasons": [
-            "Discovered via ct_log_brand_watch",
-            "Hosted at 198.51.100.66",
-            "Attribution rules mark it as a look-alike, not an org asset"
+            "Discovered via ct_log_brand_watch indicating external origin.",
+            "DNS A record points to 198.51.100.66 outside seed domains.",
+            "Page title and favicon hash match the organization's brand."
           ],
-          "uncertain": [
-            "The 'Production' environment label assumes an org asset; this host is likely not the org's"
-          ],
-          "model": "rules",
-          "fallback": true
+          "uncertain": [],
+          "model": "qwen3.5:2b",
+          "fallback": false
         }
       }
     },
@@ -2988,16 +2967,15 @@
       "validation_state": "inferred",
       "ai": {
         "verdict": "applies",
-        "confidence": 0.9,
-        "summary": "CVE-2020-1938 (Apache Tomcat AJP 'Ghostcat' file read/inclusion) applies to uat-netbanking.nimbussfb.example: observed version 9.0.30 is inside the affected range; precondition met: TCP 8009 (AJP) observed open in passive internet-scan data.",
+        "confidence": 0.97,
+        "summary": "CVE-2020-1938 applies to uat-netbanking.nimbussfb.example as Apache Tomcat 9.0.30 is confirmed present on the server.",
         "reasons": [
-          "Observed version 9.0.30 is inside the affected range",
-          "Precondition met: TCP 8009 (AJP) observed open in passive internet-scan data",
-          "CVE-2020-1938 is in CISA KEV (actively exploited); CVSS 9.8"
+          "Model note confirms observed version 9.0.30 is inside affected range.",
+          "Evidence [2] explicitly states body contains 'Apache Tomcat/9.0.30'."
         ],
         "uncertain": [],
-        "model": "rules",
-        "fallback": true
+        "model": "qwen3.5:2b",
+        "fallback": false
       }
     },
     {
@@ -3060,17 +3038,15 @@
       "validation_state": "inferred",
       "ai": {
         "verdict": "applies",
-        "confidence": 0.8,
-        "summary": "CVE-2024-23897 (Jenkins CLI arbitrary file read) applies to jenkins-qa.nimbussfb.example: observed version 2.441 is inside the affected range.",
+        "confidence": 0.95,
+        "summary": "CVE-2024-23897 applies to jenkins-qa.nimbussfb.example as version 2.441 is confirmed present and within the affected range.",
         "reasons": [
-          "Observed version 2.441 is inside the affected range",
-          "CVE-2024-23897 is in CISA KEV (actively exploited); CVSS 9.8"
+          "Model note confirms observed version 2.441 is inside affected range.",
+          "Header X-Jenkins = '2.441' matches detected technology."
         ],
-        "uncertain": [
-          "No precondition check was given; exposure of the vulnerable component is assumed"
-        ],
-        "model": "rules",
-        "fallback": true
+        "uncertain": [],
+        "model": "qwen3.5:2b",
+        "fallback": false
       }
     },
     {
@@ -3118,18 +3094,16 @@
       "validation_state": "inferred",
       "ai": {
         "verdict": "applies",
-        "confidence": 0.8,
-        "summary": "CVE-2021-41773 (Apache HTTP Server path traversal / RCE) applies to dev-loans.nimbussfb.example: observed version 2.4.49 is inside the affected range.",
+        "confidence": 0.95,
+        "summary": "CVE-2021-41773 applies to dev-loans.nimbussfb.example as Apache/2.4.49 is present on port 80 within the affected version range.",
         "reasons": [
-          "Observed version 2.4.49 is inside the affected range",
-          "CVE-2021-41773 is in CISA KEV (actively exploited); CVSS 9.8"
+          "Apache/2.4.49 detected on open port 80 is within affected range.",
+          "Model confidence of 0.95 confirms technology presence and version validity.",
+          "No evidence indicates the specific path traversal vulnerability is mitigated or absent in this context."
         ],
-        "uncertain": [
-          "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'",
-          "No precondition check was given; exposure of the vulnerable component is assumed"
-        ],
-        "model": "rules",
-        "fallback": true
+        "uncertain": [],
+        "model": "qwen3.5:2b",
+        "fallback": false
       }
     },
     {
@@ -3156,18 +3130,15 @@
       "validation_state": "inferred",
       "ai": {
         "verdict": "applies",
-        "confidence": 0.8,
-        "summary": "CVE-2021-42013 (Apache HTTP Server path traversal / RCE (incomplete fix of CVE-2021-41773)) applies to dev-loans.nimbussfb.example: observed version 2.4.49 is inside the affected range.",
+        "confidence": 0.95,
+        "summary": "Apache HTTP Server version 2.4.49 is confirmed present on dev-loans.nimbussfb.example, matching the affected range for CVE-2021-42013.",
         "reasons": [
-          "Observed version 2.4.49 is inside the affected range",
-          "CVE-2021-42013 is in CISA KEV (actively exploited); CVSS 9.8"
+          "Model note confirms observed version 2.4.49 is inside affected range.",
+          "Server header explicitly shows Apache/2.4.49 (Unix)."
         ],
-        "uncertain": [
-          "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'",
-          "No precondition check was given; exposure of the vulnerable component is assumed"
-        ],
-        "model": "rules",
-        "fallback": true
+        "uncertain": [],
+        "model": "qwen3.5:2b",
+        "fallback": false
       }
     },
     {
@@ -3277,15 +3248,16 @@
       "validation_state": "inferred",
       "ai": {
         "verdict": "applies",
-        "confidence": 0.9,
-        "summary": "CVE-2024-6387 (OpenSSH 'regreSSHion' signal-handler race (RCE)) applies to sftp.nimbussfb.example: observed version 8.9 is inside the affected range; precondition met: Banner shows Ubuntu (glibc-based Linux).",
+        "confidence": 0.95,
+        "summary": "CVE-2024-6387 applies to nimbussfb.example as OpenSSH version 8.9 is confirmed present on port 22 and falls within the affected range.",
         "reasons": [
-          "Observed version 8.9 is inside the affected range",
-          "Precondition met: Banner shows Ubuntu (glibc-based Linux)"
+          "Model note [3] confirms observed version 8.9 is inside the affected range.",
+          "Model note [1] and [2] confirm SSH-2.0 OpenSSH 8.9 is present on port 22.",
+          "Model note [4] has high detection confidence (0.95)."
         ],
         "uncertain": [],
-        "model": "rules",
-        "fallback": true
+        "model": "qwen3.5:2b",
+        "fallback": false
       }
     },
     {
@@ -3350,18 +3322,16 @@
       "validation_state": "inferred",
       "ai": {
         "verdict": "possible",
-        "confidence": 0.6,
-        "summary": "CVE-2022-1388 (F5 BIG-IP iControl REST authentication bypass) may apply to lb-mgmt.nimbussfb.example: the product is present but its version is unknown.",
+        "confidence": 0.98,
+        "summary": "Nimbus Small Finance Bank Ltd's LB-mgmt.nimbussfb.example hosts a F5 BIG-IP instance with high detection confidence despite unobservable version details, making CVE-2022-1388 applicable.",
         "reasons": [
-          "Product detected but version not observable",
-          "Precondition met: BIG-IP TMUI management login is internet-facing",
-          "CVE-2022-1388 is in CISA KEV (actively exploited); CVSS 9.8"
+          "Model note states version not observable (evidence [4]), but technology detection confidence is high (evidence [5]) and cookie evidence exists (evidence [1]).",
+          "Precondition for BIG-IP TMUI login being internet-facing is met (evidence [6]), suggesting the product could be present.",
+          "CVE applies to F5 BIG-IP iControl REST authentication bypass, which this technology profile matches."
         ],
-        "uncertain": [
-          "Version not observed, so the affected range cannot be confirmed"
-        ],
-        "model": "rules",
-        "fallback": true
+        "uncertain": [],
+        "model": "qwen3.5:2b",
+        "fallback": false
       }
     },
     {
@@ -3389,19 +3359,15 @@
       "validation_state": "inferred",
       "ai": {
         "verdict": "applies",
-        "confidence": 0.8,
-        "summary": "CVE-2022-22965 (Spring4Shell data-binding RCE) applies to api-uat.nimbussfb.example: observed version 5.3.15 is inside the affected range.",
+        "confidence": 0.95,
+        "summary": "CVE-2022-22965 applies to api-uat.nimbussfb.example as Spring Framework 5.3.15 is confirmed deployed on Apache Tomcat.",
         "reasons": [
-          "Observed version 5.3.15 is inside the affected range",
-          "CVE-2022-22965 is in CISA KEV (actively exploited); CVSS 9.8"
+          "Model note [4] confirms observed version 5.3.15 is inside the affected range.",
+          "Model note [1] and [6] confirm Spring Framework 5.3.15 is deployed on Apache Tomcat."
         ],
-        "uncertain": [
-          "Cannot verify externally (prior 0.6): Deployed as a WAR on Apache Tomcat (not executable JAR)",
-          "Cannot verify externally (prior 0.8): Running on JDK 9+",
-          "No precondition check was given; exposure of the vulnerable component is assumed"
-        ],
-        "model": "rules",
-        "fallback": true
+        "uncertain": [],
+        "model": "qwen3.5:2b",
+        "fallback": false
       }
     },
     {
@@ -3585,18 +3551,16 @@
       "validation_state": "inferred",
       "ai": {
         "verdict": "possible",
-        "confidence": 0.6,
-        "summary": "CVE-2018-13379 (FortiOS SSL-VPN path traversal (credential disclosure)) may apply to vpn.nimbussfb.example: the product is present but its version is unknown.",
+        "confidence": 0.97,
+        "summary": "FortiOS SSL-VPN path traversal vulnerability (CVE-2018-13379) is possible as the product is detected but its specific version cannot be confirmed, and the internet-facing login portal precondition is met.",
         "reasons": [
-          "Product detected but version not observable \u2014 cannot confirm affected range",
-          "Precondition met: SSL-VPN login portal (/remote/login) is internet-facing",
-          "CVE-2018-13379 is in CISA KEV (actively exploited); CVSS 9.1"
+          "Model note states product detected but version not observable.",
+          "Precondition met: SSL-VPN login portal is internet-facing.",
+          "Technology detection confidence 0.97."
         ],
-        "uncertain": [
-          "Version not observed, so the affected range cannot be confirmed"
-        ],
-        "model": "rules",
-        "fallback": true
+        "uncertain": [],
+        "model": "qwen3.5:2b",
+        "fallback": false
       }
     },
     {
@@ -3879,17 +3843,15 @@
       "ai": {
         "verdict": "possible",
         "confidence": 0.6,
-        "summary": "CVE-2021-41773 (Apache HTTP Server path traversal / RCE) may apply to lb-mgmt.nimbussfb.example: the product is present but its version is unknown.",
+        "summary": "Apache HTTP Server is detected on lb-mgmt.nimbussfb.example, but the exact version prevents confirming if CVE-2021-41773 applies.",
         "reasons": [
-          "Product detected but version not observable \u2014 cannot confirm affected range",
-          "CVE-2021-41773 is in CISA KEV (actively exploited); CVSS 9.8"
+          "Model note states version not observable, preventing range confirmation.",
+          "Server header indicates Apache but no specific version details are provided.",
+          "Evidence [3] explicitly notes the inability to confirm affected range due to missing version data."
         ],
-        "uncertain": [
-          "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'",
-          "Version not observed, so the affected range cannot be confirmed"
-        ],
-        "model": "rules",
-        "fallback": true
+        "uncertain": [],
+        "model": "qwen3.5:2b",
+        "fallback": false
       }
     },
     {
@@ -3917,17 +3879,17 @@
       "ai": {
         "verdict": "possible",
         "confidence": 0.6,
-        "summary": "CVE-2021-42013 (Apache HTTP Server path traversal / RCE (incomplete fix of CVE-2021-41773)) may apply to lb-mgmt.nimbussfb.example: the product is present but its version is unknown.",
+        "summary": "Apache server detected on port 443, but CVE-2021-42013 cannot be confirmed as it requires a specific version range that is not observable.",
         "reasons": [
-          "Product detected but version not observable \u2014 cannot confirm affected range",
-          "CVE-2021-42013 is in CISA KEV (actively exploited); CVSS 9.8"
+          "Model note states version not observable, preventing range confirmation.",
+          "Server header indicates Apache but no specific version details provided.",
+          "Evidence [3] explicitly notes inability to confirm affected range due to missing version data."
         ],
         "uncertain": [
-          "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'",
-          "Version not observed, so the affected range cannot be confirmed"
+          "Specific Apache HTTP Server version number is not visible in the evidence."
         ],
-        "model": "rules",
-        "fallback": true
+        "model": "qwen3.5:2b",
+        "fallback": false
       }
     },
     {
@@ -4077,17 +4039,15 @@
       "validation_state": "inferred",
       "ai": {
         "verdict": "applies",
-        "confidence": 0.8,
-        "summary": "CVE-2021-23017 (nginx resolver off-by-one) applies to api-uat.nimbussfb.example: observed version 1.18.0 is inside the affected range.",
+        "confidence": 0.95,
+        "summary": "CVE-2021-23017 applies to api-uat.nimbussfb.example as the observed nginx version 1.18.0 is within the affected range and the server header confirms the product.",
         "reasons": [
-          "Observed version 1.18.0 is inside the affected range"
+          "Model note confirms observed version 1.18.0 is inside the affected range for nginx resolver off-by-one.",
+          "Server header explicitly shows 'nginx/1.18.0' on port 443."
         ],
-        "uncertain": [
-          "Cannot verify externally (prior 0.25): 'resolver' directive configured and attacker can spoof DNS responses",
-          "No precondition check was given; exposure of the vulnerable component is assumed"
-        ],
-        "model": "rules",
-        "fallback": true
+        "uncertain": [],
+        "model": "qwen3.5:2b",
+        "fallback": false
       }
     },
     {
@@ -7517,12 +7477,12 @@
     }
   ],
   "ai_analyst": {
-    "generated_at": "2026-12-18T16:06:49+00:00",
-    "model": null,
-    "llm_available": false,
+    "generated_at": "2026-12-18T18:11:01+00:00",
+    "model": "qwen3.5:2b",
+    "llm_available": true,
     "tasks": 25,
-    "by_llm": 0,
-    "by_rules": 25,
-    "disagreements": 0
+    "by_llm": 25,
+    "by_rules": 0,
+    "disagreements": 1
   }
 }
