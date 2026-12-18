@@ -346,7 +346,7 @@
       "certificate O='Nimbus Small Finance Bank Ltd'",
       "certificate issuer='DigiCert Global G2 TLS RSA SHA256 2020 CA1'",
       "DNS A = 13.200.11.77",
-      "environment=Development (confidence 0.95)"
+      "environment=Development (confidence 0.99)"
     ],
     "change": {
       "host": "dev-loans.nimbussfb.example",
@@ -378,7 +378,7 @@
       "page title = 'Nimbus SFB - Update your KYC to avoid account block'",
       "certificate issuer=\"R11 (Let's Encrypt)\"",
       "DNS A = 198.51.100.66",
-      "environment=Production (confidence 0.88)"
+      "environment=Production (confidence 0.86)"
     ],
     "change": {
       "host": "nimbussfb-kyc-update.example",

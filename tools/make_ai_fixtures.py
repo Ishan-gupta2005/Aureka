@@ -114,7 +114,7 @@ def main():
               "environment": a["environment"]["environment"]} for a in R["assets"]]
     # Two assets the scan never found, so recall is below 100% on purpose.
     truth += [{"host": "hr-portal.nimbussfb.example", "owned": True, "environment": "Production"},
-              {"host": "sandbox-api.nimbussfb.example", "owned": True, "environment": "Sandbox"}]
+              {"host": "treasury-portal.nimbussfb.example", "owned": True, "environment": "Production"}]
     dump("ground_truth.json", {"org": ORG, "assets": truth})
 
     dump("logo_candidates.json", {

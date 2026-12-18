@@ -147,9 +147,9 @@
       "environment": "Production"
     },
     {
-      "host": "sandbox-api.nimbussfb.example",
+      "host": "treasury-portal.nimbussfb.example",
       "owned": true,
-      "environment": "Sandbox"
+      "environment": "Production"
     }
   ]
 }
