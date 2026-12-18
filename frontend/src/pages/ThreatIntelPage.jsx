@@ -55,8 +55,9 @@ export default function ThreatIntelPage() {
             </div>
           }>
           <div className="overflow-x-auto">
-          <table className="w-full table-fixed text-left text-sm">
-            <colgroup><col /><col className="w-36" /><col className="w-24" /><col className="w-32" /><col className="w-32" /><col className="w-32" /></colgroup>
+          {/* min width keeps the Lead column readable on narrow windows; the wrapper scrolls sideways instead */}
+          <table className="w-full min-w-[54rem] table-fixed text-left text-sm">
+            <colgroup><col className="w-[20rem]" /><col className="w-32" /><col className="w-20" /><col className="w-28" /><col className="w-28" /><col className="w-32" /></colgroup>
             <thead><tr><Th>Lead</Th><Th>Type</Th><Th>Severity</Th><Th>Confidence</Th><Th>Source</Th><Th>Status</Th></tr></thead>
             <tbody>
               {leads.map((l) => {
