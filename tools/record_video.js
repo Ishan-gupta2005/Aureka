@@ -108,7 +108,8 @@ const OVERLAY = `
     await nav("Dashboard");
     await cap("From <b>one seed domain</b>: 26 hosts, 11 shadow assets missing from the CMDB,<br>5 non-production systems exposed, 10 known-exploited CVEs that apply");
     await moveTo(700, 300); await wait(900); await moveTo(1500, 300); await wait(2400);
-    await scroll(520, 1600); await wait(2600);
+    await scroll(330, 1200); await moveTo(900, 420); await wait(3600); // "How sure are we?" strip
+    await scroll(420, 1400); await wait(2200);
   });
 
   await scene("assets", async () => {
@@ -141,7 +142,19 @@ const OVERLAY = `
     await moveTo(760, 330); await wait(3200);
     await cap("Top vendor risk: a <b>payment script on the netbanking login page</b>. If compromised, it can skim credentials and OTPs");
     await click('button:has-text("Razorpay")', { after: 600 });
-    await moveTo(1380, 330); await wait(4400);
+    await moveTo(1380, 330); await wait(3400);
+    await click('button:has-text("Microsoft 365")', { after: 600 });
+    await scroll(-2000, 400); await moveTo(1380, 520); await wait(3600); // vendor KEV record
+    await scroll(700, 1800); await moveTo(800, 500); await wait(4200);  // software dependencies
+  });
+
+  await scene("threat", async () => {
+    await nav("Threat Intelligence");
+    await moveTo(760, 300); await wait(3200);
+    await click("tbody tr >> nth=0", { after: 900 });
+    await moveTo(900, 520); await wait(4200);
+    await click("tbody tr >> nth=2", { after: 900 });
+    await moveTo(900, 600); await wait(4200);
   });
 
   await scene("graph", async () => {
@@ -157,9 +170,14 @@ const OVERLAY = `
     await cap("<b>53 findings</b> ranked 0 to 100 by severity, exploitability, exposure and business criticality");
     await moveTo(900, 420); await wait(3000);
     await cap("Each finding shows <b>why it scored that way</b> and what to do next");
-    await click("text=Ghostcat", { after: 1200 });
-    await moveTo(1300, 560); await wait(4600);
-    await click(".fixed.inset-0 button", { after: 500 }); // close the drawer
+    await click("tbody tr >> nth=0", { after: 1200 });
+    await moveTo(1300, 420); await wait(4200);                      // validation state + AI analyst
+    await p.evaluate(() => document.querySelector(".fixed.inset-0 > div")?.scrollBy(0, 900)); await wait(1200);
+    await click('.fixed.inset-0 button:has-text("acknowledged")', { after: 900 });
+    await click('.fixed.inset-0 input[placeholder^="Owner"]', { after: 200 });
+    await p.keyboard.type("netbanking-ops", { delay: 70 }); await p.keyboard.press("Tab"); await wait(1800);
+    await p.keyboard.press("Escape");
+    await p.mouse.click(200, 450); await wait(600);                   // close the drawer
   });
 
   await scene("monitoring", async () => {
@@ -171,7 +189,18 @@ const OVERLAY = `
   await scene("reports", async () => {
     await nav("Reports");
     await cap("Board PDF and findings CSV exports for GRC or SIEM import");
-    await moveTo(820, 360); await wait(2800);
+    await moveTo(820, 360); await wait(2600); await moveTo(1300, 600); await wait(2200);
+    await scroll(700, 1600); await wait(3600);                         // audit trail
+  });
+
+  await scene("live-estate", async () => {
+    await nav("Engine & Scans");
+    await click('button:has-text("ishan-gupta.dev")', { after: 2200 });
+    await nav("Dashboard"); await moveTo(900, 300); await wait(4200);
+    await nav("API Inventory"); await moveTo(900, 380); await wait(4200);
+    await nav("CVE Intelligence"); await moveTo(1200, 520); await wait(4600);
+    await nav("Engine & Scans");
+    await click('button:has-text("Synthetic")', { after: 1500 }).catch(() => {});
   });
 
   await scene("end", async () => {
@@ -180,7 +209,7 @@ const OVERLAY = `
       `<h1>SurfaceIQ</h1><h2>See your bank the way attackers do</h2>
        <p class="t">Ishan Gupta &nbsp;·&nbsp; Parv Mittal &nbsp;·&nbsp; Aniket Chawardol &nbsp;·&nbsp; Priyansh Kumar</p>
        <p>AU Small Finance Bank &nbsp;·&nbsp; Aureka hackathon &nbsp;·&nbsp; Use Case 4</p>
-       <p>Demo data is a fictional bank. No real bank was scanned.</p>`));
+       <p>Shown: a fictional bank, and a live scan of a test estate on our own domain.</p>`));
     await wait(700);
     await wait(6000); // keeps frames flowing on the end card
   });

@@ -39,6 +39,15 @@ def _engine(cmd):
     return subprocess.run(["bash", "-lc", cmd], capture_output=True, text=True, timeout=3 * 3600)
 
 
+def own_nameservers(domain):
+    """The organisation's nameservers: look-alikes sharing them are most likely its own defensive registrations."""
+    try:
+        import dns.resolver
+        return [str(r.target).rstrip(".").lower() for r in dns.resolver.resolve(domain, "NS", lifetime=10)]
+    except Exception:
+        return []
+
+
 def scan_once(target, profile="passive", brands=()):
     if not re.fullmatch(r"[a-z0-9.-]+\.[a-z]{2,}", target):
         raise ValueError(f"not a domain: {target!r}")
@@ -56,7 +65,7 @@ def scan_once(target, profile="passive", brands=()):
                                                      "new_assets": res["summary"].get("new_assets")})
     d = livescan.LIVE / target
     try:
-        ti = threat.collect(target, brands)
+        ti = threat.collect(target, brands, owned_ns=own_nameservers(target))
         (d / "threat_intel.json").write_text(json.dumps(ti, indent=2, ensure_ascii=False), encoding="utf-8")
         ops.audit("scheduler", "threat_intel.refreshed", target, ti["summary"])
     except Exception as e:  # threat feeds being down must not lose the scan
