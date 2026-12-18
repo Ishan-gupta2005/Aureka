@@ -70,6 +70,7 @@ export default function ThreatIntelPage() {
                         <div className="min-w-0">
                           <p className="break-words text-slate-200">{l.title}</p>
                           <p className="truncate font-mono text-xs text-slate-500" title={l.indicator}>{l.indicator}</p>
+                          {l.ai && <p className="mt-1 text-[11px] text-violet-300" title={(l.ai.reasons || []).join("; ")}>AI classifier: {l.ai.label} · threat {Math.round((l.ai.score || 0) * 100)}%</p>}
                         </div>
                       </div>
                     </Td>
@@ -85,6 +86,12 @@ export default function ThreatIntelPage() {
                         <ul className="mb-3 list-disc space-y-1 break-words pl-5 text-xs text-slate-300">
                           {l.evidence.map((e, i) => <li key={i}>{e}</li>)}
                         </ul>
+                        {l.ai?.reasons?.length > 0 && (
+                          <div className="mb-3 rounded-lg border border-violet-500/20 bg-violet-500/5 p-2 text-xs">
+                            <p className="font-semibold text-violet-300">AI look-alike classifier: {l.ai.label} (threat {Math.round((l.ai.score || 0) * 100)}%)</p>
+                            <ul className="mt-1 list-disc space-y-0.5 pl-5 text-slate-400">{l.ai.reasons.map((r, i) => <li key={i}>{r}</li>)}</ul>
+                          </div>
+                        )}
                         <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
                           {l.first_seen && <span>first seen {String(l.first_seen).slice(0, 10)}</span>}
                           <span>observed {String(l.observed_at).slice(0, 16).replace("T", " ")} UTC</span>

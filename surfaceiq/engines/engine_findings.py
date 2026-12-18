@@ -9,6 +9,7 @@ Every finding in the queue also gets a validation state:
   observed   the condition was seen directly in a response or record (a listing page, a 401, a schema)
   inferred   deduced from evidence (a version inside an affected range, a vendor relationship)
   validated  confirmed by an explicit safe check (reserved for authorised active validation)
+  contradicted  other evidence argues against it (kept, down-ranked, with the reason)
 """
 from surfaceiq.engines import risk
 
@@ -66,13 +67,20 @@ def merge(findings, engine_findings, obs_by, attr, env_by, crit_by):
             title = f"Vulnerable JavaScript library: {lib[0]} {lib[1]}" if lib else title
         exp, exp_why = risk.exposure_factor(obs_by[host], env=env_by.get(host))
         conf = round(a.get("confidence", 0.7) * ENGINE_CONF.get(str(ef.get("confidence", "")).upper(), 0.6), 2)
+        state, extra = ("inferred" if mod == "baddns" else "observed"), []
+        http = obs_by[host].get("http") or {}
+        if ftype == "Sub-domain takeover" and http.get("status") == 200 and http.get("title"):
+            # a takeover needs the target to be unclaimed; this host serves a live page, so our own evidence contradicts it
+            state, conf = "contradicted", round(conf * 0.2, 2)
+            extra = [f"contradicted: the host serves a live page (HTTP 200, title {http['title']!r}); "
+                     "a takeover needs the target to be unclaimed. Re-check if the site goes down."]
         crit = crit_by.get(host, "medium")
         s = risk.score(severity=risk.SEV[sev], exploitability=EXPLOIT_BY_TYPE.get(ftype, 0.4), exposure=exp,
                        criticality=risk.CRIT[crit], confidence=conf)
         findings.append({
             "id": f"{host}|engine|{mod}|{title[:50]}", "host": host, "type": ftype, "title": title,
-            "score": s, "priority": risk.band(s), "evidence": [x for x in (ef.get("description"), ef.get("url")) if x],
-            "confidence": conf, "validation_state": "inferred" if mod == "baddns" else "observed",
+            "score": s, "priority": risk.band(s), "evidence": [x for x in (ef.get("description"), ef.get("url")) if x] + extra,
+            "confidence": conf, "validation_state": state,
             "source": f"engine:{mod}",
             "breakdown": {"engine severity": ef.get("severity"), "engine confidence": ef.get("confidence"),
                           "exposure": " / ".join(exp_why), "business criticality": crit}})

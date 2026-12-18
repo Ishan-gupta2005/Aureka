@@ -33,16 +33,26 @@ export default function DashboardPage() {
     >
       <div className="mb-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Kpi label="Assets attributed" value={s.assets_owned} sub={`${s.assets_discovered} discovered · ${s.lookalikes} look-alike`} Icon={GlobeAltIcon} />
-        <Kpi label="Shadow assets" value={s.shadow_assets} sub="Owned but missing from CMDB" Icon={EyeSlashIcon} tone="amber" />
+        <Kpi label="Shadow assets" value={d.source === "live" && !s.cmdb_loaded ? "–" : s.shadow_assets} sub={d.source === "live" && !s.cmdb_loaded ? "unknown until the bank's CMDB is loaded" : "Owned but missing from CMDB"} Icon={EyeSlashIcon} tone="amber" />
         <Kpi label="P1 risks" value={s.p1} sub={`${s.p2} more at P2 · ${s.findings} total`} Icon={FireIcon} tone="red" />
         <Kpi label="KEV CVEs applicable" value={s.cve_kev_applicable} sub={`${s.cve_suppressed} of ${s.cve_candidates} false positives suppressed`} Icon={BugAntIcon} tone="orange" />
       </div>
       <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Kpi label="Non-prod exposed" value={s.non_prod_exposed} sub="UAT / QA / Dev / Sandbox on internet" Icon={BeakerIcon} tone="violet" />
-        <Kpi label="APIs discovered" value={s.apis} sub={`${s.shadow_apis} not in API catalogue`} Icon={CodeBracketSquareIcon} tone="cyan" />
+        <Kpi label="APIs discovered" value={s.apis} sub={d.source === "live" && !s.cmdb_loaded ? "catalogue not loaded: shadow status unknown" : `${s.shadow_apis} not in API catalogue`} Icon={CodeBracketSquareIcon} tone="cyan" />
         <Kpi label="Third parties" value={s.third_parties} sub="Script, DNS, mail, hosting, SaaS" Icon={LinkIcon} tone="cyan" />
         <Kpi label="New since last scan" value={s.new_findings} sub={`${s.changes} changes · ${d.changes.unchanged_assets} assets unchanged`} Icon={ArrowRightIcon} tone="orange" />
       </div>
+
+      <Card className="mb-6" title="How sure are we?" hint="Evidence quality, de-duplication and AI review: the bank's core success measures">
+        <div className="grid grid-cols-2 gap-4 text-sm lg:grid-cols-5">
+          <div><p className="text-2xl font-bold text-cyan-300">{s.findings_observed ?? "–"}</p><p className="text-xs text-slate-500">findings observed directly (response or DNS record)</p></div>
+          <div><p className="text-2xl font-bold text-amber-300">{s.findings_inferred ?? "–"}</p><p className="text-xs text-slate-500">inferred from evidence (e.g. version in an affected range)</p></div>
+          <div><p className="text-2xl font-bold text-white">{s.duplicates_removed ?? 0}</p><p className="text-xs text-slate-500">duplicate reports merged across engines</p></div>
+          <div><p className="text-2xl font-bold text-violet-300">{d.ai_analyst?.tasks ?? 0}</p><p className="text-xs text-slate-500">questions reviewed by the AI analyst · {d.ai_analyst?.by_llm ? `${d.ai_analyst.by_llm} by the local LLM` : "rule engine (LLM offline)"}</p></div>
+          <div><p className="text-2xl font-bold text-red-300">{d.threat_intel?.leads?.length ?? 0}</p><p className="text-xs text-slate-500">threat-intel leads · <Link to="/threat-intel" className="text-emerald-400 hover:underline">review</Link></p></div>
+        </div>
+      </Card>
 
       <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card title="Risk by priority" hint="Explainable 0–100 score bands">

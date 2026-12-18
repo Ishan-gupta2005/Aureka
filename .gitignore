@@ -38,3 +38,5 @@ Thumbs.db
 
 # confidential material from the bank (never commit)
 docs/private/
+data/workflow.json
+data/audit.log

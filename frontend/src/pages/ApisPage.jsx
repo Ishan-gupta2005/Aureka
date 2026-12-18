@@ -17,7 +17,7 @@ export default function ApisPage() {
                 <Td className="text-xs">{a.documentation}</Td>
                 <Td>{a.auth === "none" ? <Tag tone="red">none</Tag> : <span className="text-xs">{a.auth}</span>}</Td>
                 <Td className="text-xs">{a.environment}</Td>
-                <Td>{a.documented_in_catalogue ? <Tag tone="emerald">documented</Tag> : <Tag tone="amber">shadow API</Tag>}</Td>
+                <Td>{a.documented_in_catalogue === null || a.documented_in_catalogue === undefined ? <span title="Load the bank's API catalogue to tell documented from shadow APIs"><Tag>catalogue not loaded</Tag></span> : a.documented_in_catalogue ? <Tag tone="emerald">documented</Tag> : <Tag tone="amber">shadow API</Tag>}</Td>
                 <Td><div className="space-y-0.5 font-mono text-[11px] text-slate-300">{a.sensitive_endpoints.map((e) => <p key={e}>{e}</p>)}</div></Td>
                 <Td><ul className="space-y-0.5 text-xs text-slate-400">{a.issues.map((x) => <li key={x}>• {x}</li>)}</ul></Td>
               </tr>

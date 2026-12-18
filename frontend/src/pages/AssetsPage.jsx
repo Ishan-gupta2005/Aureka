@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useResult } from "../api/siq";
+import { AiPanel } from "../components/Insight";
 import { Page, Card, Loading, Tag, Bar, Th, Td } from "../components/ui";
 
 const LABEL_TONE = { owned: "emerald", likely_owned: "cyan", lookalike: "red", unrelated: "slate" };
@@ -66,6 +67,8 @@ export default function AssetsPage() {
                 <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Technologies (evidence)</p>
                 {a.technologies.map((t) => <p key={t.product} className="text-xs text-slate-400"><span className="text-slate-200">{t.product} {t.version}</span> · {Math.round(t.confidence * 100)}% · {t.evidence[0]}</p>)}
               </div>
+              {a.ai?.attribution && <AiPanel ai={a.ai.attribution} title="AI analyst: is this ours?" />}
+              {a.ai?.provenance && <AiPanel ai={a.ai.provenance} title="AI analyst: where did this new asset come from?" />}
               <p className="text-xs text-slate-500">Business criticality: <span className="capitalize text-slate-300">{a.criticality}</span> — {a.criticality_reason}</p>
             </div>
           ) : <p className="text-sm text-slate-500">Attribution uses 9 correlation signals (certificate org & SANs, analytics IDs, favicon hash, ASN, WHOIS, cloud inventory…) in a logistic model.</p>}
