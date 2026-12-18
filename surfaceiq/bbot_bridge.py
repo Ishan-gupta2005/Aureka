@@ -7,6 +7,7 @@ Bridge between the SurfaceIQ engine (our BBOT fork) and the SurfaceIQ intelligen
 """
 import json
 import re
+from urllib.parse import urlparse
 from collections import defaultdict
 
 SCRIPT_RX = re.compile(r"<script[^>]+src=[\"']([^\"']+)", re.I)
@@ -57,8 +58,40 @@ def _response_rank(data: dict) -> tuple:
     status = data.get("status_code") or 0
     return (not 300 <= status < 400, data.get("path") in ("/", ""), status == 200)
 
+
+def _api_from_finding(module, data):
+    """API documentation / schema reported by an engine module, as an API-inventory path entry."""
+    if not isinstance(data, dict):
+        return None
+    if module == "graphql_introspection":
+        path = urlparse(data.get("url") or "").path or "/graphql"
+        return {"path": path, "doc": "graphql-introspection", "status": 200, "endpoints": [],
+                "evidence": f"GraphQL introspection query answered at {data.get('url')}"}
+    return None
+
+
+def _api_hint(data):
+    """API evidence in one HTTP response: an API document (OpenAPI/WSDL), or a JSON endpoint that demands
+    authentication (401), which is an API even without documentation."""
+    from surfaceiq.engines.apis import parse_doc
+    if data.get("status_code") == 200 and data.get("body"):
+        path = data.get("path") or "/"
+        if data.get("url", "").endswith("?wsdl"):
+            path = "/?wsdl"
+        doc = parse_doc(path, data["body"])
+        if doc:
+            return {**doc, "evidence": f"{doc['doc']} document fetched from {data.get('url')}"}
+    ctype = (data.get("content_type") or "").lower()
+    if data.get("status_code") == 401 and "json" in ctype:
+        path = data.get("path") or "/"
+        return {"path": path, "status": 401, "content_type": ctype, "doc": None, "api_hint": True,
+                "evidence": f"{data.get('url')} answers 401 with a JSON body (an authenticated API)"}
+    return None
+
+
 def ndjson_to_scan(path, scan_id=None):
-    hosts = defaultdict(lambda: {"sources": set(), "dns": {}, "ip_info": [], "ports": set(), "tls": None, "http": None})
+    hosts = defaultdict(lambda: {"sources": set(), "dns": {}, "ip_info": [], "ports": set(), "tls": None, "http": None,
+                                 "_paths": {}})
     engine_findings, technologies = [], []
     taken_at = None
     for line in open(path, encoding="utf-8"):
@@ -91,16 +124,26 @@ def ndjson_to_scan(path, scan_id=None):
             if h["http"] is None or rank > h["_http_rank"]:
                 h["http"], h["_http_rank"] = o["http"], rank
             h["tls"] = o["tls"] or h["tls"]
+            api = _api_hint(data)
+            if api:
+                h["_paths"].setdefault(api["path"], api)
         elif t == "TECHNOLOGY":
             technologies.append({"host": host, **data})
         elif t in ("FINDING", "VULNERABILITY"):
             engine_findings.append({"host": host, "module": e.get("module"), **data})
+            api = _api_from_finding(e.get("module"), data)
+            if api:
+                h["_paths"][api["path"]] = {**h["_paths"].get(api["path"], {}), **api}
     if isinstance(taken_at, (int, float)):  # BBOT 3 timestamps are epoch seconds
         from datetime import datetime, timezone
         taken_at = datetime.fromtimestamp(taken_at, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     obs = []
     for host, h in hosts.items():
         h.pop("_http_rank", None)
+        paths = list(h.pop("_paths").values())
+        if paths:
+            h["http"] = {**(h["http"] or {"status": None, "title": "", "headers": {}, "cookies": [], "scripts": [],
+                                           "body_markers": [], "tracking_ids": [], "favicon": None}), "paths": paths}
         obs.append({**h, "host": host, "sources": sorted(h["sources"]), "ports": sorted(h["ports"])})
     return {"scan_id": scan_id or "bbot-scan", "taken_at": taken_at, "observations": obs,
             "engine_findings": engine_findings, "engine_technologies": technologies}

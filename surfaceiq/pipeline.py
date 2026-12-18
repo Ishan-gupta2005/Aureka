@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 from surfaceiq.intel import threat
+from surfaceiq.engines import engine_findings as engine_fx
 from surfaceiq.engines import apis, attribution, environment, exposures, graph, monitor, risk, techdetect, thirdparty, vulns
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -107,16 +108,22 @@ def analyse(scan, ctx, intel):
                          "confidence": 0.9, "breakdown": {"vendor risk": tp["risk"], "dependent assets": len(tp["dependent_assets"]),
                                                           "impact": top["impact"]}})
 
+    merged = engine_fx.merge(findings, scan.get("engine_findings"), obs_by, attr, env_by, crit_by)
+
     # de-duplicate (same id) keep highest score
     best = {}
     for f in findings:
         if f["id"] not in best or f["score"] > best[f["id"]]["score"]:
             best[f["id"]] = f
+    dedup = {"engine_findings_added": merged["added"],
+             "duplicates_removed": merged["duplicates_removed"] + len(findings) - len(best)}
     findings = sorted(best.values(), key=lambda f: -f["score"])
+    for f in findings:
+        f["validation_state"] = engine_fx.validation_state(f)
     for a in assets:
         a["risk_max"] = max([f["score"] for f in findings if f["host"] == a["host"]] or [0])
         a["finding_count"] = sum(1 for f in findings if f["host"] == a["host"])
-    return {"assets": assets, "findings": findings, "apis": api_inv, "third_parties": tps}
+    return {"assets": assets, "findings": findings, "apis": api_inv, "third_parties": tps, "dedup": dedup}
 
 
 def attack_paths(result, g):
@@ -180,8 +187,11 @@ def build(curr, prev, ctx):
         "shadow_assets": sum(1 for a in owned if a["attribution"]["shadow"]),
         "lookalikes": sum(1 for a in r["assets"] if a["attribution"]["label"] == "lookalike"),
         "non_prod_exposed": sum(1 for a in owned if a["environment"]["non_prod_exposed"]),
-        "apis": len(r["apis"]), "shadow_apis": sum(1 for x in r["apis"] if not x["documented_in_catalogue"]),
+        "apis": len(r["apis"]), "shadow_apis": sum(1 for x in r["apis"] if x["documented_in_catalogue"] is False),
         "third_parties": len(r["third_parties"]),
+        "engine_findings_added": r["dedup"]["engine_findings_added"], "duplicates_removed": r["dedup"]["duplicates_removed"],
+        "findings_observed": sum(1 for f in r["findings"] if f["validation_state"] == "observed"),
+        "findings_inferred": sum(1 for f in r["findings"] if f["validation_state"] == "inferred"),
         "cve_candidates": len(cves_all), "cve_suppressed": sum(1 for v in cves_all if v["suppressed"]),
         "cve_kev_applicable": sum(1 for v in cves_all if v["kev"] and v["verdict"] in ("applies", "likely")),
         "findings": len(r["findings"]), "p1": sum(1 for f in r["findings"] if f["priority"] == "P1"),

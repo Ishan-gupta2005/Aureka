@@ -44,6 +44,7 @@ modules:
   - gowitness         # screenshots -> ai/logo_match
   - retirejs          # vulnerable JS libraries (supply chain)
   - graphql_introspection
+  - siq_api_docs        # OpenAPI/Swagger/WSDL documentation (a few polite GETs per host)
   - siq_fingerprint
   - siq_cve_intel
   - siq_env_classifier
