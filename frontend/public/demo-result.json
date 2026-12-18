@@ -7266,13 +7266,14 @@
         "status": "lead",
         "verdict": "suspicious",
         "ai": {
-          "label": "suspicious",
-          "score": 0.57,
+          "label": "impersonation",
+          "score": 0.91,
           "reasons": [
             "Domain name stuffs the brand 'nimbussfb' with other words",
-            "Domain is registered",
-            "Has MX records, so it can send or receive email (spear-phishing risk)",
-            "No live page seen yet; watch for one"
+            "Favicon matches the org's, on a domain the org does not own",
+            "Page title 'Nimbus SFB - Update your KYC to avoid account block' contains only the common word 'nimbus', not the org's distinctive name",
+            "Title uses urgency / credential-lure words: update, block, avoid, kyc, account",
+            "No organisation named in the certificate, so the operator is unidentified"
           ],
           "fallback": false
         }
@@ -7344,17 +7345,7 @@
           "likely a defensive registration"
         ],
         "status": "lead",
-        "verdict": "probably_owned",
-        "ai": {
-          "label": "suspicious",
-          "score": 0.51,
-          "reasons": [
-            "Embeds the owned domain 'nimbussfb.example' but is registered under someone else's domain",
-            "Domain is registered",
-            "No live page seen yet; watch for one"
-          ],
-          "fallback": false
-        }
+        "verdict": "probably_owned"
       }
     ],
     "summary": {
@@ -7526,7 +7517,7 @@
     }
   ],
   "ai_analyst": {
-    "generated_at": "2026-12-18T16:06:20+00:00",
+    "generated_at": "2026-12-18T16:06:49+00:00",
     "model": null,
     "llm_available": false,
     "tasks": 25,

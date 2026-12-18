@@ -81,14 +81,20 @@ def build_tasks(result):
 
 
 def lookalike_candidates(result):
+    """Look-alike leads that are still open questions, with whatever the scan itself saw of the domain.
+    Leads already settled by stronger evidence (shared nameservers, bank-only registry, parked) are left alone."""
     ti = result.get("threat_intel") or {}
+    assets = {a["host"]: a for a in result["assets"]}
     out = []
     for lead in ti.get("leads", []):
-        if lead["type"] != "lookalike_domain":
+        if lead["type"] != "lookalike_domain" or lead.get("verdict") not in (None, "suspicious"):
             continue
         ev = " ".join(lead.get("evidence") or [])
+        a = assets.get(lead["indicator"]) or {}
+        feats = (a.get("attribution") or {}).get("features") or {}
         out.append({"domain": lead["indicator"], "source": "dnstwist", "first_seen": lead.get("first_seen"),
-                    "page_title": None, "cert_org": None, "favicon_matches_org": False, "registered": True,
+                    "page_title": a.get("title"), "cert_org": (a.get("tls") or {}).get("subject_o"),
+                    "favicon_matches_org": bool(feats.get("f_favicon")), "registered": True,
                     "mx": "mail servers" in ev, "_lead": lead["id"]})
     return out
 
@@ -118,7 +124,9 @@ def enrich(result, cache_path, use_llm=True):
             if x:
                 a.setdefault("ai", {})["attribution" if kind == "attr" else "provenance"] = {
                     k: x.get(k) for k in ("verdict", "confidence", "summary", "reasons", "uncertain", "model", "fallback")}
-    # look-alike classifier on threat-intel leads
+    # look-alike classifier on threat-intel leads (clear labels from earlier runs first)
+    for lead in (result.get("threat_intel") or {}).get("leads", []):
+        lead.pop("ai", None)
     cands = lookalike_candidates(result)
     if cands:
         org = _org(result)
