@@ -33,6 +33,7 @@ def asset_evidence(a):
     if tls.get("issuer"):
         ev.append(f"certificate issuer={tls['issuer']!r}")
     for rr, vals in (a.get("dns") or {}).items():
+        vals = [vals] if isinstance(vals, str) else vals  # CNAME is stored as a single string
         ev.append(f"DNS {rr} = {', '.join(map(str, vals))}")
     return ev
 

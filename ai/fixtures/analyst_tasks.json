@@ -56,7 +56,7 @@
     "evidence": [
       "subdomain of seed domain",
       "discovered via dns",
-      "DNS CNAME = o, u, t, l, o, o, k, ., o, f, f, i, c, e, 3, 6, 5, ., c, o, m"
+      "DNS CNAME = outlook.office365.com"
     ],
     "baseline": {
       "label": "likely_owned",
