@@ -151,6 +151,10 @@ def enrich(result, cache_path, use_llm=True):
 
 
 def main():
+    import os
+    # batch runs on a CPU-only laptop: a long prompt can take minutes; a timeout would switch the whole batch
+    # to rules (the analyst treats it as "Ollama went away"). Interactive callers keep the service default.
+    os.environ.setdefault("SIQ_LLM_TIMEOUT", "600")
     ap = argparse.ArgumentParser(description="Attach local AI analyst answers to an analysis result")
     ap.add_argument("target", help="'demo' or a live domain")
     ap.add_argument("--rules-only", action="store_true")
