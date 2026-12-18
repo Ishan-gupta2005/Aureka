@@ -1,6 +1,6 @@
 # Prototype Phase submission (copy into the form)
 
-Items marked **[UPDATE]** depend on work still in progress. Fill them in or delete them before submitting. Don't submit a claim we can't show.
+Every claim below is backed by the code or `docs/EVALUATION.md`. Don't add a claim we can't show.
 
 ## Title
 
@@ -8,63 +8,49 @@ SurfaceIQ: AI-Assisted External Attack Surface & Supply-Chain Intelligence for A
 
 ## Description
 
-**SurfaceIQ shows AU Bank its internet-facing estate the way an attacker sees it.** From one seed domain it discovers and attributes assets, classifies environments, fingerprints software versions, maps CVEs with an applicability model that removes false positives, maps third-party dependencies, and ranks everything with an explainable 0–100 risk score. Every finding carries its evidence and a confidence score.
+**SurfaceIQ shows AU Bank its internet-facing estate the way an attacker sees it, and says how sure it is.** From one seed domain it discovers and attributes assets, classifies environments, inventories APIs, fingerprints software versions, judges which CVEs really apply, maps vendors and software dependencies, watches for threats aimed at the bank, and ranks everything with an explainable 0–100 risk score. Every finding carries its evidence, a confidence score and a validation state: *observed*, *inferred* or *contradicted*.
 
-**How we built it responsibly: prove it on our own domain first.** Before touching AU Bank, we built a fictional bank ("Perimeter Bank") on a domain we own, `ishan-gupta.dev`, and planted what a real bank's surface hides:
-- a hidden HR portal linked from nowhere, which only certificate logs reveal
-- a mobile API referenced only inside a JavaScript file
-- an internal API endpoint that appears in the docs but not in the public spec (a shadow API)
-- a GraphQL endpoint with introspection open
-- a UAT site and a dev site exposing old Tomcat 9.0.30 and Apache 2.4.49
-- third-party scripts, hosting and mail providers
+**Proved on our own domain first.** Before touching AU Bank we built a fictional bank, "Perimeter Bank", on a domain we own (`ishan-gupta.dev`), with 9 assets and planted problems. The hidden ones: an HR portal linked from nowhere, a mobile API mentioned only inside a JavaScript file, and an internal endpoint listed in API docs. There's also open GraphQL introspection, plus UAT and dev servers exposing old Tomcat and Apache versions. We know the answer key, so we measured ourselves the way the bank will measure us (`python -m ai.eval`):
 
-We know every asset, so we can measure ourselves the way the bank will measure us. Running SurfaceIQ against it found and fixed real problems a synthetic demo never shows:
-- our engine modules weren't reading page bodies in live scans
-- `.dev` domains were mislabelled as development environments
-- a generic JSON "version" field was credited to Grafana
-- 87 of AU Bank's own CDN and mail targets were being flagged as phishing look-alikes; that's now 0
+| Measure | Result |
+|---|---|
+| Discovery from the bare domain | **8 of 9** assets (89% recall), **100% precision**, both hidden assets found |
+| Attribution | 100% correct; every attributed asset has evidence |
+| Environment classification | **100%**, against 25% for a hostname-keyword rule (fooled by the `.dev` TLD) |
+| CVE false positives | 6 version-matched CVEs → 4 kept, **2 suppressed with written reasons** (Ghostcat: AJP port not exposed; Log4Shell: no Log4j evidence) |
+| Duplicates | 11 duplicate reports merged into single findings |
+| Evidence | 100% of findings carry reproducible evidence |
 
-Results on the test estate:
-- **Environments:** UAT and Development correctly flagged (97% and 75% confidence)
-- **Versions:** Tomcat 9.0.30, Apache 2.4.49, PHP 7.4.3 and jQuery 1.12.4 detected
-- **CVEs:** 6 candidates, 4 kept as real, 2 suppressed with written reasons. Ghostcat was suppressed because the AJP port it needs isn't exposed, and Log4Shell because there's no Log4j evidence at all
-- **Also found:** the hidden mobile API, the open GraphQL schema, and both third-party script vendors
+The one miss is a mail-only name with no website and no certificate; passive sources hadn't indexed it. Running the product on a real estate also found and fixed real bugs a synthetic demo never shows. For example, 87 of AU Bank's own CDN and mail targets were being flagged as phishing look-alikes; that's now 0.
 
-**[UPDATE]** Discovery coverage against our answer key: __ of 9 assets found (__% recall), __% precision.
-
-**Then AU Bank, passively.** With only `aubank.in` as input, and **without sending a single request to the bank's servers** (certificate logs, passive DNS, app stores and normal DNS lookups only), SurfaceIQ found in 42 seconds:
-- **141** `aubank.in` subdomains
-- **6** Android apps on Google Play, including two inherited from the Fincare merger, the kind of asset an inventory often forgets
-- AU Bank's email, collaboration and cloud/DNS providers, and its Azure AD tenant
+**Then AU Bank, passively.** From `aubank.in` alone, **without a single web request to the bank's servers** (certificate logs, passive DNS, app stores, normal DNS lookups), SurfaceIQ found in under a minute:
+- **141** subdomains
+- **6** Android apps, including two inherited from the Fincare merger
+- the bank's mail, collaboration and cloud/DNS providers, and its Azure AD tenant
 
 Active checks on AU Bank wait for written authorisation of the scope.
 
-**Where the AI is, and what it isn't:**
-- **Attribution model:** logistic model over 9 signals (certificate organisation and shared SANs, analytics IDs, favicon, ASN, WHOIS, DNS-record relationships), with the evidence for each decision.
-- **Environment classifier:** Naive Bayes over hostname, title and server headers, with hostname-position features; Prod/UAT/QA/Dev/Test/Sandbox.
-- **CVE applicability:** P(applies) from version range, detection confidence, preconditions and distro backports. It suppresses CVEs that can't apply here and writes the reason.
-- **[UPDATE]** **Local LLM analyst** (runs on our machine; no bank data goes to a third-party AI): explains each verdict with cited evidence and says what it can't confirm.
-- **Threat intelligence** (built; the console's Threat Intelligence page): who is targeting the bank right now. Sources:
-  registered look-alike domains (domain permutations, DNS lookups only), active phishing URLs carrying the brand
-  (OpenPhish, PhishTank, Phishing.Database), and ransomware leak-site claims (ransomware.live public metadata).
-  Lawful public sources only, and every match is a lead until an analyst corroborates it. On `aubank.in` it
-  separated real signals from noise:
-  - parked domains held by a domain marketplace are down-ranked
-  - `au.bank.in` sits in RBI's bank-only `.bank.in` registry, so it's an ownership question, not an attack
-  - an Itaú phishing kit no longer matches "aubank"
+**Built against the bank's roadmap (phases 0–6):**
+- **Scope & safety:** authorised-scope allow-list; a passive-only profile for real targets and a separate lab profile for estates we own; every refusal is audited.
+- **APIs:** OpenAPI / WSDL / GraphQL discovery, authenticated JSON APIs, internal endpoints exposed in public documentation.
+- **Vulnerabilities:** version fingerprinting with evidence; CVE applicability (version range, preconditions, distro backports); CVSS + EPSS + CISA KEV.
+- **Supply chain and vendors:** vendors from DNS records and page scripts, with attack paths. Each vendor's CISA KEV record is shown *for the products the bank actually uses*. Front-end libraries are checked against OSV.dev advisories (including malicious packages), how outdated they are, and their licence.
+- **Threat intelligence:** look-alike domains (DNS lookups only), active phishing URLs carrying the brand, and ransomware leak-site claims. Lawful public sources only, and every match is a lead until an analyst corroborates it. It separates signal from noise: parked domains are down-ranked, and `au.bank.in` sits in RBI's bank-only `.bank.in` registry, so it's an ownership question, not an attack.
+- **Operations:** duplicate merging, validation states, an analyst workflow (status, owner, note), an audit trail, and exports to CSV, SIEM (CEF) and Jira / ServiceNow tickets.
+- **Continuous monitoring:** scheduled re-scans with threat-intel refresh and AI review; first/last-seen history; "new in the last 48 hours".
 
-**Safe by design (the bank's guardrails):**
-- passive-first, with a separate passive-only scan profile for the real target
-- active checks only on targets we own, and rate-limited
-- an authorised-scope allow-list: anything outside it is refused
-- no brute force, DoS, credential attacks or purchased breach data
+**Where the AI is, and where it isn't:**
+- **Models:** an attribution model (9 signals), an environment classifier with hostname-position features, and a CVE applicability model.
+- **Local LLM analyst:** runs on our own machine (Ollama), so no bank data goes to a third-party AI. It answers whether each CVE applies, whether an asset is ours, and where each new asset came from. It cites the evidence it used, says what it can't confirm, and is cross-checked against a rule engine that answers whenever the model is offline.
+- **Look-alike classifier:** labels look-alike domains as impersonation, suspicious, benign or owned, with reasons.
 
 **Honest limitations:**
-- Without the bank's asset inventory (CMDB), shadow-asset status is "unknown" rather than guessed.
-- Passive data can't confirm environments or CVEs; those need authorised active checks.
-- Newly issued certificates take hours to appear in public logs, so brand-new assets are found on the next scheduled scan.
+- Without the bank's CMDB and API catalogue, shadow status shows as *unknown* rather than guessed.
+- Passive data can't confirm environments or CVEs on AU Bank; that needs authorised active checks.
+- Brand-new assets appear once public certificate logs index them, usually within hours.
+- Access control is prototype-grade (role headers plus an audit trail); production would add SSO and RBAC.
 
-Built on BBOT (open-source recon engine, AGPL-3.0), extended with four SurfaceIQ modules and an analysis platform.
+Built on BBOT (open-source recon engine, AGPL-3.0), extended with five SurfaceIQ engine modules and an analysis platform.
 
 ## Theme
 
@@ -72,7 +58,7 @@ Pick the cybersecurity / attack-surface theme in the dropdown.
 
 ## Video URL
 
-Upload `video/SurfaceIQ_demo_final.mp4` as an unlisted YouTube video or a Google Drive link set to "anyone with the link". **[UPDATE]** Re-record if time allows, to show the live test-estate scan.
+Upload `video/SurfaceIQ_demo_final.mp4` as an unlisted YouTube video or a Google Drive link set to "anyone with the link".
 
 ## Demo Link
 
