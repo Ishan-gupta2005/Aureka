@@ -4,7 +4,7 @@ FastAPI service.
     uvicorn surfaceiq.server:app --port 8090     ->  http://localhost:8090
 
 Endpoints
-  GET  /                    dashboard
+  GET  /                    service info (the console is the React app in frontend/)
   GET  /api/result          full analysis (assets, findings, graph, changes)
   GET  /api/findings        prioritised findings (?priority=P1)
   POST /api/scan            re-run the analysis for the active source (demo or latest live scan)
@@ -44,7 +44,9 @@ def _result():
 
 @app.get("/")
 def index():
-    return FileResponse(ROOT / "web" / "index.html")
+    """The console is the React app (frontend/, port 3100 in development); the V1 dashboard is retired."""
+    return {"service": "SurfaceIQ API", "console": "http://localhost:3100", "api_docs": "/docs",
+            "endpoints": ["/api/result", "/api/findings", "/api/workflow", "/api/audit", "/api/export/findings.csv"]}
 
 
 @app.get("/api/result")

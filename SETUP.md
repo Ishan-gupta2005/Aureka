@@ -135,7 +135,7 @@ This needs Google Chrome installed. `video_work/` and draft videos are git-ignor
 | `deck/` | Final deck (`SurfaceIQ_Aureka_UC4.pptx/.pdf`), its build script, screenshots; old versions in `deck/archive/` |
 | `video/` | Final demo video |
 | `docs/` | Live-demo guide and video script |
-| `web/` | Legacy V1 dashboard (served by the API at `/`), superseded by `frontend/` |
+| `web/` | Retired V1 dashboard (kept for reference; the API root now points to the console) |
 
 ## 10. Common problems
 

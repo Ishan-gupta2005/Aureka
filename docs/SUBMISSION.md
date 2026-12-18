@@ -77,6 +77,9 @@ https://surfaceiq-demo.vercel.app (the console on the fictional bank; click **Op
 2. `python -m uvicorn --app-dir . surfaceiq.server:app --port 8090` (API)
 3. In a second terminal: `npm --prefix frontend install && npm --prefix frontend run dev`
 4. Open http://localhost:3100 → **Open Console** → **Enter demo console**.
+5. Optional, local AI analyst: install Ollama, run `ollama pull qwen3.5:2b`, then `python -m surfaceiq.ai_enrich demo`. Without it the rule engine answers.
+6. Tests: `python -m pytest tests ai/tests` (platform and AI). Engine module tests run in Linux/WSL: `cd engine && python -m pytest bbot/test/test_step_2/module_tests/test_module_siq_*.py`.
+7. Score against the test estate's answer key: `python -m ai.eval data/test_estate/ground_truth.json data/live/ishan-gupta.dev/result.json --md` (after a scan of it).
 
 **Run the scan engine** (Linux or WSL, Python 3.12):
 1. `python3 -m venv ~/siq-venv && ~/siq-venv/bin/pip install -e engine -e .`
