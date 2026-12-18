@@ -31,11 +31,11 @@
       },
       "environment": {
         "environment": "Production",
-        "confidence": 0.81,
+        "confidence": 0.77,
         "drivers": [
           "loans",
-          "savings",
-          "bank"
+          "bank",
+          "savings"
         ],
         "non_prod_exposed": false
       },
@@ -160,7 +160,9 @@
       },
       "title": "Nimbus Small Finance Bank | Savings, FD, Loans",
       "risk_max": 62,
-      "finding_count": 4
+      "finding_count": 4,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00"
     },
     {
       "host": "www.nimbussfb.example",
@@ -193,11 +195,11 @@
       },
       "environment": {
         "environment": "Production",
-        "confidence": 0.85,
+        "confidence": 0.82,
         "drivers": [
           "loans",
-          "savings",
-          "www"
+          "bank",
+          "savings"
         ],
         "non_prod_exposed": false
       },
@@ -302,7 +304,9 @@
       },
       "title": "Nimbus Small Finance Bank | Savings, FD, Loans",
       "risk_max": 61,
-      "finding_count": 2
+      "finding_count": 2,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00"
     },
     {
       "host": "netbanking.nimbussfb.example",
@@ -337,8 +341,8 @@
         "confidence": 0.96,
         "drivers": [
           "login",
-          "internet",
-          "banking"
+          "banking",
+          "internet"
         ],
         "non_prod_exposed": false
       },
@@ -450,7 +454,9 @@
       },
       "title": "Nimbus SFB Internet Banking - Login",
       "risk_max": 89,
-      "finding_count": 4
+      "finding_count": 4,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00"
     },
     {
       "host": "api.nimbussfb.example",
@@ -481,10 +487,10 @@
       },
       "environment": {
         "environment": "Production",
-        "confidence": 0.75,
+        "confidence": 0.71,
         "drivers": [
-          "bearer",
           "kong",
+          "bearer",
           "api"
         ],
         "non_prod_exposed": false
@@ -536,7 +542,9 @@
       },
       "title": "",
       "risk_max": 63,
-      "finding_count": 1
+      "finding_count": 1,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00"
     },
     {
       "host": "api-uat.nimbussfb.example",
@@ -567,11 +575,11 @@
       },
       "environment": {
         "environment": "UAT",
-        "confidence": 0.87,
+        "confidence": 0.95,
         "drivers": [
+          "host_uat",
           "uat",
-          "swagger",
-          "letsencrypt"
+          "swagger"
         ],
         "non_prod_exposed": true
       },
@@ -685,7 +693,9 @@
       },
       "title": "Swagger UI",
       "risk_max": 86,
-      "finding_count": 7
+      "finding_count": 7,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00"
     },
     {
       "host": "uat-netbanking.nimbussfb.example",
@@ -717,10 +727,10 @@
       },
       "environment": {
         "environment": "UAT",
-        "confidence": 0.9,
+        "confidence": 0.97,
         "drivers": [
+          "host_uat",
           "uat",
-          "internalca",
           "tomcat"
         ],
         "non_prod_exposed": true
@@ -824,7 +834,9 @@
       },
       "title": "UAT - Nimbus Internet Banking",
       "risk_max": 94,
-      "finding_count": 3
+      "finding_count": 3,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00"
     },
     {
       "host": "loans.nimbussfb.example",
@@ -858,7 +870,7 @@
       },
       "environment": {
         "environment": "Production",
-        "confidence": 0.89,
+        "confidence": 0.88,
         "drivers": [
           "loans",
           "online",
@@ -948,7 +960,9 @@
       },
       "title": "Nimbus Loans - Apply Online",
       "risk_max": 0,
-      "finding_count": 0
+      "finding_count": 0,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00"
     },
     {
       "host": "dev-loans.nimbussfb.example",
@@ -981,11 +995,11 @@
       },
       "environment": {
         "environment": "Development",
-        "confidence": 0.95,
+        "confidence": 0.99,
         "drivers": [
-          "dev",
           "debug",
-          "true"
+          "host_dev",
+          "dev"
         ],
         "non_prod_exposed": true
       },
@@ -1082,7 +1096,25 @@
       },
       "title": "Loans - DEV build #482",
       "risk_max": 85,
-      "finding_count": 3
+      "finding_count": 3,
+      "first_seen": "2026-12-09T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00",
+      "ai": {
+        "provenance": {
+          "verdict": "explained",
+          "confidence": 0.9,
+          "summary": "dev-loans.nimbussfb.example was found via ct_log (first seen in this scan); hosted at 13.200.11.77 with a certificate from DigiCert Global G2 TLS RSA SHA256 2020 CA1; exposed because it is a Development environment that serves 'Loans - DEV build #482' publicly.",
+          "reasons": [
+            "Discovered via ct_log",
+            "Hosted at 13.200.11.77",
+            "Environment classified as Development (confidence 0.99)",
+            "A non-production build is reachable from the internet"
+          ],
+          "uncertain": [],
+          "model": "rules",
+          "fallback": true
+        }
+      }
     },
     {
       "host": "kyc.nimbussfb.example",
@@ -1112,7 +1144,7 @@
       },
       "environment": {
         "environment": "Production",
-        "confidence": 0.89,
+        "confidence": 0.88,
         "drivers": [
           "kyc",
           "cloudflare",
@@ -1164,7 +1196,9 @@
       },
       "title": "Video KYC - Nimbus SFB",
       "risk_max": 65,
-      "finding_count": 2
+      "finding_count": 2,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00"
     },
     {
       "host": "vpn.nimbussfb.example",
@@ -1197,8 +1231,8 @@
         "confidence": 0.96,
         "drivers": [
           "login",
-          "vpn",
-          "remote"
+          "remote",
+          "vpn"
         ],
         "non_prod_exposed": false
       },
@@ -1271,7 +1305,9 @@
       },
       "title": "Please Login",
       "risk_max": 68,
-      "finding_count": 2
+      "finding_count": 2,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00"
     },
     {
       "host": "mail.nimbussfb.example",
@@ -1300,7 +1336,7 @@
       },
       "environment": {
         "environment": "Production",
-        "confidence": 0.63,
+        "confidence": 0.54,
         "drivers": [
           "mail"
         ],
@@ -1319,7 +1355,26 @@
       },
       "title": null,
       "risk_max": 0,
-      "finding_count": 0
+      "finding_count": 0,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00",
+      "ai": {
+        "attribution": {
+          "verdict": "likely_owned",
+          "confidence": 0.7,
+          "summary": "mail.nimbussfb.example is likely owned (it is under nimbussfb.example) but has no independent ownership evidence.",
+          "reasons": [
+            "mail.nimbussfb.example is inside the seed domain nimbussfb.example",
+            "Points (CNAME) to outlook.office365.com, a third-party service"
+          ],
+          "uncertain": [
+            "No certificate organisation, shared SAN or analytics ID ties it to the org",
+            "Cannot confirm the outlook.office365.com tenant behind the CNAME belongs to the org"
+          ],
+          "model": "rules",
+          "fallback": true
+        }
+      }
     },
     {
       "host": "careers.nimbussfb.example",
@@ -1348,7 +1403,7 @@
       },
       "environment": {
         "environment": "Production",
-        "confidence": 0.69,
+        "confidence": 0.62,
         "drivers": [
           "careers"
         ],
@@ -1389,7 +1444,26 @@
       },
       "title": "Careers at Nimbus SFB",
       "risk_max": 0,
-      "finding_count": 0
+      "finding_count": 0,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00",
+      "ai": {
+        "attribution": {
+          "verdict": "likely_owned",
+          "confidence": 0.7,
+          "summary": "careers.nimbussfb.example is likely owned (it is under nimbussfb.example) but has no independent ownership evidence.",
+          "reasons": [
+            "careers.nimbussfb.example is inside the seed domain nimbussfb.example",
+            "Points (CNAME) to nimbussfb.darwinbox.in, a third-party service"
+          ],
+          "uncertain": [
+            "No certificate organisation, shared SAN or analytics ID ties it to the org",
+            "Cannot confirm the nimbussfb.darwinbox.in tenant behind the CNAME belongs to the org"
+          ],
+          "model": "rules",
+          "fallback": true
+        }
+      }
     },
     {
       "host": "support.nimbussfb.example",
@@ -1418,7 +1492,7 @@
       },
       "environment": {
         "environment": "Production",
-        "confidence": 0.69,
+        "confidence": 0.62,
         "drivers": [
           "support"
         ],
@@ -1469,7 +1543,26 @@
       },
       "title": "Nimbus SFB Support",
       "risk_max": 0,
-      "finding_count": 0
+      "finding_count": 0,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00",
+      "ai": {
+        "attribution": {
+          "verdict": "likely_owned",
+          "confidence": 0.7,
+          "summary": "support.nimbussfb.example is likely owned (it is under nimbussfb.example) but has no independent ownership evidence.",
+          "reasons": [
+            "support.nimbussfb.example is inside the seed domain nimbussfb.example",
+            "Points (CNAME) to nimbussfb.freshdesk.com, a third-party service"
+          ],
+          "uncertain": [
+            "No certificate organisation, shared SAN or analytics ID ties it to the org",
+            "Cannot confirm the nimbussfb.freshdesk.com tenant behind the CNAME belongs to the org"
+          ],
+          "model": "rules",
+          "fallback": true
+        }
+      }
     },
     {
       "host": "status.nimbussfb.example",
@@ -1498,7 +1591,7 @@
       },
       "environment": {
         "environment": "Production",
-        "confidence": 0.69,
+        "confidence": 0.62,
         "drivers": [
           "status"
         ],
@@ -1541,7 +1634,26 @@
       },
       "title": "Nimbus SFB Status",
       "risk_max": 0,
-      "finding_count": 0
+      "finding_count": 0,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00",
+      "ai": {
+        "attribution": {
+          "verdict": "likely_owned",
+          "confidence": 0.7,
+          "summary": "status.nimbussfb.example is likely owned (it is under nimbussfb.example) but has no independent ownership evidence.",
+          "reasons": [
+            "status.nimbussfb.example is inside the seed domain nimbussfb.example",
+            "Points (CNAME) to nimbussfb.statuspage.io, a third-party service"
+          ],
+          "uncertain": [
+            "No certificate organisation, shared SAN or analytics ID ties it to the org",
+            "Cannot confirm the nimbussfb.statuspage.io tenant behind the CNAME belongs to the org"
+          ],
+          "model": "rules",
+          "fallback": true
+        }
+      }
     },
     {
       "host": "assets.nimbussfb.example",
@@ -1571,7 +1683,7 @@
       },
       "environment": {
         "environment": "Production",
-        "confidence": 0.63,
+        "confidence": 0.54,
         "drivers": [
           "assets"
         ],
@@ -1610,7 +1722,9 @@
       },
       "title": "",
       "risk_max": 0,
-      "finding_count": 0
+      "finding_count": 0,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00"
     },
     {
       "host": "promo-diwali.nimbussfb.example",
@@ -1640,7 +1754,7 @@
       },
       "environment": {
         "environment": "Production",
-        "confidence": 0.69,
+        "confidence": 0.62,
         "drivers": [
           "diwali",
           "promo"
@@ -1680,7 +1794,26 @@
       },
       "title": "",
       "risk_max": 73,
-      "finding_count": 1
+      "finding_count": 1,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00",
+      "ai": {
+        "attribution": {
+          "verdict": "likely_owned",
+          "confidence": 0.7,
+          "summary": "promo-diwali.nimbussfb.example is likely owned (it is under nimbussfb.example) but has no independent ownership evidence.",
+          "reasons": [
+            "promo-diwali.nimbussfb.example is inside the seed domain nimbussfb.example",
+            "Points (CNAME) to nimbus-diwali-2025.s3-website.ap-south-1.amazonaws.com, a third-party service"
+          ],
+          "uncertain": [
+            "No certificate organisation, shared SAN or analytics ID ties it to the org",
+            "Cannot confirm the nimbus-diwali-2025.s3-website.ap-south-1.amazonaws.com tenant behind the CNAME belongs to the org"
+          ],
+          "model": "rules",
+          "fallback": true
+        }
+      }
     },
     {
       "host": "grafana.nimbussfb.example",
@@ -1709,7 +1842,7 @@
       },
       "environment": {
         "environment": "Production",
-        "confidence": 0.77,
+        "confidence": 0.73,
         "drivers": [
           "login",
           "grafana",
@@ -1786,7 +1919,24 @@
       },
       "title": "Grafana",
       "risk_max": 85,
-      "finding_count": 2
+      "finding_count": 2,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00",
+      "ai": {
+        "attribution": {
+          "verdict": "likely_owned",
+          "confidence": 0.7,
+          "summary": "grafana.nimbussfb.example is likely owned (it is under nimbussfb.example) but has no independent ownership evidence.",
+          "reasons": [
+            "grafana.nimbussfb.example is inside the seed domain nimbussfb.example"
+          ],
+          "uncertain": [
+            "No certificate organisation, shared SAN or analytics ID ties it to the org"
+          ],
+          "model": "rules",
+          "fallback": true
+        }
+      }
     },
     {
       "host": "jenkins-qa.nimbussfb.example",
@@ -1817,11 +1967,11 @@
       },
       "environment": {
         "environment": "QA",
-        "confidence": 0.66,
+        "confidence": 0.81,
         "drivers": [
           "qa",
-          "jenkins",
-          "internalca"
+          "host_qa",
+          "jenkins"
         ],
         "non_prod_exposed": true
       },
@@ -1920,7 +2070,9 @@
       },
       "title": "Sign in [Jenkins]",
       "risk_max": 86,
-      "finding_count": 3
+      "finding_count": 3,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00"
     },
     {
       "host": "partner-api.nimbussfb.example",
@@ -1951,7 +2103,7 @@
       },
       "environment": {
         "environment": "Production",
-        "confidence": 0.79,
+        "confidence": 0.75,
         "drivers": [
           "iis",
           "api",
@@ -2014,7 +2166,9 @@
       },
       "title": "",
       "risk_max": 62,
-      "finding_count": 1
+      "finding_count": 1,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00"
     },
     {
       "host": "sandbox-api.nimbussfb.example",
@@ -2044,11 +2198,11 @@
       },
       "environment": {
         "environment": "Sandbox",
-        "confidence": 0.81,
+        "confidence": 0.91,
         "drivers": [
           "sandbox",
           "developer",
-          "api"
+          "host_sandbox"
         ],
         "non_prod_exposed": true
       },
@@ -2099,7 +2253,9 @@
       },
       "title": "Nimbus Developer Sandbox",
       "risk_max": 73,
-      "finding_count": 2
+      "finding_count": 2,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00"
     },
     {
       "host": "old-portal.nimbussfb.example",
@@ -2132,11 +2288,11 @@
       },
       "environment": {
         "environment": "Production",
-        "confidence": 0.81,
+        "confidence": 0.79,
         "drivers": [
           "old",
           "microfinance",
-          "iis"
+          "customer"
         ],
         "non_prod_exposed": false
       },
@@ -2259,7 +2415,9 @@
       },
       "title": "Nimbus Microfinance - Customer Portal",
       "risk_max": 62,
-      "finding_count": 6
+      "finding_count": 6,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00"
     },
     {
       "host": "sftp.nimbussfb.example",
@@ -2290,7 +2448,7 @@
       },
       "environment": {
         "environment": "Production",
-        "confidence": 0.63,
+        "confidence": 0.54,
         "drivers": [
           "sftp"
         ],
@@ -2354,7 +2512,9 @@
       },
       "title": null,
       "risk_max": 77,
-      "finding_count": 1
+      "finding_count": 1,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00"
     },
     {
       "host": "lb-mgmt.nimbussfb.example",
@@ -2384,11 +2544,11 @@
       },
       "environment": {
         "environment": "Production",
-        "confidence": 0.91,
+        "confidence": 0.9,
         "drivers": [
           "login",
-          "mgmt",
-          "tmui"
+          "lb",
+          "mgmt"
         ],
         "non_prod_exposed": false
       },
@@ -2509,7 +2669,9 @@
       },
       "title": "BIG-IP&reg;- Redirect",
       "risk_max": 75,
-      "finding_count": 5
+      "finding_count": 5,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00"
     },
     {
       "host": "nimbusmicrofin.example",
@@ -2543,7 +2705,7 @@
       },
       "environment": {
         "environment": "Production",
-        "confidence": 0.69,
+        "confidence": 0.62,
         "drivers": [
           "microfinance",
           "iis"
@@ -2605,7 +2767,9 @@
       },
       "title": "Nimbus Microfinance",
       "risk_max": 62,
-      "finding_count": 3
+      "finding_count": 3,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00"
     },
     {
       "host": "nimbussfb-kyc-update.example",
@@ -2634,7 +2798,7 @@
       },
       "environment": {
         "environment": "Production",
-        "confidence": 0.88,
+        "confidence": 0.86,
         "drivers": [
           "login",
           "kyc",
@@ -2689,7 +2853,42 @@
       },
       "title": "Nimbus SFB - Update your KYC to avoid account block",
       "risk_max": 86,
-      "finding_count": 1
+      "finding_count": 1,
+      "first_seen": "2026-12-09T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00",
+      "ai": {
+        "attribution": {
+          "verdict": "lookalike",
+          "confidence": 0.81,
+          "summary": "nimbussfb-kyc-update.example looks like an impersonation of the org: it reuses the brand outside nimbussfb.example with no ownership evidence.",
+          "reasons": [
+            "nimbussfb-kyc-update.example is outside the seed domain nimbussfb.example",
+            "Favicon hash matches the org's, on a domain outside the seed",
+            "Title uses urgency / account-action words: update, kyc, block",
+            "Certificate is from a free CA, not the org's usual issuer"
+          ],
+          "uncertain": [
+            "No certificate organisation is given, so the operator is unknown"
+          ],
+          "model": "rules",
+          "fallback": true
+        },
+        "provenance": {
+          "verdict": "explained",
+          "confidence": 0.7,
+          "summary": "nimbussfb-kyc-update.example was found via ct_log_brand_watch (first seen in this scan); hosted at 198.51.100.66 with a certificate from R11 (Let's Encrypt); exposed because it imitates the org's brand ('Nimbus SFB - Update your KYC to avoid account block') outside its domains.",
+          "reasons": [
+            "Discovered via ct_log_brand_watch",
+            "Hosted at 198.51.100.66",
+            "Attribution rules mark it as a look-alike, not an org asset"
+          ],
+          "uncertain": [
+            "The 'Production' environment label assumes an org asset; this host is likely not the org's"
+          ],
+          "model": "rules",
+          "fallback": true
+        }
+      }
     },
     {
       "host": "nimbus-travel.example",
@@ -2716,7 +2915,7 @@
       },
       "environment": {
         "environment": "Production",
-        "confidence": 0.36,
+        "confidence": 0.28,
         "drivers": [
           "letsencrypt"
         ],
@@ -2759,7 +2958,9 @@
       },
       "title": "Nimbus Travels - Holiday Packages",
       "risk_max": 0,
-      "finding_count": 0
+      "finding_count": 0,
+      "first_seen": "2026-12-08T02:00:00+00:00",
+      "last_seen": "2026-12-09T02:00:00+00:00"
     }
   ],
   "findings": [
@@ -2783,6 +2984,20 @@
         "exposure": "internet-facing / login/admin surface / UAT on internet",
         "business criticality": "critical (inherited from production twin netbanking.nimbussfb.example)",
         "applicability": "applies (0.92)"
+      },
+      "validation_state": "inferred",
+      "ai": {
+        "verdict": "applies",
+        "confidence": 0.9,
+        "summary": "CVE-2020-1938 (Apache Tomcat AJP 'Ghostcat' file read/inclusion) applies to uat-netbanking.nimbussfb.example: observed version 9.0.30 is inside the affected range; precondition met: TCP 8009 (AJP) observed open in passive internet-scan data.",
+        "reasons": [
+          "Observed version 9.0.30 is inside the affected range",
+          "Precondition met: TCP 8009 (AJP) observed open in passive internet-scan data",
+          "CVE-2020-1938 is in CISA KEV (actively exploited); CVSS 9.8"
+        ],
+        "uncertain": [],
+        "model": "rules",
+        "fallback": true
       }
     },
     {
@@ -2800,7 +3015,8 @@
         "vendor risk": 94,
         "dependent assets": 1,
         "impact": "Razorpay script runs on netbanking.nimbussfb.example (customer login page); a compromise of the vendor or its CDN lets an attacker inject code that skims credentials/OTPs or session tokens (Magecart-style)."
-      }
+      },
+      "validation_state": "inferred"
     },
     {
       "id": "api-uat.nimbussfb.example|secret_leak|Spring Boot actuator exposes environment",
@@ -2818,7 +3034,8 @@
         "exploitability (est.)": 0.85,
         "exposure": "internet-facing / UAT on internet / no authentication",
         "business criticality": "critical (inherited from production twin api.nimbussfb.example)"
-      }
+      },
+      "validation_state": "observed"
     },
     {
       "id": "jenkins-qa.nimbussfb.example|cve|CVE-2024-23897",
@@ -2839,6 +3056,21 @@
         "exposure": "internet-facing / QA on internet",
         "business criticality": "high (not in CMDB; exposes a login surface)",
         "applicability": "applies (0.9)"
+      },
+      "validation_state": "inferred",
+      "ai": {
+        "verdict": "applies",
+        "confidence": 0.8,
+        "summary": "CVE-2024-23897 (Jenkins CLI arbitrary file read) applies to jenkins-qa.nimbussfb.example: observed version 2.441 is inside the affected range.",
+        "reasons": [
+          "Observed version 2.441 is inside the affected range",
+          "CVE-2024-23897 is in CISA KEV (actively exploited); CVSS 9.8"
+        ],
+        "uncertain": [
+          "No precondition check was given; exposure of the vulnerable component is assumed"
+        ],
+        "model": "rules",
+        "fallback": true
       }
     },
     {
@@ -2859,7 +3091,8 @@
         "exploitability (est.)": 0.95,
         "exposure": "internet-facing / login/admin surface",
         "business criticality": "critical (not in CMDB; exposes a login surface)"
-      }
+      },
+      "validation_state": "observed"
     },
     {
       "id": "dev-loans.nimbussfb.example|cve|CVE-2021-41773",
@@ -2881,6 +3114,22 @@
         "exposure": "internet-facing / Development on internet",
         "business criticality": "high (inherited from production twin loans.nimbussfb.example)",
         "applicability": "applies (0.72)"
+      },
+      "validation_state": "inferred",
+      "ai": {
+        "verdict": "applies",
+        "confidence": 0.8,
+        "summary": "CVE-2021-41773 (Apache HTTP Server path traversal / RCE) applies to dev-loans.nimbussfb.example: observed version 2.4.49 is inside the affected range.",
+        "reasons": [
+          "Observed version 2.4.49 is inside the affected range",
+          "CVE-2021-41773 is in CISA KEV (actively exploited); CVSS 9.8"
+        ],
+        "uncertain": [
+          "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'",
+          "No precondition check was given; exposure of the vulnerable component is assumed"
+        ],
+        "model": "rules",
+        "fallback": true
       }
     },
     {
@@ -2903,6 +3152,22 @@
         "exposure": "internet-facing / Development on internet",
         "business criticality": "high (inherited from production twin loans.nimbussfb.example)",
         "applicability": "applies (0.72)"
+      },
+      "validation_state": "inferred",
+      "ai": {
+        "verdict": "applies",
+        "confidence": 0.8,
+        "summary": "CVE-2021-42013 (Apache HTTP Server path traversal / RCE (incomplete fix of CVE-2021-41773)) applies to dev-loans.nimbussfb.example: observed version 2.4.49 is inside the affected range.",
+        "reasons": [
+          "Observed version 2.4.49 is inside the affected range",
+          "CVE-2021-42013 is in CISA KEV (actively exploited); CVSS 9.8"
+        ],
+        "uncertain": [
+          "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'",
+          "No precondition check was given; exposure of the vulnerable component is assumed"
+        ],
+        "model": "rules",
+        "fallback": true
       }
     },
     {
@@ -2924,7 +3189,8 @@
         "exposure": "internet-facing / login/admin surface",
         "business criticality": "high (not in CMDB; exposes a login surface)",
         "applicability": "applies (0.92)"
-      }
+      },
+      "validation_state": "inferred"
     },
     {
       "id": "api-uat.nimbussfb.example|api|/v3/api-docs",
@@ -2937,6 +3203,7 @@
         "GET /v3/api-docs -> HTTP 200 (application/json)",
         "Sensitive endpoints with no authentication observed",
         "Not in the bank's API catalogue (shadow API)",
+        "Internal endpoint(s) listed in public documentation: /internal/reset-mpin",
         "sensitive endpoints: /internal/reset-mpin, /v1/customers/search, /v1/customers/{id}/pan"
       ],
       "confidence": 0.95,
@@ -2945,7 +3212,8 @@
         "environment": "UAT",
         "documented": false,
         "exposure": "internet-facing / UAT on internet / no authentication"
-      }
+      },
+      "validation_state": "observed"
     },
     {
       "id": "vendor|Hotjar",
@@ -2962,7 +3230,27 @@
         "vendor risk": 84,
         "dependent assets": 1,
         "impact": "Hotjar script runs on netbanking.nimbussfb.example (customer login page); a compromise of the vendor or its CDN lets an attacker inject code that skims credentials/OTPs or session tokens (Magecart-style)."
-      }
+      },
+      "validation_state": "inferred"
+    },
+    {
+      "id": "uat-netbanking.nimbussfb.example|nonprod_exposed|UAT environment reachable from the inter",
+      "host": "uat-netbanking.nimbussfb.example",
+      "type": "Misconfiguration",
+      "title": "UAT environment reachable from the internet",
+      "score": 78,
+      "priority": "P2",
+      "evidence": [
+        "classifier drivers: host_uat, uat, tomcat"
+      ],
+      "confidence": 0.97,
+      "breakdown": {
+        "severity": "high",
+        "exploitability (est.)": 0.5,
+        "exposure": "internet-facing / login/admin surface / UAT on internet",
+        "business criticality": "critical (inherited from production twin netbanking.nimbussfb.example)"
+      },
+      "validation_state": "observed"
     },
     {
       "id": "sftp.nimbussfb.example|cve|CVE-2024-6387",
@@ -2985,24 +3273,19 @@
         "exposure": "internet-facing",
         "business criticality": "high (CMDB: partner file exchange)",
         "applicability": "applies (0.9)"
-      }
-    },
-    {
-      "id": "uat-netbanking.nimbussfb.example|nonprod_exposed|UAT environment reachable from the inter",
-      "host": "uat-netbanking.nimbussfb.example",
-      "type": "Misconfiguration",
-      "title": "UAT environment reachable from the internet",
-      "score": 76,
-      "priority": "P2",
-      "evidence": [
-        "classifier drivers: uat, internalca, tomcat"
-      ],
-      "confidence": 0.9,
-      "breakdown": {
-        "severity": "high",
-        "exploitability (est.)": 0.5,
-        "exposure": "internet-facing / login/admin surface / UAT on internet",
-        "business criticality": "critical (inherited from production twin netbanking.nimbussfb.example)"
+      },
+      "validation_state": "inferred",
+      "ai": {
+        "verdict": "applies",
+        "confidence": 0.9,
+        "summary": "CVE-2024-6387 (OpenSSH 'regreSSHion' signal-handler race (RCE)) applies to sftp.nimbussfb.example: observed version 8.9 is inside the affected range; precondition met: Banner shows Ubuntu (glibc-based Linux).",
+        "reasons": [
+          "Observed version 8.9 is inside the affected range",
+          "Precondition met: Banner shows Ubuntu (glibc-based Linux)"
+        ],
+        "uncertain": [],
+        "model": "rules",
+        "fallback": true
       }
     },
     {
@@ -3021,7 +3304,27 @@
         "exploitability (est.)": 0.6,
         "exposure": "internet-facing / login/admin surface / QA on internet",
         "business criticality": "high (not in CMDB; exposes a login surface)"
-      }
+      },
+      "validation_state": "observed"
+    },
+    {
+      "id": "api-uat.nimbussfb.example|nonprod_exposed|UAT environment reachable from the inter",
+      "host": "api-uat.nimbussfb.example",
+      "type": "Misconfiguration",
+      "title": "UAT environment reachable from the internet",
+      "score": 75,
+      "priority": "P2",
+      "evidence": [
+        "classifier drivers: host_uat, uat, swagger"
+      ],
+      "confidence": 0.89,
+      "breakdown": {
+        "severity": "high",
+        "exploitability (est.)": 0.5,
+        "exposure": "internet-facing / UAT on internet / no authentication",
+        "business criticality": "critical (inherited from production twin api.nimbussfb.example)"
+      },
+      "validation_state": "observed"
     },
     {
       "id": "lb-mgmt.nimbussfb.example|cve|CVE-2022-1388",
@@ -3043,6 +3346,22 @@
         "exposure": "internet-facing / login/admin surface",
         "business criticality": "high (not in CMDB; exposes a login surface)",
         "applicability": "likely (0.59)"
+      },
+      "validation_state": "inferred",
+      "ai": {
+        "verdict": "possible",
+        "confidence": 0.6,
+        "summary": "CVE-2022-1388 (F5 BIG-IP iControl REST authentication bypass) may apply to lb-mgmt.nimbussfb.example: the product is present but its version is unknown.",
+        "reasons": [
+          "Product detected but version not observable",
+          "Precondition met: BIG-IP TMUI management login is internet-facing",
+          "CVE-2022-1388 is in CISA KEV (actively exploited); CVSS 9.8"
+        ],
+        "uncertain": [
+          "Version not observed, so the affected range cannot be confirmed"
+        ],
+        "model": "rules",
+        "fallback": true
       }
     },
     {
@@ -3066,24 +3385,23 @@
         "exposure": "internet-facing / UAT on internet / no authentication",
         "business criticality": "critical (inherited from production twin api.nimbussfb.example)",
         "applicability": "likely (0.43)"
-      }
-    },
-    {
-      "id": "api-uat.nimbussfb.example|nonprod_exposed|UAT environment reachable from the inter",
-      "host": "api-uat.nimbussfb.example",
-      "type": "Misconfiguration",
-      "title": "UAT environment reachable from the internet",
-      "score": 73,
-      "priority": "P2",
-      "evidence": [
-        "classifier drivers: uat, swagger, letsencrypt"
-      ],
-      "confidence": 0.82,
-      "breakdown": {
-        "severity": "high",
-        "exploitability (est.)": 0.5,
-        "exposure": "internet-facing / UAT on internet / no authentication",
-        "business criticality": "critical (inherited from production twin api.nimbussfb.example)"
+      },
+      "validation_state": "inferred",
+      "ai": {
+        "verdict": "applies",
+        "confidence": 0.8,
+        "summary": "CVE-2022-22965 (Spring4Shell data-binding RCE) applies to api-uat.nimbussfb.example: observed version 5.3.15 is inside the affected range.",
+        "reasons": [
+          "Observed version 5.3.15 is inside the affected range",
+          "CVE-2022-22965 is in CISA KEV (actively exploited); CVSS 9.8"
+        ],
+        "uncertain": [
+          "Cannot verify externally (prior 0.6): Deployed as a WAR on Apache Tomcat (not executable JAR)",
+          "Cannot verify externally (prior 0.8): Running on JDK 9+",
+          "No precondition check was given; exposure of the vulnerable component is assumed"
+        ],
+        "model": "rules",
+        "fallback": true
       }
     },
     {
@@ -3103,7 +3421,8 @@
         "exploitability (est.)": 0.9,
         "exposure": "internet-facing",
         "business criticality": "high (not in CMDB; default)"
-      }
+      },
+      "validation_state": "observed"
     },
     {
       "id": "lb-mgmt.nimbussfb.example|exposed_admin|Big-Ip management login exposed to the i",
@@ -3122,7 +3441,8 @@
         "exploitability (est.)": 0.6,
         "exposure": "internet-facing / login/admin surface",
         "business criticality": "high (not in CMDB; exposes a login surface)"
-      }
+      },
+      "validation_state": "observed"
     },
     {
       "id": "sandbox-api.nimbussfb.example|api|/openapi.json",
@@ -3142,25 +3462,27 @@
         "environment": "Sandbox",
         "documented": false,
         "exposure": "internet-facing / Sandbox on internet"
-      }
+      },
+      "validation_state": "observed"
     },
     {
       "id": "dev-loans.nimbussfb.example|nonprod_exposed|Development environment reachable from t",
       "host": "dev-loans.nimbussfb.example",
       "type": "Misconfiguration",
       "title": "Development environment reachable from the internet",
-      "score": 70,
+      "score": 71,
       "priority": "P2",
       "evidence": [
-        "classifier drivers: dev, debug, true"
+        "classifier drivers: debug, host_dev, dev"
       ],
-      "confidence": 0.95,
+      "confidence": 0.99,
       "breakdown": {
         "severity": "high",
         "exploitability (est.)": 0.5,
         "exposure": "internet-facing / Development on internet",
         "business criticality": "high (inherited from production twin loans.nimbussfb.example)"
-      }
+      },
+      "validation_state": "observed"
     },
     {
       "id": "vendor|Freshchat",
@@ -3177,7 +3499,27 @@
         "vendor risk": 74,
         "dependent assets": 1,
         "impact": "Freshchat script runs on netbanking.nimbussfb.example (customer login page); a compromise of the vendor or its CDN lets an attacker inject code that skims credentials/OTPs or session tokens (Magecart-style)."
-      }
+      },
+      "validation_state": "inferred"
+    },
+    {
+      "id": "sandbox-api.nimbussfb.example|nonprod_exposed|Sandbox environment reachable from the i",
+      "host": "sandbox-api.nimbussfb.example",
+      "type": "Misconfiguration",
+      "title": "Sandbox environment reachable from the internet",
+      "score": 69,
+      "priority": "P2",
+      "evidence": [
+        "classifier drivers: sandbox, developer, host_sandbox"
+      ],
+      "confidence": 0.8,
+      "breakdown": {
+        "severity": "high",
+        "exploitability (est.)": 0.5,
+        "exposure": "internet-facing / Sandbox on internet",
+        "business criticality": "critical (inherited from production twin api.nimbussfb.example)"
+      },
+      "validation_state": "observed"
     },
     {
       "id": "api-uat.nimbussfb.example|api|/graphql",
@@ -3197,7 +3539,8 @@
         "environment": "UAT",
         "documented": false,
         "exposure": "internet-facing / UAT on internet / no authentication"
-      }
+      },
+      "validation_state": "observed"
     },
     {
       "id": "uat-netbanking.nimbussfb.example|cert_expired|TLS certificate expired on 2025-08-01",
@@ -3215,7 +3558,8 @@
         "exploitability (est.)": 0.3,
         "exposure": "internet-facing / login/admin surface / UAT on internet",
         "business criticality": "critical (inherited from production twin netbanking.nimbussfb.example)"
-      }
+      },
+      "validation_state": "observed"
     },
     {
       "id": "vpn.nimbussfb.example|cve|CVE-2018-13379",
@@ -3237,24 +3581,22 @@
         "exposure": "internet-facing / login/admin surface",
         "business criticality": "critical (CMDB: remote access)",
         "applicability": "possible (0.34)"
-      }
-    },
-    {
-      "id": "sandbox-api.nimbussfb.example|nonprod_exposed|Sandbox environment reachable from the i",
-      "host": "sandbox-api.nimbussfb.example",
-      "type": "Misconfiguration",
-      "title": "Sandbox environment reachable from the internet",
-      "score": 67,
-      "priority": "P2",
-      "evidence": [
-        "classifier drivers: sandbox, developer, api"
-      ],
-      "confidence": 0.71,
-      "breakdown": {
-        "severity": "high",
-        "exploitability (est.)": 0.5,
-        "exposure": "internet-facing / Sandbox on internet",
-        "business criticality": "critical (inherited from production twin api.nimbussfb.example)"
+      },
+      "validation_state": "inferred",
+      "ai": {
+        "verdict": "possible",
+        "confidence": 0.6,
+        "summary": "CVE-2018-13379 (FortiOS SSL-VPN path traversal (credential disclosure)) may apply to vpn.nimbussfb.example: the product is present but its version is unknown.",
+        "reasons": [
+          "Product detected but version not observable \u2014 cannot confirm affected range",
+          "Precondition met: SSL-VPN login portal (/remote/login) is internet-facing",
+          "CVE-2018-13379 is in CISA KEV (actively exploited); CVSS 9.1"
+        ],
+        "uncertain": [
+          "Version not observed, so the affected range cannot be confirmed"
+        ],
+        "model": "rules",
+        "fallback": true
       }
     },
     {
@@ -3274,7 +3616,27 @@
         "exploitability (est.)": 0.6,
         "exposure": "internet-facing / login/admin surface",
         "business criticality": "high (not in CMDB; exposes a login surface)"
-      }
+      },
+      "validation_state": "observed"
+    },
+    {
+      "id": "jenkins-qa.nimbussfb.example|nonprod_exposed|QA environment reachable from the intern",
+      "host": "jenkins-qa.nimbussfb.example",
+      "type": "Misconfiguration",
+      "title": "QA environment reachable from the internet",
+      "score": 66,
+      "priority": "P2",
+      "evidence": [
+        "classifier drivers: qa, host_qa, jenkins"
+      ],
+      "confidence": 0.8,
+      "breakdown": {
+        "severity": "high",
+        "exploitability (est.)": 0.5,
+        "exposure": "internet-facing / QA on internet",
+        "business criticality": "high (not in CMDB; exposes a login surface)"
+      },
+      "validation_state": "observed"
     },
     {
       "id": "vendor|Video-KYC vendor",
@@ -3291,7 +3653,8 @@
         "vendor risk": 68,
         "dependent assets": 1,
         "impact": "kyc.nimbussfb.example is served by Video-KYC vendor; if the vendor account/tenant is taken over or de-provisioned, content on our domain is attacker-controlled (sub-domain takeover / phishing on a trusted name)."
-      }
+      },
+      "validation_state": "inferred"
     },
     {
       "id": "api.nimbussfb.example|api|/v2/upi/collect",
@@ -3310,7 +3673,8 @@
         "environment": "Production",
         "documented": false,
         "exposure": "internet-facing"
-      }
+      },
+      "validation_state": "observed"
     },
     {
       "id": "old-portal.nimbussfb.example|eol|microsoft:asp.net",
@@ -3325,7 +3689,8 @@
       "confidence": 1.0,
       "breakdown": {
         "business criticality": "medium (not in CMDB; default)"
-      }
+      },
+      "validation_state": "inferred"
     },
     {
       "id": "old-portal.nimbussfb.example|eol|microsoft:iis",
@@ -3340,7 +3705,8 @@
       "confidence": 1.0,
       "breakdown": {
         "business criticality": "medium (not in CMDB; default)"
-      }
+      },
+      "validation_state": "inferred"
     },
     {
       "id": "nimbusmicrofin.example|eol|microsoft:iis",
@@ -3355,7 +3721,8 @@
       "confidence": 1.0,
       "breakdown": {
         "business criticality": "medium (not in CMDB; default)"
-      }
+      },
+      "validation_state": "inferred"
     },
     {
       "id": "partner-api.nimbussfb.example|api|/services/NeftService.svc?wsdl",
@@ -3374,7 +3741,8 @@
         "environment": "Production",
         "documented": false,
         "exposure": "internet-facing"
-      }
+      },
+      "validation_state": "observed"
     },
     {
       "id": "vendor|AWS Route 53",
@@ -3391,7 +3759,8 @@
         "vendor risk": 65,
         "dependent assets": 1,
         "impact": "Compromise of the AWS Route 53 account lets an attacker repoint every sub-domain (netbanking, api) to attacker infrastructure and obtain valid certificates."
-      }
+      },
+      "validation_state": "inferred"
     },
     {
       "id": "nimbussfb.example|cve|CVE-2020-11022",
@@ -3413,7 +3782,8 @@
         "exposure": "internet-facing",
         "business criticality": "high (CMDB: public website)",
         "applicability": "likely (0.4)"
-      }
+      },
+      "validation_state": "inferred"
     },
     {
       "id": "nimbussfb.example|cve|CVE-2020-11023",
@@ -3435,7 +3805,8 @@
         "exposure": "internet-facing",
         "business criticality": "high (CMDB: public website)",
         "applicability": "likely (0.4)"
-      }
+      },
+      "validation_state": "inferred"
     },
     {
       "id": "www.nimbussfb.example|cve|CVE-2020-11022",
@@ -3457,7 +3828,8 @@
         "exposure": "internet-facing",
         "business criticality": "high (CMDB: public website)",
         "applicability": "likely (0.4)"
-      }
+      },
+      "validation_state": "inferred"
     },
     {
       "id": "www.nimbussfb.example|cve|CVE-2020-11023",
@@ -3479,25 +3851,8 @@
         "exposure": "internet-facing",
         "business criticality": "high (CMDB: public website)",
         "applicability": "likely (0.4)"
-      }
-    },
-    {
-      "id": "jenkins-qa.nimbussfb.example|nonprod_exposed|QA environment reachable from the intern",
-      "host": "jenkins-qa.nimbussfb.example",
-      "type": "Misconfiguration",
-      "title": "QA environment reachable from the internet",
-      "score": 61,
-      "priority": "P2",
-      "evidence": [
-        "classifier drivers: qa, jenkins, internalca"
-      ],
-      "confidence": 0.65,
-      "breakdown": {
-        "severity": "high",
-        "exploitability (est.)": 0.5,
-        "exposure": "internet-facing / QA on internet",
-        "business criticality": "high (not in CMDB; exposes a login surface)"
-      }
+      },
+      "validation_state": "inferred"
     },
     {
       "id": "lb-mgmt.nimbussfb.example|cve|CVE-2021-41773",
@@ -3519,6 +3874,22 @@
         "exposure": "internet-facing / login/admin surface",
         "business criticality": "high (not in CMDB; exposes a login surface)",
         "applicability": "possible (0.17)"
+      },
+      "validation_state": "inferred",
+      "ai": {
+        "verdict": "possible",
+        "confidence": 0.6,
+        "summary": "CVE-2021-41773 (Apache HTTP Server path traversal / RCE) may apply to lb-mgmt.nimbussfb.example: the product is present but its version is unknown.",
+        "reasons": [
+          "Product detected but version not observable \u2014 cannot confirm affected range",
+          "CVE-2021-41773 is in CISA KEV (actively exploited); CVSS 9.8"
+        ],
+        "uncertain": [
+          "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'",
+          "Version not observed, so the affected range cannot be confirmed"
+        ],
+        "model": "rules",
+        "fallback": true
       }
     },
     {
@@ -3541,6 +3912,22 @@
         "exposure": "internet-facing / login/admin surface",
         "business criticality": "high (not in CMDB; exposes a login surface)",
         "applicability": "possible (0.17)"
+      },
+      "validation_state": "inferred",
+      "ai": {
+        "verdict": "possible",
+        "confidence": 0.6,
+        "summary": "CVE-2021-42013 (Apache HTTP Server path traversal / RCE (incomplete fix of CVE-2021-41773)) may apply to lb-mgmt.nimbussfb.example: the product is present but its version is unknown.",
+        "reasons": [
+          "Product detected but version not observable \u2014 cannot confirm affected range",
+          "CVE-2021-42013 is in CISA KEV (actively exploited); CVSS 9.8"
+        ],
+        "uncertain": [
+          "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'",
+          "Version not observed, so the affected range cannot be confirmed"
+        ],
+        "model": "rules",
+        "fallback": true
       }
     },
     {
@@ -3560,7 +3947,8 @@
         "vendor risk": 64,
         "dependent assets": 3,
         "impact": "Google Tag Manager script runs on nimbussfb.example; a compromise of the vendor or its CDN lets an attacker inject code that skims credentials/OTPs or session tokens (Magecart-style)."
-      }
+      },
+      "validation_state": "inferred"
     },
     {
       "id": "vendor|Akamai",
@@ -3578,7 +3966,8 @@
         "vendor risk": 63,
         "dependent assets": 2,
         "impact": "netbanking.nimbussfb.example is served by Akamai; if the vendor account/tenant is taken over or de-provisioned, content on our domain is attacker-controlled (sub-domain takeover / phishing on a trusted name)."
-      }
+      },
+      "validation_state": "inferred"
     },
     {
       "id": "api-uat.nimbussfb.example|cert_expiring|TLS certificate expires in 21 days",
@@ -3596,7 +3985,8 @@
         "exploitability (est.)": 0.3,
         "exposure": "internet-facing / UAT on internet / no authentication",
         "business criticality": "critical (inherited from production twin api.nimbussfb.example)"
-      }
+      },
+      "validation_state": "observed"
     },
     {
       "id": "old-portal.nimbussfb.example|cve|CVE-2020-11022",
@@ -3618,7 +4008,8 @@
         "exposure": "internet-facing",
         "business criticality": "medium (not in CMDB; default)",
         "applicability": "likely (0.4)"
-      }
+      },
+      "validation_state": "inferred"
     },
     {
       "id": "old-portal.nimbussfb.example|cve|CVE-2020-11023",
@@ -3640,7 +4031,8 @@
         "exposure": "internet-facing",
         "business criticality": "medium (not in CMDB; default)",
         "applicability": "likely (0.4)"
-      }
+      },
+      "validation_state": "inferred"
     },
     {
       "id": "vpn.nimbussfb.example|self_signed|Self-signed / private-CA certificate on ",
@@ -3658,7 +4050,8 @@
         "exploitability (est.)": 0.3,
         "exposure": "internet-facing / login/admin surface",
         "business criticality": "critical (CMDB: remote access)"
-      }
+      },
+      "validation_state": "observed"
     },
     {
       "id": "api-uat.nimbussfb.example|cve|CVE-2021-23017",
@@ -3680,6 +4073,21 @@
         "exposure": "internet-facing / UAT on internet / no authentication",
         "business criticality": "critical (inherited from production twin api.nimbussfb.example)",
         "applicability": "possible (0.23)"
+      },
+      "validation_state": "inferred",
+      "ai": {
+        "verdict": "applies",
+        "confidence": 0.8,
+        "summary": "CVE-2021-23017 (nginx resolver off-by-one) applies to api-uat.nimbussfb.example: observed version 1.18.0 is inside the affected range.",
+        "reasons": [
+          "Observed version 1.18.0 is inside the affected range"
+        ],
+        "uncertain": [
+          "Cannot verify externally (prior 0.25): 'resolver' directive configured and attacker can spoof DNS responses",
+          "No precondition check was given; exposure of the vulnerable component is assumed"
+        ],
+        "model": "rules",
+        "fallback": true
       }
     },
     {
@@ -3697,7 +4105,8 @@
         "vendor risk": 57,
         "dependent assets": 1,
         "impact": "Cloudflare terminates TLS for kyc.nimbussfb.example; a vendor-side compromise or misconfiguration exposes traffic in clear."
-      }
+      },
+      "validation_state": "inferred"
     },
     {
       "id": "old-portal.nimbussfb.example|cert_expired|TLS certificate expired on 2024-02-01",
@@ -3715,7 +4124,8 @@
         "exploitability (est.)": 0.3,
         "exposure": "internet-facing",
         "business criticality": "medium (not in CMDB; default)"
-      }
+      },
+      "validation_state": "observed"
     },
     {
       "id": "nimbusmicrofin.example|cert_expired|TLS certificate expired on 2024-02-01",
@@ -3733,7 +4143,8 @@
         "exploitability (est.)": 0.3,
         "exposure": "internet-facing",
         "business criticality": "medium (not in CMDB; default)"
-      }
+      },
+      "validation_state": "observed"
     },
     {
       "id": "old-portal.nimbussfb.example|weak_tls|Deprecated TLS protocols enabled: TLSv1.",
@@ -3751,7 +4162,8 @@
         "exploitability (est.)": 0.3,
         "exposure": "internet-facing",
         "business criticality": "medium (not in CMDB; default)"
-      }
+      },
+      "validation_state": "observed"
     },
     {
       "id": "lb-mgmt.nimbussfb.example|self_signed|Self-signed / private-CA certificate on ",
@@ -3769,7 +4181,8 @@
         "exploitability (est.)": 0.3,
         "exposure": "internet-facing / login/admin surface",
         "business criticality": "high (not in CMDB; exposes a login surface)"
-      }
+      },
+      "validation_state": "observed"
     },
     {
       "id": "nimbusmicrofin.example|weak_tls|Deprecated TLS protocols enabled: TLSv1.",
@@ -3787,7 +4200,8 @@
         "exploitability (est.)": 0.3,
         "exposure": "internet-facing",
         "business criticality": "medium (not in CMDB; default)"
-      }
+      },
+      "validation_state": "observed"
     }
   ],
   "apis": [
@@ -3859,7 +4273,8 @@
       "issues": [
         "API documentation publicly exposed on non-production host",
         "Sensitive endpoints with no authentication observed",
-        "Not in the bank's API catalogue (shadow API)"
+        "Not in the bank's API catalogue (shadow API)",
+        "Internal endpoint(s) listed in public documentation: /internal/reset-mpin"
       ],
       "evidence": "GET /v3/api-docs -> HTTP 200 (application/json)",
       "confidence": 0.95
@@ -3958,7 +4373,16 @@
           "criticality": "critical",
           "evidence": "script: https://checkout.razorpay.com/v1/checkout.js"
         }
-      ]
+      ],
+      "intel": {
+        "kev_total": 0,
+        "kev_last_12m": 0,
+        "kev_ransomware": 0,
+        "recent": [],
+        "products": [],
+        "catalog_date": "2026-12-17",
+        "source": "CISA KEV"
+      }
     },
     {
       "vendor": "Hotjar",
@@ -3986,7 +4410,16 @@
           "criticality": "critical",
           "evidence": "script: https://static.hotjar.com/c/hotjar-3311.js?sv=6"
         }
-      ]
+      ],
+      "intel": {
+        "kev_total": 0,
+        "kev_last_12m": 0,
+        "kev_ransomware": 0,
+        "recent": [],
+        "products": [],
+        "catalog_date": "2026-12-17",
+        "source": "CISA KEV"
+      }
     },
     {
       "vendor": "Freshchat",
@@ -4014,7 +4447,16 @@
           "criticality": "critical",
           "evidence": "script: https://wchat.freshchat.com/js/widget.js"
         }
-      ]
+      ],
+      "intel": {
+        "kev_total": 0,
+        "kev_last_12m": 0,
+        "kev_ransomware": 0,
+        "recent": [],
+        "products": [],
+        "catalog_date": "2026-12-17",
+        "source": "CISA KEV"
+      }
     },
     {
       "vendor": "Video-KYC vendor",
@@ -4042,7 +4484,16 @@
           "criticality": "critical",
           "evidence": "cname: nimbussfb.vkyc-partner.example"
         }
-      ]
+      ],
+      "intel": {
+        "kev_total": 0,
+        "kev_last_12m": 0,
+        "kev_ransomware": 0,
+        "recent": [],
+        "products": [],
+        "catalog_date": "2026-12-17",
+        "source": "CISA KEV"
+      }
     },
     {
       "vendor": "AWS Route 53",
@@ -4070,7 +4521,16 @@
           "criticality": "high",
           "evidence": "ns: ns-512.awsdns-00.net"
         }
-      ]
+      ],
+      "intel": {
+        "kev_total": 0,
+        "kev_last_12m": 0,
+        "kev_ransomware": 0,
+        "recent": [],
+        "products": [],
+        "catalog_date": "2026-12-17",
+        "source": "CISA KEV"
+      }
     },
     {
       "vendor": "Google Tag Manager",
@@ -4132,7 +4592,16 @@
           "criticality": "high",
           "evidence": "script: https://www.googletagmanager.com/gtm.js?id=GTM-NSFB01"
         }
-      ]
+      ],
+      "intel": {
+        "kev_total": 0,
+        "kev_last_12m": 0,
+        "kev_ransomware": 0,
+        "recent": [],
+        "products": [],
+        "catalog_date": "2026-12-17",
+        "source": "CISA KEV"
+      }
     },
     {
       "vendor": "Akamai",
@@ -4177,7 +4646,16 @@
           "criticality": "critical",
           "evidence": "cname: netbanking.nimbussfb.example.edgekey.net"
         }
-      ]
+      ],
+      "intel": {
+        "kev_total": 0,
+        "kev_last_12m": 0,
+        "kev_ransomware": 0,
+        "recent": [],
+        "products": [],
+        "catalog_date": "2026-12-17",
+        "source": "CISA KEV"
+      }
     },
     {
       "vendor": "Cloudflare",
@@ -4205,7 +4683,16 @@
           "criticality": "critical",
           "evidence": "header: cloudflare"
         }
-      ]
+      ],
+      "intel": {
+        "kev_total": 0,
+        "kev_last_12m": 0,
+        "kev_ransomware": 0,
+        "recent": [],
+        "products": [],
+        "catalog_date": "2026-12-17",
+        "source": "CISA KEV"
+      }
     },
     {
       "vendor": "jsDelivr (open-source CDN)",
@@ -4233,7 +4720,16 @@
           "criticality": "high",
           "evidence": "script: https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.min.js"
         }
-      ]
+      ],
+      "intel": {
+        "kev_total": 0,
+        "kev_last_12m": 0,
+        "kev_ransomware": 0,
+        "recent": [],
+        "products": [],
+        "catalog_date": "2026-12-17",
+        "source": "CISA KEV"
+      }
     },
     {
       "vendor": "Amazon Web Services",
@@ -4295,7 +4791,16 @@
           "criticality": "medium",
           "evidence": "cname: nimbus-diwali-2025.s3-website.ap-south-1.amazonaws.com"
         }
-      ]
+      ],
+      "intel": {
+        "kev_total": 0,
+        "kev_last_12m": 0,
+        "kev_ransomware": 0,
+        "recent": [],
+        "products": [],
+        "catalog_date": "2026-12-17",
+        "source": "CISA KEV"
+      }
     },
     {
       "vendor": "Freshdesk",
@@ -4340,7 +4845,16 @@
           "criticality": "medium",
           "evidence": "cname: nimbussfb.freshdesk.com"
         }
-      ]
+      ],
+      "intel": {
+        "kev_total": 0,
+        "kev_last_12m": 0,
+        "kev_ransomware": 0,
+        "recent": [],
+        "products": [],
+        "catalog_date": "2026-12-17",
+        "source": "CISA KEV"
+      }
     },
     {
       "vendor": "Microsoft 365",
@@ -4384,7 +4898,45 @@
           "criticality": "high",
           "evidence": "spf: spf.protection.outlook.com"
         }
-      ]
+      ],
+      "intel": {
+        "kev_total": 68,
+        "kev_last_12m": 15,
+        "kev_ransomware": 26,
+        "recent": [
+          {
+            "cve": "CVE-2026-145693",
+            "product": "Exchange Server",
+            "name": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+            "date_added": "2026-12-07",
+            "ransomware": "Unknown"
+          },
+          {
+            "cve": "CVE-2026-124194",
+            "product": "Office",
+            "name": "Microsoft Office Outlook Missing User Interaction for Potentially Unsafe Action Vulnerability",
+            "date_added": "2026-11-10",
+            "ransomware": "Unknown"
+          },
+          {
+            "cve": "CVE-2026-65660",
+            "product": "SharePoint",
+            "name": "Microsoft SharePoint Code Injection Vulnerability",
+            "date_added": "2026-09-25",
+            "ransomware": "Unknown"
+          }
+        ],
+        "products": [
+          ".NET Framework, SharePoint, Visual Studio",
+          "Exchange",
+          "Exchange Server",
+          "Office",
+          "Office Outlook",
+          "Office and WordPad"
+        ],
+        "catalog_date": "2026-12-17",
+        "source": "CISA KEV"
+      }
     },
     {
       "vendor": "Twilio SendGrid",
@@ -4412,7 +4964,16 @@
           "criticality": "high",
           "evidence": "spf: sendgrid.net"
         }
-      ]
+      ],
+      "intel": {
+        "kev_total": 0,
+        "kev_last_12m": 0,
+        "kev_ransomware": 0,
+        "recent": [],
+        "products": [],
+        "catalog_date": "2026-12-17",
+        "source": "CISA KEV"
+      }
     },
     {
       "vendor": "Atlassian",
@@ -4440,7 +5001,45 @@
           "criticality": "high",
           "evidence": "txt: atlassian-domain-verification=Zx81"
         }
-      ]
+      ],
+      "intel": {
+        "kev_total": 12,
+        "kev_last_12m": 0,
+        "kev_ransomware": 7,
+        "recent": [
+          {
+            "cve": "CVE-2021-26086",
+            "product": "Jira Server and Data Center",
+            "name": "Atlassian Jira Server and Data Center Path Traversal Vulnerability",
+            "date_added": "2024-11-12",
+            "ransomware": "Unknown"
+          },
+          {
+            "cve": "CVE-2023-22527",
+            "product": "Confluence Data Center and Server",
+            "name": "Atlassian Confluence Data Center and Server Template Injection Vulnerability",
+            "date_added": "2024-01-24",
+            "ransomware": "Known"
+          },
+          {
+            "cve": "CVE-2023-22518",
+            "product": "Confluence Data Center and Server",
+            "name": "Atlassian Confluence Data Center and Server Improper Authorization Vulnerability",
+            "date_added": "2023-11-07",
+            "ransomware": "Known"
+          }
+        ],
+        "products": [
+          "Bitbucket Server and Data Center",
+          "Confluence",
+          "Confluence Data Center and Server",
+          "Confluence Server",
+          "Confluence Server and Data Center",
+          "Confluence Server and Data Server"
+        ],
+        "catalog_date": "2026-12-17",
+        "source": "CISA KEV"
+      }
     },
     {
       "vendor": "Darwinbox",
@@ -4468,7 +5067,16 @@
           "criticality": "low",
           "evidence": "cname: nimbussfb.darwinbox.in"
         }
-      ]
+      ],
+      "intel": {
+        "kev_total": 0,
+        "kev_last_12m": 0,
+        "kev_ransomware": 0,
+        "recent": [],
+        "products": [],
+        "catalog_date": "2026-12-17",
+        "source": "CISA KEV"
+      }
     },
     {
       "vendor": "Google",
@@ -4496,7 +5104,16 @@
           "criticality": "high",
           "evidence": "txt: google-site-verification=abc123"
         }
-      ]
+      ],
+      "intel": {
+        "kev_total": 0,
+        "kev_last_12m": 0,
+        "kev_ransomware": 0,
+        "recent": [],
+        "products": [],
+        "catalog_date": "2026-12-17",
+        "source": "CISA KEV"
+      }
     },
     {
       "vendor": "Atlassian Statuspage",
@@ -4524,9 +5141,22 @@
           "criticality": "low",
           "evidence": "cname: nimbussfb.statuspage.io"
         }
-      ]
+      ],
+      "intel": {
+        "kev_total": 0,
+        "kev_last_12m": 0,
+        "kev_ransomware": 0,
+        "recent": [],
+        "products": [],
+        "catalog_date": "2026-12-17",
+        "source": "CISA KEV"
+      }
     }
   ],
+  "dedup": {
+    "engine_findings_added": 0,
+    "duplicates_removed": 0
+  },
   "org": {
     "name": "Nimbus Small Finance Bank Ltd",
     "short": "Nimbus SFB",
@@ -5495,7 +6125,7 @@
       },
       {
         "from": "nimbussfb.example",
-        "to": "www.nimbussfb.example",
+        "to": "loans.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
@@ -5510,7 +6140,7 @@
       },
       {
         "from": "nimbussfb.example",
-        "to": "loans.nimbussfb.example",
+        "to": "www.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
@@ -5540,17 +6170,17 @@
       },
       {
         "from": "www.nimbussfb.example",
+        "to": "loans.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "www.nimbussfb.example",
         "to": "dev-loans.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
         "from": "www.nimbussfb.example",
         "to": "netbanking.nimbussfb.example",
-        "rel": "SHARES_CERT"
-      },
-      {
-        "from": "www.nimbussfb.example",
-        "to": "loans.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
@@ -5580,7 +6210,7 @@
       },
       {
         "from": "netbanking.nimbussfb.example",
-        "to": "www.nimbussfb.example",
+        "to": "loans.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
@@ -5590,12 +6220,12 @@
       },
       {
         "from": "netbanking.nimbussfb.example",
-        "to": "loans.nimbussfb.example",
+        "to": "nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
         "from": "netbanking.nimbussfb.example",
-        "to": "nimbussfb.example",
+        "to": "www.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
@@ -5680,11 +6310,6 @@
       },
       {
         "from": "loans.nimbussfb.example",
-        "to": "www.nimbussfb.example",
-        "rel": "SHARES_CERT"
-      },
-      {
-        "from": "loans.nimbussfb.example",
         "to": "dev-loans.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
@@ -5699,6 +6324,11 @@
         "rel": "SHARES_CERT"
       },
       {
+        "from": "loans.nimbussfb.example",
+        "to": "www.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
         "from": "dev-loans.nimbussfb.example",
         "to": "ip:13.200.11.77",
         "rel": "RESOLVES_TO"
@@ -5710,7 +6340,7 @@
       },
       {
         "from": "dev-loans.nimbussfb.example",
-        "to": "www.nimbussfb.example",
+        "to": "loans.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
@@ -5720,12 +6350,12 @@
       },
       {
         "from": "dev-loans.nimbussfb.example",
-        "to": "loans.nimbussfb.example",
+        "to": "nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
         "from": "dev-loans.nimbussfb.example",
-        "to": "nimbussfb.example",
+        "to": "www.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
@@ -6370,7 +7000,8 @@
           "exploitability (est.)": 0.95,
           "exposure": "internet-facing / login/admin surface",
           "business criticality": "critical (not in CMDB; exposes a login surface)"
-        }
+        },
+        "validation_state": "observed"
       },
       {
         "id": "dev-loans.nimbussfb.example|cve|CVE-2021-41773",
@@ -6392,6 +7023,22 @@
           "exposure": "internet-facing / Development on internet",
           "business criticality": "high (inherited from production twin loans.nimbussfb.example)",
           "applicability": "applies (0.72)"
+        },
+        "validation_state": "inferred",
+        "ai": {
+          "verdict": "applies",
+          "confidence": 0.8,
+          "summary": "CVE-2021-41773 (Apache HTTP Server path traversal / RCE) applies to dev-loans.nimbussfb.example: observed version 2.4.49 is inside the affected range.",
+          "reasons": [
+            "Observed version 2.4.49 is inside the affected range",
+            "CVE-2021-41773 is in CISA KEV (actively exploited); CVSS 9.8"
+          ],
+          "uncertain": [
+            "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'",
+            "No precondition check was given; exposure of the vulnerable component is assumed"
+          ],
+          "model": "rules",
+          "fallback": true
         }
       },
       {
@@ -6414,6 +7061,22 @@
           "exposure": "internet-facing / Development on internet",
           "business criticality": "high (inherited from production twin loans.nimbussfb.example)",
           "applicability": "applies (0.72)"
+        },
+        "validation_state": "inferred",
+        "ai": {
+          "verdict": "applies",
+          "confidence": 0.8,
+          "summary": "CVE-2021-42013 (Apache HTTP Server path traversal / RCE (incomplete fix of CVE-2021-41773)) applies to dev-loans.nimbussfb.example: observed version 2.4.49 is inside the affected range.",
+          "reasons": [
+            "Observed version 2.4.49 is inside the affected range",
+            "CVE-2021-42013 is in CISA KEV (actively exploited); CVSS 9.8"
+          ],
+          "uncertain": [
+            "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'",
+            "No precondition check was given; exposure of the vulnerable component is assumed"
+          ],
+          "model": "rules",
+          "fallback": true
         }
       },
       {
@@ -6431,7 +7094,8 @@
           "vendor risk": 84,
           "dependent assets": 1,
           "impact": "Hotjar script runs on netbanking.nimbussfb.example (customer login page); a compromise of the vendor or its CDN lets an attacker inject code that skims credentials/OTPs or session tokens (Magecart-style)."
-        }
+        },
+        "validation_state": "inferred"
       },
       {
         "id": "promo-diwali.nimbussfb.example|subdomain_takeover|Dangling CNAME to deprovisioned S3 resou",
@@ -6450,25 +7114,27 @@
           "exploitability (est.)": 0.9,
           "exposure": "internet-facing",
           "business criticality": "high (not in CMDB; default)"
-        }
+        },
+        "validation_state": "observed"
       },
       {
         "id": "dev-loans.nimbussfb.example|nonprod_exposed|Development environment reachable from t",
         "host": "dev-loans.nimbussfb.example",
         "type": "Misconfiguration",
         "title": "Development environment reachable from the internet",
-        "score": 70,
+        "score": 71,
         "priority": "P2",
         "evidence": [
-          "classifier drivers: dev, debug, true"
+          "classifier drivers: debug, host_dev, dev"
         ],
-        "confidence": 0.95,
+        "confidence": 0.99,
         "breakdown": {
           "severity": "high",
           "exploitability (est.)": 0.5,
           "exposure": "internet-facing / Development on internet",
           "business criticality": "high (inherited from production twin loans.nimbussfb.example)"
-        }
+        },
+        "validation_state": "observed"
       },
       {
         "id": "api.nimbussfb.example|api|/v2/upi/collect",
@@ -6487,7 +7153,8 @@
           "environment": "Production",
           "documented": false,
           "exposure": "internet-facing"
-        }
+        },
+        "validation_state": "observed"
       }
     ],
     "resolved_findings": [
@@ -6507,7 +7174,8 @@
           "exploitability (est.)": 0.3,
           "exposure": "internet-facing",
           "business criticality": "critical (CMDB: open banking / mobile API)"
-        }
+        },
+        "validation_state": "observed"
       }
     ]
   },
@@ -6520,6 +7188,10 @@
     "apis": 6,
     "shadow_apis": 5,
     "third_parties": 17,
+    "engine_findings_added": 0,
+    "duplicates_removed": 0,
+    "findings_observed": 24,
+    "findings_inferred": 29,
     "cve_candidates": 23,
     "cve_suppressed": 5,
     "cve_kev_applicable": 10,
@@ -6529,7 +7201,13 @@
     "changes": 8,
     "new_findings": 7,
     "cmdb_loaded": true,
-    "threat_leads": 5
+    "threat_leads": 5,
+    "dependencies": 3,
+    "dependencies_vulnerable": 2,
+    "dependencies_outdated": 3,
+    "vendors_with_recent_kev": 1,
+    "new_assets_window_h": 48,
+    "new_assets": 2
   },
   "source": "demo",
   "threat_intel": {
@@ -6586,7 +7264,18 @@
           "also seen by SurfaceIQ discovery: page title 'Nimbus SFB - Update your KYC to avoid account block'"
         ],
         "status": "lead",
-        "verdict": "suspicious"
+        "verdict": "suspicious",
+        "ai": {
+          "label": "suspicious",
+          "score": 0.57,
+          "reasons": [
+            "Domain name stuffs the brand 'nimbussfb' with other words",
+            "Domain is registered",
+            "Has MX records, so it can send or receive email (spear-phishing risk)",
+            "No live page seen yet; watch for one"
+          ],
+          "fallback": false
+        }
       },
       {
         "id": "TI-demo003",
@@ -6625,7 +7314,18 @@
           "has mail servers (mx.cheapmail.example): can send or receive email as the look-alike"
         ],
         "status": "lead",
-        "verdict": "suspicious"
+        "verdict": "suspicious",
+        "ai": {
+          "label": "suspicious",
+          "score": 0.63,
+          "reasons": [
+            "Homoglyph look-alike: 'nirnbussfb' reads as 'nimbussfb' (edit distance 0 after normalising look-alike letters, 2 before)",
+            "Domain is registered",
+            "Has MX records, so it can send or receive email (spear-phishing risk)",
+            "No live page seen yet; watch for one"
+          ],
+          "fallback": false
+        }
       },
       {
         "id": "TI-demo005",
@@ -6644,7 +7344,17 @@
           "likely a defensive registration"
         ],
         "status": "lead",
-        "verdict": "probably_owned"
+        "verdict": "probably_owned",
+        "ai": {
+          "label": "suspicious",
+          "score": 0.51,
+          "reasons": [
+            "Embeds the owned domain 'nimbussfb.example' but is registered under someone else's domain",
+            "Domain is registered",
+            "No live page seen yet; watch for one"
+          ],
+          "fallback": false
+        }
       }
     ],
     "summary": {
@@ -6656,5 +7366,172 @@
       },
       "high": 2
     }
+  },
+  "dependencies": [
+    {
+      "name": "bootstrap",
+      "version": "4.6.0",
+      "ecosystem": "npm",
+      "hosts": [
+        "nimbussfb.example"
+      ],
+      "checked": true,
+      "vulns": [],
+      "malicious": false,
+      "latest": "5.3.9",
+      "major_versions_behind": 1,
+      "outdated": true,
+      "license": "MIT",
+      "license_risk": null,
+      "checked_at": "2026-12-18T15:48:41+00:00"
+    },
+    {
+      "name": "jquery",
+      "version": "1.12.4",
+      "ecosystem": "npm",
+      "hosts": [
+        "nimbussfb.example",
+        "www.nimbussfb.example"
+      ],
+      "checked": true,
+      "vulns": [
+        {
+          "id": "GHSA-6c3j-c64m-qhgq",
+          "aliases": [
+            "CVE-2019-11358"
+          ],
+          "summary": "XSS in jQuery as used in Drupal, Backdrop CMS, and other products",
+          "severity": "MODERATE"
+        },
+        {
+          "id": "GHSA-gxr4-xjj5-5px2",
+          "aliases": [
+            "CVE-2020-11022"
+          ],
+          "summary": "Potential XSS vulnerability in jQuery",
+          "severity": "MODERATE"
+        },
+        {
+          "id": "GHSA-jpcq-cgw6-v4j6",
+          "aliases": [
+            "CVE-2020-11023"
+          ],
+          "summary": "Potential XSS vulnerability in jQuery",
+          "severity": "MODERATE"
+        },
+        {
+          "id": "GHSA-rmxg-73gg-4p98",
+          "aliases": [
+            "CVE-2015-9251"
+          ],
+          "summary": "Cross-Site Scripting (XSS) in jquery",
+          "severity": "MODERATE"
+        }
+      ],
+      "malicious": false,
+      "latest": "4.1.0",
+      "major_versions_behind": 3,
+      "outdated": true,
+      "license": "MIT",
+      "license_risk": null,
+      "checked_at": "2026-12-18T15:48:43+00:00"
+    },
+    {
+      "name": "jquery",
+      "version": "1.4.2",
+      "ecosystem": "npm",
+      "hosts": [
+        "old-portal.nimbussfb.example"
+      ],
+      "checked": true,
+      "vulns": [
+        {
+          "id": "GHSA-2pqj-h3vj-pqgw",
+          "aliases": [
+            "CVE-2012-6708"
+          ],
+          "summary": "Cross-Site Scripting in jquery",
+          "severity": "MODERATE"
+        },
+        {
+          "id": "GHSA-579v-mp3v-rrw5",
+          "aliases": [
+            "CVE-2011-4969"
+          ],
+          "summary": "jQuery vulnerable to Cross-Site Scripting (XSS)",
+          "severity": "MODERATE"
+        },
+        {
+          "id": "GHSA-6c3j-c64m-qhgq",
+          "aliases": [
+            "CVE-2019-11358"
+          ],
+          "summary": "XSS in jQuery as used in Drupal, Backdrop CMS, and other products",
+          "severity": "MODERATE"
+        },
+        {
+          "id": "GHSA-jpcq-cgw6-v4j6",
+          "aliases": [
+            "CVE-2020-11023"
+          ],
+          "summary": "Potential XSS vulnerability in jQuery",
+          "severity": "MODERATE"
+        },
+        {
+          "id": "GHSA-q4m3-2j7h-f7xw",
+          "aliases": [
+            "CVE-2020-7656"
+          ],
+          "summary": "Cross-Site Scripting in jquery",
+          "severity": "MODERATE"
+        },
+        {
+          "id": "GHSA-rmxg-73gg-4p98",
+          "aliases": [
+            "CVE-2015-9251"
+          ],
+          "summary": "Cross-Site Scripting (XSS) in jquery",
+          "severity": "MODERATE"
+        }
+      ],
+      "malicious": false,
+      "latest": "4.1.0",
+      "major_versions_behind": 3,
+      "outdated": true,
+      "license": "MIT",
+      "license_risk": null,
+      "checked_at": "2026-12-18T15:48:42+00:00"
+    }
+  ],
+  "new_assets": [
+    {
+      "host": "nimbussfb-kyc-update.example",
+      "first_seen": "2026-12-09T02:00:00+00:00",
+      "label": "lookalike",
+      "environment": "Production",
+      "risk_max": 86,
+      "sources": [
+        "ct_log_brand_watch"
+      ]
+    },
+    {
+      "host": "dev-loans.nimbussfb.example",
+      "first_seen": "2026-12-09T02:00:00+00:00",
+      "label": "owned",
+      "environment": "Development",
+      "risk_max": 85,
+      "sources": [
+        "ct_log"
+      ]
+    }
+  ],
+  "ai_analyst": {
+    "generated_at": "2026-12-18T16:06:20+00:00",
+    "model": null,
+    "llm_available": false,
+    "tasks": 25,
+    "by_llm": 0,
+    "by_rules": 25,
+    "disagreements": 0
   }
 }
