@@ -1,0 +1,12 @@
+$ curl -sI https://aubank.in/
+HTTP/1.1 301 Moved Permanently
+Location: https://www.au.bank.in/
+Server: cloudflare
+$ curl -sI https://auccpayments.aubank.in/
+HTTP/1.1 301 Moved Permanently
+Location: https://auccpayments.au.bank.in/
+Server: cloudflare
+$ curl -sI https://aumf.aubank.in/
+HTTP/1.1 301 Moved Permanently
+Location: https://aumf.au.bank.in/
+Server: cloudflare

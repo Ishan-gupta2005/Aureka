@@ -124,11 +124,21 @@ const OVERLAY = `
     }).catch(() => {});
     await wait(5200);
     await site("https://netbanking.ishan-gupta.dev/app.js", { after: 600 });
-    await p.evaluate(() => { const pre = document.querySelector("pre") || document.body;
-      pre.innerHTML = pre.innerHTML.replace(/mobile-api\.ishan-gupta\.dev[^']*/, (m) => `<mark style="background:#fbbf24;color:#111">${m}</mark>`);
-      document.body.style.cssText += ";padding-top:48px;font-size:20px;background:#fff";
-      window.__card("Hidden API", ["mobile-api.ishan-gupta.dev has no page and no link:", "it appears only inside this JavaScript file", "&rarr; SurfaceIQ found it and inventoried it (401: needs auth)"]);
-    }).catch(() => {});
+    for (let i = 0; i < 4; i++) {          // re-render the real file as a readable code view, highlight the hidden API
+      try {
+        await p.evaluate(async () => {
+          const src = await (await fetch(location.href, { cache: "no-store" })).text();
+          const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+          document.body.innerHTML = `<pre style="margin:0;padding:70px 40px;font:22px/1.6 Consolas,monospace;white-space:pre-wrap;background:#fff;color:#1f2937">${
+            esc(src).replace(/mobile-api\.ishan-gupta\.dev[^']*/, (m) => `<mark style="background:#fbbf24;color:#111;padding:2px 4px">${m}</mark>`)}</pre>`;
+          window.__url(location.href);
+          window.__card("Hidden API", ["mobile-api.ishan-gupta.dev has no page and no link:", "it appears only inside this JavaScript file",
+            "&rarr; SurfaceIQ found it and inventoried it (401: needs auth)"]);
+        });
+        if (await p.evaluate(() => !!document.querySelector("mark"))) break;
+      } catch (e) { console.log("app.js view retry:", String(e).split("\n")[0]); }
+      await wait(700);
+    }
     await wait(5200);
     await site("https://api-docs.ishan-gupta.dev/", { after: 3500 });
     await p.evaluate(() => window.__card("Internal endpoint in public docs", ["/v1/internal/kyc is listed here,", "but missing from the public API spec", "&rarr; SurfaceIQ flags it on the API inventory"])).catch(() => {});
@@ -178,9 +188,15 @@ const OVERLAY = `
 
   await scene("aubank", async () => {
     // AU Bank: the old domain redirects to the new RBI .bank.in domain; then SurfaceIQ's view (passive + light scan)
-    await site("https://aubank.in/", { after: 3200 });
-    await p.evaluate(() => window.__card("Real target: AU Bank", ["typed: aubank.in", "landed: " + location.host, "&rarr; the bank has moved to RBI's .bank.in registry;", "SurfaceIQ follows it and scans both"])).catch(() => {});
-    await wait(5600);
+    // the redirect evidence: real answers from AU Bank (one HEAD request each, captured with curl)
+    const proof = fs.readFileSync(path.join(__dirname, "video", "redirect_proof.txt"), "utf8");
+    await p.setContent(`<html><body style="margin:0;background:#0b1020;color:#cbd5e1;font:22px/1.7 Consolas,monospace;padding:60px 70px">
+      <div style="color:#64748b;font-size:15px;margin-bottom:18px">AU Bank, real responses (captured with curl, one request each)</div>
+      <pre style="margin:0">${proof.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/^(\$.*)$/gm, '<span style="color:#34d399">$1</span>')
+        .replace(/(Location: \S+)/g, '<span style="background:#fbbf24;color:#111">$1</span>')}</pre></body></html>`);
+    await wait(800);
+    await p.evaluate(() => window.__card("Real target: AU Bank", ["aubank.in now redirects to <b>au.bank.in</b>,", "RBI's bank-only .bank.in registry", "&rarr; SurfaceIQ's threat intel had flagged it as the bank's own;", "both domains were scanned"])).catch(() => {});
+    await wait(6200);
     await source("au.bank.in");
     await consoleAt("/dashboard"); await moveTo(900, 300); await wait(4000);
     // the asset list is skipped on purpose: individual findings on the real bank stay out of a public video
