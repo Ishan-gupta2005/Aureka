@@ -67,11 +67,17 @@ const OVERLAY = `
   });
 
   let mx = 800, my = 450;
-  const wait = (ms) => p.waitForTimeout(ms);
+  // pacing: every dwell (wait) in a scene is stretched by that scene's factor from tools/video/pace.json, so the
+  // picture stays up as long as the voice-over needs; pointer motion and scrolling (tick) keep their speed
+  const PACE = process.env.SIQ_PACE === "off" ? {} : (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "video", "pace.json"), "utf8")); } catch { return {}; } })();
+  let factor = 1, waited = 0;
+  const timeline = [];
+  const tick = (ms) => p.waitForTimeout(ms);
+  const wait = (ms) => { waited += ms; return p.waitForTimeout(ms * factor); };
   const cap = async () => {}; // captions disabled: the recording is a clean screen capture
   const moveTo = async (x, y) => {
     const steps = 28, sx = mx, sy = my;
-    for (let i = 1; i <= steps; i++) { const k = i / steps, e = k * k * (3 - 2 * k); await p.mouse.move(sx + (x - sx) * e, sy + (y - sy) * e); await wait(16); }
+    for (let i = 1; i <= steps; i++) { const k = i / steps, e = k * k * (3 - 2 * k); await p.mouse.move(sx + (x - sx) * e, sy + (y - sy) * e); await tick(16); }
     mx = x; my = y;
   };
   const click = async (sel, opts = {}) => {
@@ -79,11 +85,11 @@ const OVERLAY = `
     await loc.scrollIntoViewIfNeeded();
     const b = await loc.boundingBox();
     await moveTo(b.x + (opts.dx ?? b.width / 2), b.y + (opts.dy ?? b.height / 2));
-    await wait(250); await p.mouse.down(); await wait(110); await p.mouse.up(); await wait(opts.after ?? 700);
+    await tick(250); await p.mouse.down(); await tick(110); await p.mouse.up(); await wait(opts.after ?? 700);
   };
   const scroll = async (total, ms = 1800) => {
     const steps = Math.round(ms / 30);
-    for (let i = 0; i < steps; i++) { await p.evaluate((d) => document.querySelector("main")?.scrollBy(0, d), total / steps); await wait(30); }
+    for (let i = 0; i < steps; i++) { await p.evaluate((d) => document.querySelector("main")?.scrollBy(0, d), total / steps); await tick(30); }
   };
   const nav = async (label) => { await cap(""); return click(`aside a:has-text("${label}"), nav a:has-text("${label}")`, { after: 900 }); };
   // Chrome's screencast can stall after a document swap (setContent) and keep the previous page on screen;
@@ -91,7 +97,9 @@ const OVERLAY = `
   const scene = async (name, fn) => {
     await cdp.send("Page.stopScreencast").catch(() => {});
     await cdp.send("Page.startScreencast", SCREENCAST).catch(() => {});
+    factor = PACE[name] ?? 1; waited = 0; const t0 = Date.now() / 1000;
     try { await fn(); console.log("ok  ", name); } catch (e) { console.log("FAIL", name, String(e).split("\n")[0]); }
+    timeline.push({ name, t0, t1: Date.now() / 1000, waits: waited / 1000, factor });
   };
 
   await p.goto(BASE + "/", { waitUntil: "networkidle" });
@@ -120,6 +128,13 @@ const OVERLAY = `
     await wait(opts.after ?? 1500);
   };
   const consoleAt = async (path) => { await p.goto(BASE + path, { waitUntil: "networkidle" }); await wait(900); };
+  // switch the data source through the API without opening Engine & Scans: that page's log lists the live scan's
+  // host names, and the real bank's individual hosts stay out of the video
+  const quietSource = async (source, domain) => {
+    const q = new URLSearchParams({ source, ...(domain ? { domain } : {}) });
+    const r = await ctx.request.post(`${BASE}/api/source?${q}`);
+    if (!r.ok()) throw new Error(`source switch failed: HTTP ${r.status()}`);
+  };
   const source = async (match) => { await consoleAt("/scan"); await click(`button:has-text("${match}")`, { after: 2200 }).catch(() => {}); };
 
   await scene("landing", async () => {
@@ -265,7 +280,7 @@ const OVERLAY = `
       <div style="color:#94a3b8;font:15px Segoe UI,sans-serif;margin-bottom:14px">${dl.suggestedFilename()} &middot; downloaded from the Reports page</div>
       <div id="pages" style="display:flex;gap:26px">${pages.map((b) => `<img src="data:image/png;base64,${b}" style="width:560px;box-shadow:0 10px 30px #0008;background:#fff">`).join("")}</div></body></html>`);
     await wait(1000); await moveTo(500, 500); await wait(4200);
-    for (let i = 0; i < 30; i++) { await p.evaluate(() => window.scrollBy(0, 12)); await wait(40); }
+    for (let i = 0; i < 30; i++) { await p.evaluate(() => window.scrollBy(0, 12)); await tick(40); }
     await wait(3000);
     await p.goBack().catch(() => {});
     await consoleAt("/reports"); await scroll(700, 1400); await wait(2600);   // audit trail
@@ -282,12 +297,12 @@ const OVERLAY = `
     await wait(800);
     await showCard("Real target: AU Bank", ["aubank.in now redirects to <b>au.bank.in</b>,", "RBI's bank-only .bank.in registry", "&rarr; SurfaceIQ's threat intel had flagged it as the bank's own;", "both domains were scanned"]);
     await wait(6200);
-    await source("au.bank.in");
+    await quietSource("live", "au.bank.in");
     await consoleAt("/dashboard"); await moveTo(900, 300); await wait(4000);
     // the asset list is skipped on purpose: individual findings on the real bank stay out of a public video
     await consoleAt("/vulnerabilities"); await moveTo(1200, 300); await wait(2200); await scroll(900, 1800); await wait(3000);
     await consoleAt("/supply-chain"); await moveTo(900, 420); await wait(3400);
-    await source("Synthetic");
+    await quietSource("demo");
   });
 
   await scene("end", async () => {
@@ -315,6 +330,10 @@ const OVERLAY = `
   const list = path.join(work, "frames.txt");
   fs.writeFileSync(list, lines.join("\n"));
   const total = tEnd - frames[0].t;
+  // scene timeline in video time, for the voice-over script
+  const tl = timeline.map((s) => ({ name: s.name, start: +(s.t0 - frames[0].t).toFixed(1), length: +(s.t1 - s.t0).toFixed(1), waits: +s.waits.toFixed(1), factor: s.factor }));
+  fs.writeFileSync(path.join(work, "timeline.json"), JSON.stringify(tl, null, 1));
+  for (const s of tl) console.log(`scene ${s.name.padEnd(17)} ${s.start.toFixed(1).padStart(6)}s  +${s.length}s  (dwell ${s.waits}s x${s.factor})`);
   console.log(`frames: ${frames.length}, duration ≈ ${total.toFixed(1)}s (wall ${(tEnd - frames[0].t).toFixed(1)}s)`);
   execFileSync(ffmpeg, ["-y", "-f", "concat", "-safe", "0", "-i", list,
     "-vf", "scale=1920:1080:flags=lanczos,fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
