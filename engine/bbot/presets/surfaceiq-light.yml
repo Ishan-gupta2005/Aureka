@@ -1,0 +1,72 @@
+description: SurfaceIQ light - passive discovery plus ONE page load and the TLS certificate per in-scope host, rate-limited to 1 request/second and identified in the User-Agent. For a real target whose owner asked for controlled testing (AU Bank Aureka hackathon). No API probing, no GraphQL, no ports, no screenshots, no file downloads.
+
+flags:
+  - subdomain-enum
+
+require_flags:
+  - safe
+
+# only the modules listed below may touch the target; every other active module is excluded
+exclude_flags:
+  - invasive
+  - loud
+  - portscan
+  - web-heavy
+  - web-screenshots
+  - code-enum
+
+exclude_modules:
+  - dehashed
+  - credshed
+  - baddns
+  - dnscommonsrv      # SRV-record guessing: DNS lookups beyond what this profile promises
+  - baddns_direct
+  - baddns_zone
+  - oauth
+  - securitytxt
+  - git
+  - gitdumper
+  - graphql_introspection
+  - siq_api_docs
+  - favicon
+  - retirejs
+  - bypass403
+  - wafw00f
+  - ajaxpro
+  - dotnetnuke
+  - iis_shortnames
+  - telerik
+  - ntlm
+  - host_header
+
+modules:
+  - crt
+  - certspotter
+  - otx
+  - rapiddns
+  - wayback
+  - urlscan
+  - leakix
+  - azure_tenant
+  - http              # one GET of each web root (an http:// request usually just redirects to https://)
+  - sslcert           # the certificate a browser would see
+  - siq_fingerprint   # reads the responses already fetched: no extra requests
+  - siq_cve_intel
+  - siq_env_classifier
+  - siq_supply_chain
+
+output_modules:
+  - surfaceiq
+  - json
+
+config:
+  scope:
+    strict: false
+  web:
+    http_rate_limit: 1          # requests per second, across the whole scan
+    http_timeout: 10
+    http_max_redirects: 2
+    spider_distance: 0          # never follow links
+    user_agent_suffix: " SurfaceIQ-AUreka-hackathon"
+  dns:
+    threads: 5
