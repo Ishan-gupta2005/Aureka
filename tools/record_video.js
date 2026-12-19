@@ -86,12 +86,33 @@ const OVERLAY = `
     for (let i = 0; i < steps; i++) { await p.evaluate((d) => document.querySelector("main")?.scrollBy(0, d), total / steps); await wait(30); }
   };
   const nav = async (label) => { await cap(""); return click(`aside a:has-text("${label}"), nav a:has-text("${label}")`, { after: 900 }); };
-  const scene = async (name, fn) => { try { await fn(); console.log("ok  ", name); } catch (e) { console.log("FAIL", name, String(e).split("\n")[0]); } };
+  // Chrome's screencast can stall after a document swap (setContent) and keep the previous page on screen;
+  // restarting it per scene keeps every scene's frames flowing
+  const scene = async (name, fn) => {
+    await cdp.send("Page.stopScreencast").catch(() => {});
+    await cdp.send("Page.startScreencast", SCREENCAST).catch(() => {});
+    try { await fn(); console.log("ok  ", name); } catch (e) { console.log("FAIL", name, String(e).split("\n")[0]); }
+  };
 
   await p.goto(BASE + "/", { waitUntil: "networkidle" });
   await wait(600);
-  await cdp.send("Page.startScreencast", { format: "jpeg", quality: 92, maxWidth: 1920, maxHeight: 1080, everyNthFrame: 2 });
+  const SCREENCAST = { format: "jpeg", quality: 92, maxWidth: 1920, maxHeight: 1080, everyNthFrame: 2 };
+  await cdp.send("Page.startScreencast", SCREENCAST);
 
+  // full-screen panel; the animated bar keeps Chrome painting frames on an otherwise static page
+  const PANEL_TICK = `<style>@keyframes siqtick{from{width:0}to{width:100%}}</style><div style="position:fixed;left:0;bottom:0;height:3px;background:#10b981;animation:siqtick 9s linear infinite"></div>`;
+  const panel = async (html) => { await p.setContent(html.replace("</body>", PANEL_TICK + "</body>")); };
+  // info card that doesn't depend on the page's init script (works on any document, including SPA navigations)
+  const showCard = async (title, lines) => {
+    try {
+      await p.evaluate(([t, ls]) => {
+        let c = document.getElementById("siq-card");
+        if (!c) { c = document.createElement("div"); c.id = "siq-card"; document.body.appendChild(c); }
+        c.style.cssText = "position:fixed;right:24px;bottom:24px;z-index:2147483646;max-width:660px;background:rgba(2,6,23,.96);border:1px solid #10b981;border-radius:12px;padding:14px 18px;color:#e2e8f0;font:14px/1.55 Consolas,monospace;box-shadow:0 12px 40px #0009";
+        c.innerHTML = "<div style='color:#34d399;font:700 13px Segoe UI,sans-serif;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em'>" + t + "</div>" + ls.map((l) => "<div>" + l + "</div>").join("");
+      }, [title, lines]);
+    } catch (e) { console.log("card failed:", String(e).split("\n")[0]); }
+  };
   // real (non-console) page: show its address, since a headless browser has no address bar
   const site = async (url, opts = {}) => {
     await p.goto(url, { waitUntil: "networkidle", timeout: 60000 }).catch(() => {});
@@ -141,7 +162,7 @@ const OVERLAY = `
     }
     await wait(5200);
     await site("https://api-docs.ishan-gupta.dev/", { after: 3500 });
-    await p.evaluate(() => window.__card("Internal endpoint in public docs", ["/v1/internal/kyc is listed here,", "but missing from the public API spec", "&rarr; SurfaceIQ flags it on the API inventory"])).catch(() => {});
+    await showCard("Internal endpoint in public docs", ["/v1/internal/kyc is listed here,", "but missing from the public API spec", "&rarr; SurfaceIQ flags it on the API inventory"]);
     await moveTo(700, 500); await wait(5200);
   });
 
@@ -158,7 +179,7 @@ const OVERLAY = `
     const txt = fs.readFileSync(path.join(__dirname, "video", "eval_estate.txt"), "utf8").trim().split(/\r?\n/);
     const cmd = txt[0], rows = txt.slice(1).filter((l) => l.startsWith("|") && !/^\|---/.test(l)).map((l) => l.split("|").slice(1, -1).map((c) => c.trim()));
     const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-    await p.setContent(`<html><body style="margin:0;background:#0b1020;color:#cbd5e1;font:20px/1.6 Consolas,monospace;padding:50px 60px">
+    await panel(`<html><body style="margin:0;background:#0b1020;color:#cbd5e1;font:20px/1.6 Consolas,monospace;padding:50px 60px">
       <div style="color:#34d399;margin-bottom:26px">${esc(cmd)}</div>
       <table style="border-collapse:collapse;width:100%;font:21px/1.5 'Segoe UI',sans-serif">${rows.map((r, i) => `<tr style="border-bottom:1px solid #1f2a44">${
         r.map((c, j) => `<${i ? "td" : "th"} style="padding:12px 16px;text-align:left;${i ? "" : "color:#64748b;font-size:15px;text-transform:uppercase"}${j === 1 && i ? ";color:#34d399;font-weight:700" : ""}">${esc(c)}</${i ? "td" : "th"}>`).join("")}</tr>`).join("")}</table>
@@ -194,17 +215,22 @@ const OVERLAY = `
   });
 
   await scene("ai", async () => {
-    // where the AI is: the CVE page shows the local LLM analyst's verdict next to the applicability model
-    await nav("CVE Intelligence"); await moveTo(1180, 470); await wait(1200);
-    await p.evaluate(() => window.__card("Where the AI is", [
-      "&bull; Attribution model: 9 signals decide what belongs to the bank",
-      "&bull; Environment classifier: Prod / UAT / QA / Dev / Test / Sandbox",
-      "&bull; CVE applicability model: does the CVE really apply here?",
-      "&bull; <b>Local LLM analyst</b> (qwen3.5:2b on our machine): second opinion",
-      "&nbsp;&nbsp;with cited evidence and what it can't confirm",
-      "&bull; Look-alike classifier for threat-intel domains"])).catch(() => {});
-    await wait(7500);
-    await p.evaluate(() => document.getElementById("siq-card")?.remove()).catch(() => {});
+    // where the AI is, then the CVE page where the local LLM analyst's verdict sits next to the applicability model
+    const items = [
+      ["Attribution model", "9 signals (certificate org &amp; SANs, analytics IDs, favicon, ASN, DNS links) decide what belongs to the bank"],
+      ["Environment classifier", "Naive Bayes with hostname-position features: Prod / UAT / QA / Dev / Test / Sandbox"],
+      ["CVE applicability model", "version range &times; detection confidence &times; preconditions &times; backports: does this CVE really apply?"],
+      ["Local LLM analyst", "qwen3.5:2b running on our machine (no bank data leaves it): a second opinion on every CVE, uncertain attributions and new assets, citing its evidence and saying what it can't confirm"],
+      ["Look-alike classifier", "scores domains that imitate the bank: homoglyphs, brand and urgency words, favicon reuse"]];
+    await panel(`<html><body style="margin:0;background:#0b1020;color:#e2e8f0;font-family:Segoe UI,sans-serif;padding:70px 90px">
+      <div style="color:#34d399;font:700 16px Segoe UI;letter-spacing:.08em;text-transform:uppercase">Where the AI is</div>
+      <div style="font:800 40px Segoe UI;margin:10px 0 34px">Models decide, the local LLM explains, rules cross-check</div>
+      ${items.map(([t, d], i) => `<div style="display:flex;gap:22px;margin-bottom:22px;align-items:flex-start">
+        <div style="min-width:44px;height:44px;border-radius:10px;background:${i === 3 ? "#7c3aed" : "#10b98126"};color:${i === 3 ? "#fff" : "#34d399"};font:700 20px Segoe UI;display:flex;align-items:center;justify-content:center">${i + 1}</div>
+        <div><div style="font:700 23px Segoe UI">${t}</div><div style="font:18px/1.5 Segoe UI;color:#94a3b8">${d}</div></div></div>`).join("")}
+      </body></html>`);
+    await wait(800); await moveTo(800, 480); await wait(8200);
+    await consoleAt("/vulnerabilities"); await moveTo(1180, 470); await wait(4200);
   });
 
   await scene("risk", async () => {
@@ -235,7 +261,7 @@ const OVERLAY = `
     const pages = JSON.parse(execFileSync("python", ["-c",
       "import sys,json,base64,pymupdf as m;d=m.open(sys.argv[1]);print(json.dumps([base64.b64encode(pg.get_pixmap(dpi=110).tobytes('png')).decode() for pg in d][:3]))",
       pdfPath], { maxBuffer: 64 * 1024 * 1024 }).toString());
-    await p.setContent(`<html><body style="margin:0;background:#1e293b;padding:34px 40px">
+    await panel(`<html><body style="margin:0;background:#1e293b;padding:34px 40px">
       <div style="color:#94a3b8;font:15px Segoe UI,sans-serif;margin-bottom:14px">${dl.suggestedFilename()} &middot; downloaded from the Reports page</div>
       <div id="pages" style="display:flex;gap:26px">${pages.map((b) => `<img src="data:image/png;base64,${b}" style="width:560px;box-shadow:0 10px 30px #0008;background:#fff">`).join("")}</div></body></html>`);
     await wait(1000); await moveTo(500, 500); await wait(4200);
@@ -249,12 +275,12 @@ const OVERLAY = `
     // AU Bank: the old domain redirects to the new RBI .bank.in domain; then SurfaceIQ's view (passive + light scan)
     // the redirect evidence: real answers from AU Bank (one HEAD request each, captured with curl)
     const proof = fs.readFileSync(path.join(__dirname, "video", "redirect_proof.txt"), "utf8");
-    await p.setContent(`<html><body style="margin:0;background:#0b1020;color:#cbd5e1;font:22px/1.7 Consolas,monospace;padding:60px 70px">
+    await panel(`<html><body style="margin:0;background:#0b1020;color:#cbd5e1;font:22px/1.7 Consolas,monospace;padding:60px 70px">
       <div style="color:#64748b;font-size:15px;margin-bottom:18px">AU Bank, real responses (captured with curl, one request each)</div>
       <pre style="margin:0">${proof.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/^(\$.*)$/gm, '<span style="color:#34d399">$1</span>')
         .replace(/(Location: \S+)/g, '<span style="background:#fbbf24;color:#111">$1</span>')}</pre></body></html>`);
     await wait(800);
-    await p.evaluate(() => window.__card("Real target: AU Bank", ["aubank.in now redirects to <b>au.bank.in</b>,", "RBI's bank-only .bank.in registry", "&rarr; SurfaceIQ's threat intel had flagged it as the bank's own;", "both domains were scanned"])).catch(() => {});
+    await showCard("Real target: AU Bank", ["aubank.in now redirects to <b>au.bank.in</b>,", "RBI's bank-only .bank.in registry", "&rarr; SurfaceIQ's threat intel had flagged it as the bank's own;", "both domains were scanned"]);
     await wait(6200);
     await source("au.bank.in");
     await consoleAt("/dashboard"); await moveTo(900, 300); await wait(4000);

@@ -43,7 +43,7 @@ No API probing, port scanning or exploitation was run against the bank.
 - **Vulnerabilities:** version fingerprinting with evidence; CVE applicability (version range, preconditions, distro backports); CVSS + EPSS + CISA KEV.
 - **Supply chain and vendors:** vendors from DNS records and page scripts, with attack paths. Each vendor's CISA KEV record is shown *for the products the bank actually uses*. Front-end libraries are checked against OSV.dev advisories (including malicious packages), how outdated they are, and their licence.
 - **Threat intelligence:** look-alike domains (DNS lookups only), active phishing URLs carrying the brand, and ransomware leak-site claims. Lawful public sources only, and every match is a lead until an analyst corroborates it. It separates signal from noise: parked domains are down-ranked, and `au.bank.in` sits in RBI's bank-only `.bank.in` registry, so it's an ownership question, not an attack.
-- **Operations:** duplicate merging, validation states, an analyst workflow (status, owner, note), an audit trail, and exports to CSV, SIEM (CEF) and Jira / ServiceNow tickets.
+- **Operations:** duplicate merging, validation states, an analyst workflow (status, owner, note), an audit trail, a board-level PDF report (summary, evidence quality, top risks with validation state, AI verdict and recommended action, threat intel, supply chain, changes, method), and exports to CSV, SIEM (CEF) and Jira / ServiceNow tickets.
 - **Continuous monitoring:** scheduled re-scans with threat-intel refresh and AI review; first/last-seen history; "new in the last 48 hours".
 
 **Where the AI is, and where it isn't:**
