@@ -1,6 +1,6 @@
 # SurfaceIQ: prototype video script (about 90 seconds)
 
-> The submitted video (`video/SurfaceIQ_demo_final.mp4`, about 4.5 minutes: fictional bank, then a live scan of our own test estate) is based on a recording from `tools/record_video.js`, which follows this shot list. The table below is the voice-over version for a manual recording.
+> The submitted video (`video/SurfaceIQ_demo_final.mp4`, about 4 min 40 s: fictional bank, a live scan of our own test estate, then AU Bank passive + light) is based on a recording from `tools/record_video.js`, which follows this shot list. The table below is the voice-over version for a manual recording.
 
 Record at 1440×900 or larger, browser zoom 100%. Before recording, open http://localhost:3100 in a fresh tab.
 
