@@ -41,6 +41,12 @@ const OVERLAY = `
   addEventListener("mouseup", () => document.getElementById("siq-cur").classList.remove("down"), true);
   window.__cap = (html) => { const c = document.getElementById("siq-cap"); if (!html) { c.style.opacity = 0; return; } c.innerHTML = html; c.style.opacity = 1; };
   window.__end = (html) => { const e = document.getElementById("siq-end"); e.innerHTML = html; e.style.opacity = 1; };
+  window.__url = (text) => { let u = document.getElementById("siq-url"); if (!u) { u = document.createElement("div"); u.id = "siq-url";
+    u.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:100002;background:#0f172a;color:#e2e8f0;font:600 15px/1 Consolas,monospace;padding:9px 16px;border-bottom:2px solid #10b981";
+    document.body.appendChild(u); } u.textContent = "\u{1F512} " + text; };
+  window.__card = (title, lines) => { let c = document.getElementById("siq-card"); if (!c) { c = document.createElement("div"); c.id = "siq-card";
+    c.style.cssText = "position:fixed;right:24px;bottom:24px;z-index:100002;max-width:640px;background:rgba(2,6,23,.95);border:1px solid #10b981;border-radius:12px;padding:14px 18px;color:#e2e8f0;font:14px/1.5 Consolas,monospace;box-shadow:0 12px 40px #0009";
+    document.body.appendChild(c); } c.innerHTML = "<div style='color:#34d399;font:700 13px Segoe UI,sans-serif;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em'>" + title + "</div>" + lines.map((l) => "<div>" + l + "</div>").join(""); };
   };
   if (document.body) boot(); else addEventListener("DOMContentLoaded", boot);
 })();`;
@@ -86,132 +92,101 @@ const OVERLAY = `
   await wait(600);
   await cdp.send("Page.startScreencast", { format: "jpeg", quality: 92, maxWidth: 1920, maxHeight: 1080, everyNthFrame: 2 });
 
+  // real (non-console) page: show its address, since a headless browser has no address bar
+  const site = async (url, opts = {}) => {
+    await p.goto(url, { waitUntil: "networkidle", timeout: 60000 }).catch(() => {});
+    await p.evaluate(() => window.__url(location.href)).catch(() => {});
+    await wait(opts.after ?? 1500);
+  };
+  const consoleAt = async (path) => { await p.goto(BASE + path, { waitUntil: "networkidle" }); await wait(900); };
+  const source = async (match) => { await consoleAt("/scan"); await click(`button:has-text("${match}")`, { after: 2200 }).catch(() => {}); };
+
   await scene("landing", async () => {
-    await moveTo(900, 520);
-    await cap("<b>SurfaceIQ</b>: external attack surface and supply-chain intelligence for banks", "Prototype walkthrough. Demo data is a fictional bank, Nimbus SFB. No real bank is scanned.");
-    await wait(5000);
+    await moveTo(900, 520); await wait(4200);
     await click('a:has-text("Open Console")', { after: 1000 });
-    await click('button:has-text("Enter demo console")', { after: 1500 });
+    await click('button:has-text("Enter demo console")', { after: 1200 });
   });
 
-  await scene("engine", async () => {
-    await nav("Engine & Scans");
-    await cap();
-    await moveTo(760, 560); await wait(6000);
-    await cap("Anything outside the <b>authorised scope</b> is refused");
-    await click('input[placeholder="domain.tld"]', { after: 300 });
-    await p.keyboard.type("example.com", { delay: 90 });
-    await click('button:has-text("Discover")', { after: 3200 });
+  await scene("cli", async () => {
+    // a recorded engine run on our own test domain (real output, replayed ~3x faster)
+    await p.goto("file:///" + path.resolve(__dirname, "video", "cli_replay.html").replace(/\\/g, "/"));
+    await p.waitForFunction(() => window.__done === true, null, { timeout: 120000 }).catch(() => {});
+    await wait(2500);
   });
 
-  await scene("dashboard", async () => {
-    await nav("Dashboard");
-    await cap("From <b>one seed domain</b>: 26 hosts, 11 shadow assets missing from the CMDB,<br>5 non-production systems exposed, 10 known-exploited CVEs that apply");
-    await moveTo(700, 300); await wait(900); await moveTo(1500, 300); await wait(2400);
-    await scroll(330, 1200); await moveTo(900, 420); await wait(3600); // "How sure are we?" strip
-    await scroll(420, 1400); await wait(2200);
+  await scene("estate-sites", async () => {
+    // the real test-estate sites, and what the scanner sees on them
+    await site("https://uat-netbanking.ishan-gupta.dev/", { after: 1200 });
+    await p.evaluate(async () => {
+      const r = await fetch(location.href, { cache: "no-store" });
+      window.__card("What the scanner sees", [`HTTP ${r.status}`, `X-Powered-By: ${r.headers.get("x-powered-by")}`, "title: " + document.title,
+        "&rarr; SurfaceIQ: <b>Tomcat 9.0.30</b>, <b>UAT environment exposed</b>"]);
+    }).catch(() => {});
+    await wait(5200);
+    await site("https://netbanking.ishan-gupta.dev/app.js", { after: 600 });
+    await p.evaluate(() => { const pre = document.querySelector("pre") || document.body;
+      pre.innerHTML = pre.innerHTML.replace(/mobile-api\.ishan-gupta\.dev[^']*/, (m) => `<mark style="background:#fbbf24;color:#111">${m}</mark>`);
+      document.body.style.cssText += ";padding-top:48px;font-size:20px;background:#fff";
+      window.__card("Hidden API", ["mobile-api.ishan-gupta.dev has no page and no link:", "it appears only inside this JavaScript file", "&rarr; SurfaceIQ found it and inventoried it (401: needs auth)"]);
+    }).catch(() => {});
+    await wait(5200);
+    await site("https://api-docs.ishan-gupta.dev/", { after: 3500 });
+    await p.evaluate(() => window.__card("Internal endpoint in public docs", ["/v1/internal/kyc is listed here,", "but missing from the public API spec", "&rarr; SurfaceIQ flags it on the API inventory"])).catch(() => {});
+    await moveTo(700, 500); await wait(5200);
   });
 
-  await scene("assets", async () => {
-    await nav("Assets & Attribution");
-    await cap("Every asset is <b>attributed by a model</b>: a confidence score and the evidence behind it");
-    await click("text=uat-netbanking.nimbussfb.example", { after: 1200 });
-    await moveTo(1380, 330); await wait(3600);
-    await cap("<b>11 shadow assets</b>: owned by the bank, but missing from its inventory");
-    await click('button:has-text("Shadow (not in CMDB)")', { after: 3200 });
+  await scene("estate-console", async () => {
+    await consoleAt("/dashboard"); await wait(400);
+    await source("ishan-gupta.dev");
+    await consoleAt("/assets"); await moveTo(800, 400); await wait(3400);
+    await consoleAt("/apis"); await moveTo(900, 380); await wait(4200);
+    await consoleAt("/vulnerabilities"); await moveTo(1200, 520); await wait(4600);
   });
 
-  await scene("apis", async () => {
-    await nav("API Inventory");
-    await cap("<b>6 APIs</b> found across REST, SOAP and GraphQL. 5 are not in the bank's API catalogue");
-    await moveTo(900, 420); await wait(4200);
-  });
-
-  await scene("cves", async () => {
-    await nav("CVE Intelligence");
-    await cap("A version-matching scanner reports <b>23 CVEs</b>. Each is scored for whether it really applies here");
-    await moveTo(1200, 520); await wait(3000);
-    await scroll(1500, 2600);
-    await cap("<b>5 are suppressed</b>, each with a written reason. Struck out, not hidden");
-    await moveTo(1250, 640); await wait(4200);
-  });
-
-  await scene("supply", async () => {
-    await nav("Supply Chain");
-    await cap("<b>17 third parties</b> mapped from scripts, DNS, mail and hosting records");
-    await moveTo(760, 330); await wait(3200);
-    await cap("Top vendor risk: a <b>payment script on the netbanking login page</b>. If compromised, it can skim credentials and OTPs");
-    await click('button:has-text("Razorpay")', { after: 600 });
-    await moveTo(1380, 330); await wait(3400);
-    await click('button:has-text("Microsoft 365")', { after: 600 });
-    await scroll(-2000, 400); await moveTo(1380, 520); await wait(3600); // vendor KEV record
-    await scroll(700, 1800); await moveTo(800, 500); await wait(4200);  // software dependencies
+  await scene("demo-dashboard", async () => {
+    await source("Synthetic");
+    await consoleAt("/dashboard"); await moveTo(900, 300); await wait(2600);
+    await scroll(330, 1200); await moveTo(900, 420); await wait(3400);
   });
 
   await scene("threat", async () => {
     await nav("Threat Intelligence");
-    await moveTo(760, 300); await wait(3200);
-    await click("tbody tr >> nth=0", { after: 900 });
-    await moveTo(900, 520); await wait(4200);
-    await click("tbody tr >> nth=2", { after: 900 });
-    await moveTo(900, 600); await wait(4200);
+    await moveTo(760, 300); await wait(2400);
+    await click("tbody tr >> nth=0", { after: 900 }); await moveTo(900, 520); await wait(3600);
+    await click("tbody tr >> nth=2", { after: 900 }); await moveTo(900, 600); await wait(3400);
   });
 
-  await scene("graph", async () => {
-    await nav("Attack Graph");
-    await cap("One <b>attack-surface graph</b>: organisation, assets, technologies, CVEs and vendors");
-    await moveTo(820, 520); await wait(3000);
-    await cap("A forgotten dev server reaches <b>netbanking</b> through a shared TLS certificate: blast radius 4");
-    await click(p.locator('button:has-text("dev-loans")').first(), { after: 5200 });
+  await scene("supply", async () => {
+    await nav("Supply Chain");
+    await click('button:has-text("Razorpay")', { after: 600 }); await moveTo(1380, 330); await wait(3000);
+    await scroll(700, 1600); await moveTo(800, 500); await wait(3600);
   });
 
   await scene("risk", async () => {
-    await nav("Risk Queue");
-    await cap("<b>53 findings</b> ranked 0 to 100 by severity, exploitability, exposure and business criticality");
-    await moveTo(900, 420); await wait(3000);
-    await cap("Each finding shows <b>why it scored that way</b> and what to do next");
+    await nav("Risk Queue"); await moveTo(900, 420); await wait(1800);
     await click("tbody tr >> nth=0", { after: 1200 });
-    await moveTo(1300, 420); await wait(4200);                      // validation state + AI analyst
-    await p.evaluate(() => document.querySelector(".fixed.inset-0 > div")?.scrollBy(0, 900)); await wait(1200);
+    await moveTo(1300, 420); await wait(4200);
+    await p.evaluate(() => document.querySelector(".fixed.inset-0 > div")?.scrollBy(0, 900)); await wait(1000);
     await click('.fixed.inset-0 button:has-text("acknowledged")', { after: 900 });
-    await click('.fixed.inset-0 input[placeholder^="Owner"]', { after: 200 });
-    await p.keyboard.type("netbanking-ops", { delay: 70 }); await p.keyboard.press("Tab"); await wait(1800);
-    await p.keyboard.press("Escape");
-    await p.mouse.click(200, 450); await wait(600);                   // close the drawer
-  });
-
-  await scene("monitoring", async () => {
-    await nav("Change Monitoring");
-    await cap("<b>Scan-to-scan diff</b>: 8 changes, 7 new risks. Alerts fire on new risk, not on every change", "Caught here: a look-alike KYC domain and a dangling CNAME open to sub-domain takeover.");
-    await moveTo(1250, 420); await wait(6500);
+    await p.keyboard.press("Escape"); await p.mouse.click(200, 450); await wait(500);
   });
 
   await scene("reports", async () => {
-    await nav("Reports");
-    await cap("Board PDF and findings CSV exports for GRC or SIEM import");
-    await moveTo(820, 360); await wait(2600); await moveTo(1300, 600); await wait(2200);
-    await scroll(700, 1600); await wait(3600);                         // audit trail
+    await nav("Reports"); await moveTo(820, 360); await wait(2200);
+    await scroll(700, 1400); await wait(3000);
   });
 
-  await scene("live-estate", async () => {
-    await nav("Engine & Scans");
-    await click('button:has-text("ishan-gupta.dev")', { after: 2200 });
-    await nav("Dashboard"); await moveTo(900, 300); await wait(4200);
-    await nav("API Inventory"); await moveTo(900, 380); await wait(4200);
-    await nav("CVE Intelligence"); await moveTo(1200, 520); await wait(4600);
-  });
-
-  await scene("live-aubank", async () => {
-    // AU Bank: passive discovery + one rate-limited page load per host. The threat-intel page is deliberately not shown.
-    await nav("Engine & Scans");
-    await click('button:has-text("aubank.in")', { after: 2400 });
-    await nav("Dashboard"); await moveTo(900, 300); await wait(4200);
-    await nav("Assets & Attribution"); await moveTo(800, 420); await wait(3600);
-    await nav("CVE Intelligence"); await moveTo(1200, 300); await wait(2600);
-    await scroll(900, 2000); await moveTo(1250, 560); await wait(3800);   // 16 candidates, none raised, each with its reason
-    await nav("Supply Chain"); await moveTo(900, 420); await wait(3600);
-    await nav("Engine & Scans");
-    await click('button:has-text("Synthetic")', { after: 1500 }).catch(() => {});
+  await scene("aubank", async () => {
+    // AU Bank: the old domain redirects to the new RBI .bank.in domain; then SurfaceIQ's view (passive + light scan)
+    await site("https://aubank.in/", { after: 3200 });
+    await p.evaluate(() => window.__card("Real target: AU Bank", ["typed: aubank.in", "landed: " + location.host, "&rarr; the bank has moved to RBI's .bank.in registry;", "SurfaceIQ follows it and scans both"])).catch(() => {});
+    await wait(5600);
+    await source("au.bank.in");
+    await consoleAt("/dashboard"); await moveTo(900, 300); await wait(4000);
+    await consoleAt("/assets"); await moveTo(800, 420); await wait(3400);
+    await consoleAt("/vulnerabilities"); await moveTo(1200, 300); await wait(2200); await scroll(900, 1800); await wait(3000);
+    await consoleAt("/supply-chain"); await moveTo(900, 420); await wait(3400);
+    await source("Synthetic");
   });
 
   await scene("end", async () => {
@@ -220,7 +195,7 @@ const OVERLAY = `
       `<h1>SurfaceIQ</h1><h2>See your bank the way attackers do</h2>
        <p class="t">Ishan Gupta &nbsp;·&nbsp; Parv Mittal &nbsp;·&nbsp; Aniket Chawardol &nbsp;·&nbsp; Priyansh Kumar</p>
        <p>AU Small Finance Bank &nbsp;·&nbsp; Aureka hackathon &nbsp;·&nbsp; Use Case 4</p>
-       <p>Shown: a fictional bank, a live scan of our own test estate, and AU Bank (passive + one rate-limited page load per host).</p>`));
+       <p>Shown: a live scan of our own test estate, a fictional demo bank, and AU Bank (passive + one rate-limited page load per host).</p>`));
     await wait(700);
     await wait(6000); // keeps frames flowing on the end card
   });
