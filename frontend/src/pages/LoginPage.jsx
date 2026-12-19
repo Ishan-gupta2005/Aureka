@@ -13,12 +13,12 @@ export default function LoginPage() {
           <h2 className="text-4xl font-bold text-white">Know your surface<br /><span className="text-emerald-400">before attackers do</span></h2>
           <p className="mt-4 max-w-md text-slate-400">Passive discovery, AI attribution, CVE applicability and third-party supply-chain intelligence for banks.</p>
           <div className="mt-10 grid max-w-md grid-cols-2 gap-4">
-            {[["6/6", "UC4 tasks"], ["100+", "Discovery modules"], ["3", "Threat-intel feeds"], ["0", "Intrusive probes"]].map(([v, l]) => (
+            {[["6/6", "Core capabilities"], ["100+", "Discovery modules"], ["10+", "Intelligence sources"], ["0", "Intrusive probes"]].map(([v, l]) => (
               <div key={l} className="rounded-xl border border-slate-800 bg-slate-900/60 p-4"><p className="text-2xl font-bold text-emerald-400">{v}</p><p className="text-xs text-slate-500">{l}</p></div>
             ))}
           </div>
         </div>
-        <p className="text-xs text-slate-600">AU Bank Aureka · UC4 prototype</p>
+        <p className="text-xs text-slate-600">AU Bank Aureka · Prototype</p>
       </div>
       <div className="flex flex-1 items-center justify-center p-8">
         <div className="w-full max-w-md">

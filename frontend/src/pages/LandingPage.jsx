@@ -16,10 +16,10 @@ const features = [
   { Icon: ShieldCheckIcon, title: "Measured, not claimed", desc: "Scored against a known answer key: recall, precision, false positives and evidence quality, versus rule-based baselines." },
 ];
 const stats = [
-  { value: "7 / 7", label: "Roadmap phases covered" },
-  { value: "8 / 9", label: "Test-estate assets found from one domain" },
-  { value: "0", label: "Web requests to AU Bank in passive mode" },
-  { value: "100%", label: "Findings with evidence" },
+  { value: "6", label: "Core capabilities" },
+  { value: "3", label: "Scan profiles: passive · light · lab" },
+  { value: "10+", label: "Live intelligence sources" },
+  { value: "Local", label: "AI analyst, no data leaves" },
 ];
 const steps = [
   { num: "01", title: "Scope", desc: "Add authorised seed domains. Anything outside the allow-list is refused." },
@@ -105,7 +105,7 @@ export default function LandingPage() {
 
       <section id="features" className="border-t border-slate-800 bg-slate-900/30">
         <div className="mx-auto max-w-7xl px-6 py-24">
-          <div className="text-center"><p className="text-sm font-semibold uppercase tracking-wider text-emerald-400">What We Offer</p><h2 className="mt-2 text-3xl font-bold sm:text-4xl">All six UC4 capabilities, one console</h2></div>
+          <div className="text-center"><p className="text-sm font-semibold uppercase tracking-wider text-emerald-400">What We Offer</p><h2 className="mt-2 text-3xl font-bold sm:text-4xl">Six capabilities, one console</h2></div>
           <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {features.map((f) => (
               <div key={f.title} className="rounded-2xl border border-slate-800 bg-slate-900/50 p-6 transition hover:border-emerald-500/30">
@@ -138,7 +138,7 @@ export default function LandingPage() {
       <footer className="border-t border-slate-800 bg-slate-900/50">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row">
           <div className="flex items-center gap-2"><img src="/logo.svg" alt="SurfaceIQ" className="h-7 w-7" /><span className="font-semibold">SurfaceIQ</span></div>
-          <p className="text-sm text-slate-500">Built by Ishan Gupta, Parv Mittal, Aniket Chawardol and Priyansh Kumar for AU Bank Aureka · UC4</p>
+          <p className="text-sm text-slate-500">Built by Ishan Gupta, Parv Mittal, Aniket Chawardol and Priyansh Kumar for AU Bank Aureka</p>
         </div>
       </footer>
     </div>

@@ -124,7 +124,7 @@ export default function ThreatIntelPage() {
               ))}
             </ul>
           </Card>
-          <Card title="Rules we follow" hint="AU Bank roadmap §6 guardrails">
+          <Card title="Rules we follow">
             <ul className="list-disc space-y-1.5 pl-4 text-xs text-slate-400">
               <li>Lawful, public sources only: no purchased breach data, no leaked credentials, no logins to criminal sites.</li>
               <li>Look-alike checks use DNS only; nothing is fetched from suspect sites.</li>
