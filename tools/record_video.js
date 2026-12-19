@@ -53,7 +53,7 @@ const OVERLAY = `
 
 (async () => {
   const browser = await chromium.launch({ channel: "chrome", headless: true });
-  const ctx = await browser.newContext({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1.2 });
+  const ctx = await browser.newContext({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1.2, acceptDownloads: true });
   await ctx.addInitScript(OVERLAY);
   const p = await ctx.newPage();
   const cdp = await ctx.newCDPSession(p);
@@ -193,6 +193,20 @@ const OVERLAY = `
     await scroll(700, 1600); await moveTo(800, 500); await wait(3600);
   });
 
+  await scene("ai", async () => {
+    // where the AI is: the CVE page shows the local LLM analyst's verdict next to the applicability model
+    await nav("CVE Intelligence"); await moveTo(1180, 470); await wait(1200);
+    await p.evaluate(() => window.__card("Where the AI is", [
+      "&bull; Attribution model: 9 signals decide what belongs to the bank",
+      "&bull; Environment classifier: Prod / UAT / QA / Dev / Test / Sandbox",
+      "&bull; CVE applicability model: does the CVE really apply here?",
+      "&bull; <b>Local LLM analyst</b> (qwen3.5:2b on our machine): second opinion",
+      "&nbsp;&nbsp;with cited evidence and what it can't confirm",
+      "&bull; Look-alike classifier for threat-intel domains"])).catch(() => {});
+    await wait(7500);
+    await p.evaluate(() => document.getElementById("siq-card")?.remove()).catch(() => {});
+  });
+
   await scene("risk", async () => {
     await nav("Risk Queue"); await moveTo(900, 420); await wait(1800);
     await click("tbody tr >> nth=0", { after: 1200 });
@@ -212,8 +226,23 @@ const OVERLAY = `
   });
 
   await scene("reports", async () => {
-    await nav("Reports"); await moveTo(820, 360); await wait(2200);
-    await scroll(700, 1400); await wait(3000);
+    await nav("Reports"); await moveTo(820, 360); await wait(1600);
+    // download the board PDF exactly as a user would, then show its real pages
+    const pdfPath = path.join(work, "board-report.pdf");
+    const btn = p.locator('button:has-text("Download")').first();
+    const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 20000 }), click(btn, { after: 600 })]);
+    await dl.saveAs(pdfPath);
+    const pages = JSON.parse(execFileSync("python", ["-c",
+      "import sys,json,base64,pymupdf as m;d=m.open(sys.argv[1]);print(json.dumps([base64.b64encode(pg.get_pixmap(dpi=110).tobytes('png')).decode() for pg in d][:3]))",
+      pdfPath], { maxBuffer: 64 * 1024 * 1024 }).toString());
+    await p.setContent(`<html><body style="margin:0;background:#1e293b;padding:34px 40px">
+      <div style="color:#94a3b8;font:15px Segoe UI,sans-serif;margin-bottom:14px">${dl.suggestedFilename()} &middot; downloaded from the Reports page</div>
+      <div id="pages" style="display:flex;gap:26px">${pages.map((b) => `<img src="data:image/png;base64,${b}" style="width:560px;box-shadow:0 10px 30px #0008;background:#fff">`).join("")}</div></body></html>`);
+    await wait(1000); await moveTo(500, 500); await wait(4200);
+    for (let i = 0; i < 30; i++) { await p.evaluate(() => window.scrollBy(0, 12)); await wait(40); }
+    await wait(3000);
+    await p.goBack().catch(() => {});
+    await consoleAt("/reports"); await scroll(700, 1400); await wait(2600);   // audit trail
   });
 
   await scene("aubank", async () => {

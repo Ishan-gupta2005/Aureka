@@ -69,7 +69,7 @@ Upload `video/SurfaceIQ_demo_final.mp4` as an unlisted YouTube video or a Google
 
 ## Demo Link
 
-https://surfaceiq-demo.vercel.app (the console on the fictional bank; click **Open Console**, then **Enter demo console**)
+https://surfaceiq-demo.vercel.app (the console on the fictional bank; click **Open Console**, then **Enter demo console**). It's a **static snapshot**: Vercel hosts only the web console, which falls back to a bundled copy of the analysis. Scanning, the API, workflow persistence and the audit trail run on our own machine (FastAPI + the engine in Linux/WSL), so no scanner is exposed on the internet. On the static demo, workflow decisions are saved in your browser and exports are generated in the browser.
 
 ## Source Code
 

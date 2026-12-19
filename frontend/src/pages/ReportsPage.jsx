@@ -1,5 +1,4 @@
-import { jsPDF } from "jspdf";
-import autoTable from "jspdf-autotable";
+import { boardReport } from "../utils/boardReport";
 import { useEffect, useState } from "react";
 import { DocumentArrowDownIcon, TableCellsIcon, ShieldCheckIcon, ServerStackIcon, TicketIcon, ClipboardDocumentListIcon } from "@heroicons/react/24/outline";
 import { useResult, useWorkflow, fetchAudit } from "../api/siq";
@@ -72,20 +71,9 @@ export default function ReportsPage() {
       d.findings.map((f) => [f.id, f.priority, f.score, f.host, f.type, f.title, f.confidence, f.validation_state, wf.items[f.id]?.status || "open", wf.items[f.id]?.owner || "", f.evidence.join(" | ")]));
     download("surfaceiq-findings.csv", rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n"), "text/csv");
   };
-  const pdf = () => {
-    const doc = new jsPDF({ orientation: "landscape" });
-    doc.setFontSize(18); doc.text("SurfaceIQ - External Attack Surface Report", 14, 16);
-    doc.setFontSize(10);
-    doc.text(`${d.org.name} | scan ${d.scan.id} | generated ${new Date().toLocaleString()}`, 14, 23);
-    const s = d.summary;
-    doc.text(`Assets ${s.assets_owned} (shadow ${s.shadow_assets}) | P1 ${s.p1} | P2 ${s.p2} | KEV applicable ${s.cve_kev_applicable} | third parties ${s.third_parties} | new since last scan ${s.new_findings}`, 14, 29);
-    autoTable(doc, { startY: 34, head: [["Pri", "Score", "Asset", "Type", "Finding", "Evidence"]],
-      body: d.findings.map((f) => [f.priority, f.score, f.host, f.type, f.title, f.evidence.slice(0, 2).join("; ")]),
-      styles: { fontSize: 7 }, headStyles: { fillColor: [16, 185, 129] } });
-    doc.save("surfaceiq-report.pdf");
-  };
+  const pdf = () => boardReport(d, wf.items).save(`surfaceiq-report-${(d.org.seed_domains[0] || "org").replace(/\./g, "-")}.pdf`);
   const items = [
-    { t: "Executive / board PDF", d: "Risk summary, P1/P2 queue with evidence — audit-ready", Icon: DocumentArrowDownIcon, f: pdf },
+    { t: "Executive / board PDF", d: "Summary, top risks with validation, AI verdict and recommended action, threat intel, supply chain, changes, method", Icon: DocumentArrowDownIcon, f: pdf },
     { t: "Findings CSV", d: "Every finding with score, confidence and evidence for SIEM / GRC import", Icon: TableCellsIcon, f: csv },
     { t: "SIEM feed (CEF)", d: "One Common Event Format line per finding, for Splunk, QRadar or ArcSight", Icon: ServerStackIcon,
       f: () => download("surfaceiq-findings.cef", toCef(d.findings), "text/plain") },
