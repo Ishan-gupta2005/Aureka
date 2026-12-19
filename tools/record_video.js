@@ -153,10 +153,31 @@ const OVERLAY = `
     await consoleAt("/vulnerabilities"); await moveTo(1200, 520); await wait(4600);
   });
 
+  await scene("eval", async () => {
+    // the scorecard against the test estate's answer key (real output of python -m ai.eval)
+    const txt = fs.readFileSync(path.join(__dirname, "video", "eval_estate.txt"), "utf8").trim().split(/\r?\n/);
+    const cmd = txt[0], rows = txt.slice(1).filter((l) => l.startsWith("|") && !/^\|---/.test(l)).map((l) => l.split("|").slice(1, -1).map((c) => c.trim()));
+    const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    await p.setContent(`<html><body style="margin:0;background:#0b1020;color:#cbd5e1;font:20px/1.6 Consolas,monospace;padding:50px 60px">
+      <div style="color:#34d399;margin-bottom:26px">${esc(cmd)}</div>
+      <table style="border-collapse:collapse;width:100%;font:21px/1.5 'Segoe UI',sans-serif">${rows.map((r, i) => `<tr style="border-bottom:1px solid #1f2a44">${
+        r.map((c, j) => `<${i ? "td" : "th"} style="padding:12px 16px;text-align:left;${i ? "" : "color:#64748b;font-size:15px;text-transform:uppercase"}${j === 1 && i ? ";color:#34d399;font-weight:700" : ""}">${esc(c)}</${i ? "td" : "th"}>`).join("")}</tr>`).join("")}</table>
+      <div style="margin-top:24px;color:#64748b;font-size:15px">Scored against the known answer key of our own test estate (9 assets)</div></body></html>`);
+    await wait(800); await moveTo(900, 450); await wait(7000);
+  });
+
   await scene("demo-dashboard", async () => {
     await source("Synthetic");
     await consoleAt("/dashboard"); await moveTo(900, 300); await wait(2600);
     await scroll(330, 1200); await moveTo(900, 420); await wait(3400);
+  });
+
+  await scene("shadow-graph", async () => {
+    await nav("Assets & Attribution");
+    await click('button:has-text("Shadow (not in CMDB)")', { after: 900 });
+    await click("text=uat-netbanking.nimbussfb.example", { after: 900 }); await moveTo(1380, 330); await wait(3600);
+    await nav("Attack Graph"); await moveTo(820, 520); await wait(2200);
+    await click(p.locator('button:has-text("dev-loans")').first(), { after: 4800 });
   });
 
   await scene("threat", async () => {
@@ -179,6 +200,15 @@ const OVERLAY = `
     await p.evaluate(() => document.querySelector(".fixed.inset-0 > div")?.scrollBy(0, 900)); await wait(1000);
     await click('.fixed.inset-0 button:has-text("acknowledged")', { after: 900 });
     await p.keyboard.press("Escape"); await p.mouse.click(200, 450); await wait(500);
+  });
+
+  await scene("monitoring-scope", async () => {
+    await nav("Change Monitoring"); await moveTo(900, 360); await wait(3800);   // new assets (48 h) with AI provenance
+    await scroll(600, 1400); await wait(2400);
+    await nav("Engine & Scans");                                               // anything outside the allow-list is refused
+    await click('input[placeholder="domain.tld"]', { after: 300 });
+    await p.keyboard.type("example.com", { delay: 80 });
+    await click('button:has-text("Discover")', { after: 3200 });
   });
 
   await scene("reports", async () => {

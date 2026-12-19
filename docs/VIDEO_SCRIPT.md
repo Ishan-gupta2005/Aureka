@@ -1,6 +1,6 @@
 # SurfaceIQ: prototype video script (about 90 seconds)
 
-> The submitted video (`video/SurfaceIQ_demo_final.mp4`, about 3 min 40 s: a recorded CLI run, the real test-estate sites mapped to SurfaceIQ findings, the product on a fictional bank, then AU Bank: its real redirects to au.bank.in and the passive + light scan) is based on a recording from `tools/record_video.js`, which follows this shot list. The table below is the voice-over version for a manual recording.
+> The submitted video (`video/SurfaceIQ_demo_final.mp4`, about 4 min 30 s: a recorded CLI run, the real test-estate sites mapped to SurfaceIQ findings, the evaluation scorecard, the product on a fictional bank (shadow assets, attack graph, threat intel, supply chain, AI analyst, change monitoring, scope refusal, exports and audit), then AU Bank: its real redirects to au.bank.in and the passive + light scan) is based on a recording from `tools/record_video.js`, which follows this shot list. The table below is the voice-over version for a manual recording.
 
 Record at 1440×900 or larger, browser zoom 100%. Before recording, open http://localhost:3100 in a fresh tab.
 

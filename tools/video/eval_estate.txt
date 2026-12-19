@@ -1,0 +1,10 @@
+$ python -m ai.eval data/test_estate/ground_truth.json data/live/ishan-gupta.dev/result.json --md
+| Measure | Result | Detail |
+|---|---|---|
+| Discovery recall | 89% (8/9) | missed: corp.ishan-gupta.dev |
+| Discovery precision | 100% | extra: none |
+| Duplicate rate | 0% | 11 duplicate reports merged across engines |
+| Attribution accuracy | 100% (n=8) | attributed assets with evidence: 100% |
+| Environment accuracy: model | 100% (n=8) | rule baseline (hostname keywords): 25% |
+| CVE reports: version-match baseline | 6 | model keeps 4, suppresses 2 (33% fewer to triage) |
+| Findings with reproducible evidence | 100% | validation: inferred 4, observed 5, contradicted 1 |
