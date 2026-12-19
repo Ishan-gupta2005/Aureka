@@ -34,8 +34,8 @@
         "confidence": 0.77,
         "drivers": [
           "loans",
-          "bank",
-          "savings"
+          "savings",
+          "bank"
         ],
         "non_prod_exposed": false
       },
@@ -198,8 +198,8 @@
         "confidence": 0.82,
         "drivers": [
           "loans",
-          "bank",
-          "savings"
+          "savings",
+          "bank"
         ],
         "non_prod_exposed": false
       },
@@ -341,8 +341,8 @@
         "confidence": 0.96,
         "drivers": [
           "login",
-          "banking",
-          "internet"
+          "internet",
+          "banking"
         ],
         "non_prod_exposed": false
       },
@@ -489,8 +489,8 @@
         "environment": "Production",
         "confidence": 0.71,
         "drivers": [
-          "kong",
           "bearer",
+          "kong",
           "api"
         ],
         "non_prod_exposed": false
@@ -577,8 +577,8 @@
         "environment": "UAT",
         "confidence": 0.95,
         "drivers": [
-          "host_uat",
           "uat",
+          "host_uat",
           "swagger"
         ],
         "non_prod_exposed": true
@@ -1146,8 +1146,8 @@
         "confidence": 0.88,
         "drivers": [
           "kyc",
-          "cloudflare",
-          "video"
+          "video",
+          "cloudflare"
         ],
         "non_prod_exposed": false
       },
@@ -1230,8 +1230,8 @@
         "confidence": 0.96,
         "drivers": [
           "login",
-          "remote",
-          "vpn"
+          "vpn",
+          "remote"
         ],
         "non_prod_exposed": false
       },
@@ -2090,8 +2090,8 @@
         "confidence": 0.75,
         "drivers": [
           "iis",
-          "api",
-          "partner"
+          "partner",
+          "api"
         ],
         "non_prod_exposed": false
       },
@@ -2184,8 +2184,8 @@
         "environment": "Sandbox",
         "confidence": 0.91,
         "drivers": [
-          "sandbox",
           "developer",
+          "sandbox",
           "host_sandbox"
         ],
         "non_prod_exposed": true
@@ -2531,8 +2531,8 @@
         "confidence": 0.9,
         "drivers": [
           "login",
-          "lb",
-          "mgmt"
+          "mgmt",
+          "lb"
         ],
         "non_prod_exposed": false
       },
@@ -2570,12 +2570,13 @@
           "kev": true,
           "kev_ransomware": "Known",
           "applicability": 0.17,
-          "verdict": "possible",
-          "suppressed": false,
+          "verdict": "unverified",
+          "suppressed": true,
           "reasoning": [
             "Product detected but version not observable \u2014 cannot confirm affected range",
             "Technology detection confidence 0.60",
-            "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'"
+            "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'",
+            "Not raised as a finding: without a version the affected range can't be checked, and no other evidence supports it. Re-checked automatically when a version is observed."
           ]
         },
         {
@@ -2590,12 +2591,13 @@
           "kev": true,
           "kev_ransomware": "Known",
           "applicability": 0.17,
-          "verdict": "possible",
-          "suppressed": false,
+          "verdict": "unverified",
+          "suppressed": true,
           "reasoning": [
             "Product detected but version not observable \u2014 cannot confirm affected range",
             "Technology detection confidence 0.60",
-            "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'"
+            "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'",
+            "Not raised as a finding: without a version the affected range can't be checked, and no other evidence supports it. Re-checked automatically when a version is observed."
           ]
         },
         {
@@ -2653,7 +2655,7 @@
       },
       "title": "BIG-IP&reg;- Redirect",
       "risk_max": 75,
-      "finding_count": 5,
+      "finding_count": 3,
       "first_seen": "2026-12-08T02:00:00+00:00",
       "last_seen": "2026-12-09T02:00:00+00:00"
     },
@@ -3287,7 +3289,7 @@
       "score": 75,
       "priority": "P2",
       "evidence": [
-        "classifier drivers: host_uat, uat, swagger"
+        "classifier drivers: uat, host_uat, swagger"
       ],
       "confidence": 0.89,
       "breakdown": {
@@ -3476,7 +3478,7 @@
       "score": 69,
       "priority": "P2",
       "evidence": [
-        "classifier drivers: sandbox, developer, host_sandbox"
+        "classifier drivers: developer, sandbox, host_sandbox"
       ],
       "confidence": 0.8,
       "breakdown": {
@@ -3817,80 +3819,6 @@
         "applicability": "likely (0.4)"
       },
       "validation_state": "inferred"
-    },
-    {
-      "id": "lb-mgmt.nimbussfb.example|cve|CVE-2021-41773",
-      "host": "lb-mgmt.nimbussfb.example",
-      "type": "Vulnerability",
-      "title": "CVE-2021-41773 \u2014 Apache HTTP Server path traversal / RCE",
-      "score": 61,
-      "priority": "P2",
-      "evidence": [
-        "Product detected but version not observable \u2014 cannot confirm affected range",
-        "Technology detection confidence 0.60",
-        "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'"
-      ],
-      "confidence": 0.16,
-      "breakdown": {
-        "severity (CVSS)": 9.8,
-        "EPSS": 0.99992,
-        "CISA KEV": true,
-        "exposure": "internet-facing / login/admin surface",
-        "business criticality": "high (not in CMDB; exposes a login surface)",
-        "applicability": "possible (0.17)"
-      },
-      "validation_state": "inferred",
-      "ai": {
-        "verdict": "possible",
-        "confidence": 0.6,
-        "summary": "Apache HTTP Server is detected on lb-mgmt.nimbussfb.example, but the exact version prevents confirming if CVE-2021-41773 applies.",
-        "reasons": [
-          "Model note states version not observable, preventing range confirmation.",
-          "Server header indicates Apache but no specific version details are provided.",
-          "Evidence [3] explicitly notes the inability to confirm affected range due to missing version data."
-        ],
-        "uncertain": [],
-        "model": "qwen3.5:2b",
-        "fallback": false
-      }
-    },
-    {
-      "id": "lb-mgmt.nimbussfb.example|cve|CVE-2021-42013",
-      "host": "lb-mgmt.nimbussfb.example",
-      "type": "Vulnerability",
-      "title": "CVE-2021-42013 \u2014 Apache HTTP Server path traversal / RCE (incomplete fix of CVE-2021-41773)",
-      "score": 61,
-      "priority": "P2",
-      "evidence": [
-        "Product detected but version not observable \u2014 cannot confirm affected range",
-        "Technology detection confidence 0.60",
-        "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'"
-      ],
-      "confidence": 0.16,
-      "breakdown": {
-        "severity (CVSS)": 9.8,
-        "EPSS": 0.99964,
-        "CISA KEV": true,
-        "exposure": "internet-facing / login/admin surface",
-        "business criticality": "high (not in CMDB; exposes a login surface)",
-        "applicability": "possible (0.17)"
-      },
-      "validation_state": "inferred",
-      "ai": {
-        "verdict": "possible",
-        "confidence": 0.6,
-        "summary": "Apache server detected on port 443, but CVE-2021-42013 cannot be confirmed as it requires a specific version range that is not observable.",
-        "reasons": [
-          "Model note states version not observable, preventing range confirmation.",
-          "Server header indicates Apache but no specific version details provided.",
-          "Evidence [3] explicitly notes inability to confirm affected range due to missing version data."
-        ],
-        "uncertain": [
-          "Specific Apache HTTP Server version number is not visible in the evidence."
-        ],
-        "model": "qwen3.5:2b",
-        "fallback": false
-      }
     },
     {
       "id": "vendor|Google Tag Manager",
@@ -6085,22 +6013,22 @@
       },
       {
         "from": "nimbussfb.example",
-        "to": "loans.nimbussfb.example",
-        "rel": "SHARES_CERT"
-      },
-      {
-        "from": "nimbussfb.example",
-        "to": "dev-loans.nimbussfb.example",
-        "rel": "SHARES_CERT"
-      },
-      {
-        "from": "nimbussfb.example",
         "to": "netbanking.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
         "from": "nimbussfb.example",
         "to": "www.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "nimbussfb.example",
+        "to": "loans.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "nimbussfb.example",
+        "to": "dev-loans.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
@@ -6130,22 +6058,22 @@
       },
       {
         "from": "www.nimbussfb.example",
-        "to": "loans.nimbussfb.example",
-        "rel": "SHARES_CERT"
-      },
-      {
-        "from": "www.nimbussfb.example",
-        "to": "dev-loans.nimbussfb.example",
-        "rel": "SHARES_CERT"
-      },
-      {
-        "from": "www.nimbussfb.example",
         "to": "netbanking.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
         "from": "www.nimbussfb.example",
         "to": "nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "www.nimbussfb.example",
+        "to": "loans.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "www.nimbussfb.example",
+        "to": "dev-loans.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
@@ -6170,12 +6098,7 @@
       },
       {
         "from": "netbanking.nimbussfb.example",
-        "to": "loans.nimbussfb.example",
-        "rel": "SHARES_CERT"
-      },
-      {
-        "from": "netbanking.nimbussfb.example",
-        "to": "dev-loans.nimbussfb.example",
+        "to": "www.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
@@ -6185,7 +6108,12 @@
       },
       {
         "from": "netbanking.nimbussfb.example",
-        "to": "www.nimbussfb.example",
+        "to": "loans.nimbussfb.example",
+        "rel": "SHARES_CERT"
+      },
+      {
+        "from": "netbanking.nimbussfb.example",
+        "to": "dev-loans.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
@@ -6270,12 +6198,12 @@
       },
       {
         "from": "loans.nimbussfb.example",
-        "to": "dev-loans.nimbussfb.example",
+        "to": "netbanking.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
         "from": "loans.nimbussfb.example",
-        "to": "netbanking.nimbussfb.example",
+        "to": "www.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
@@ -6285,7 +6213,7 @@
       },
       {
         "from": "loans.nimbussfb.example",
-        "to": "www.nimbussfb.example",
+        "to": "dev-loans.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
@@ -6300,12 +6228,12 @@
       },
       {
         "from": "dev-loans.nimbussfb.example",
-        "to": "loans.nimbussfb.example",
+        "to": "netbanking.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
         "from": "dev-loans.nimbussfb.example",
-        "to": "netbanking.nimbussfb.example",
+        "to": "www.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
@@ -6315,7 +6243,7 @@
       },
       {
         "from": "dev-loans.nimbussfb.example",
-        "to": "www.nimbussfb.example",
+        "to": "loans.nimbussfb.example",
         "rel": "SHARES_CERT"
       },
       {
@@ -6517,16 +6445,6 @@
         "from": "lb-mgmt.nimbussfb.example",
         "to": "tech:apache:http_server:?",
         "rel": "RUNS"
-      },
-      {
-        "from": "tech:apache:http_server:?",
-        "to": "cve:CVE-2021-41773",
-        "rel": "VULNERABLE_TO"
-      },
-      {
-        "from": "tech:apache:http_server:?",
-        "to": "cve:CVE-2021-42013",
-        "rel": "VULNERABLE_TO"
       },
       {
         "from": "nimbusmicrofin.example",
@@ -6987,18 +6905,16 @@
         "validation_state": "inferred",
         "ai": {
           "verdict": "applies",
-          "confidence": 0.8,
-          "summary": "CVE-2021-41773 (Apache HTTP Server path traversal / RCE) applies to dev-loans.nimbussfb.example: observed version 2.4.49 is inside the affected range.",
+          "confidence": 0.95,
+          "summary": "CVE-2021-41773 applies to dev-loans.nimbussfb.example as Apache/2.4.49 is present on port 80 within the affected version range.",
           "reasons": [
-            "Observed version 2.4.49 is inside the affected range",
-            "CVE-2021-41773 is in CISA KEV (actively exploited); CVSS 9.8"
+            "Apache/2.4.49 detected on open port 80 is within affected range.",
+            "Model confidence of 0.95 confirms technology presence and version validity.",
+            "No evidence indicates the specific path traversal vulnerability is mitigated or absent in this context."
           ],
-          "uncertain": [
-            "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'",
-            "No precondition check was given; exposure of the vulnerable component is assumed"
-          ],
-          "model": "rules",
-          "fallback": true
+          "uncertain": [],
+          "model": "qwen3.5:2b",
+          "fallback": false
         }
       },
       {
@@ -7025,18 +6941,15 @@
         "validation_state": "inferred",
         "ai": {
           "verdict": "applies",
-          "confidence": 0.8,
-          "summary": "CVE-2021-42013 (Apache HTTP Server path traversal / RCE (incomplete fix of CVE-2021-41773)) applies to dev-loans.nimbussfb.example: observed version 2.4.49 is inside the affected range.",
+          "confidence": 0.95,
+          "summary": "Apache HTTP Server version 2.4.49 is confirmed present on dev-loans.nimbussfb.example, matching the affected range for CVE-2021-42013.",
           "reasons": [
-            "Observed version 2.4.49 is inside the affected range",
-            "CVE-2021-42013 is in CISA KEV (actively exploited); CVSS 9.8"
+            "Model note confirms observed version 2.4.49 is inside affected range.",
+            "Server header explicitly shows Apache/2.4.49 (Unix)."
           ],
-          "uncertain": [
-            "Cannot verify externally (prior 0.8): Files outside docroot not protected by 'Require all denied'",
-            "No precondition check was given; exposure of the vulnerable component is assumed"
-          ],
-          "model": "rules",
-          "fallback": true
+          "uncertain": [],
+          "model": "qwen3.5:2b",
+          "fallback": false
         }
       },
       {
@@ -7151,13 +7064,13 @@
     "engine_findings_added": 0,
     "duplicates_removed": 0,
     "findings_observed": 24,
-    "findings_inferred": 29,
+    "findings_inferred": 27,
     "cve_candidates": 23,
-    "cve_suppressed": 5,
+    "cve_suppressed": 7,
     "cve_kev_applicable": 10,
-    "findings": 53,
+    "findings": 51,
     "p1": 10,
-    "p2": 32,
+    "p2": 30,
     "changes": 8,
     "new_findings": 7,
     "cmdb_loaded": true,
@@ -7477,7 +7390,7 @@
     }
   ],
   "ai_analyst": {
-    "generated_at": "2026-12-18T18:11:01+00:00",
+    "generated_at": "2026-12-19T17:32:11+00:00",
     "model": "qwen3.5:2b",
     "llm_available": true,
     "tasks": 25,

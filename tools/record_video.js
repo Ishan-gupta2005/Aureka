@@ -199,6 +199,17 @@ const OVERLAY = `
     await nav("Dashboard"); await moveTo(900, 300); await wait(4200);
     await nav("API Inventory"); await moveTo(900, 380); await wait(4200);
     await nav("CVE Intelligence"); await moveTo(1200, 520); await wait(4600);
+  });
+
+  await scene("live-aubank", async () => {
+    // AU Bank: passive discovery + one rate-limited page load per host. The threat-intel page is deliberately not shown.
+    await nav("Engine & Scans");
+    await click('button:has-text("aubank.in")', { after: 2400 });
+    await nav("Dashboard"); await moveTo(900, 300); await wait(4200);
+    await nav("Assets & Attribution"); await moveTo(800, 420); await wait(3600);
+    await nav("CVE Intelligence"); await moveTo(1200, 300); await wait(2600);
+    await scroll(900, 2000); await moveTo(1250, 560); await wait(3800);   // 16 candidates, none raised, each with its reason
+    await nav("Supply Chain"); await moveTo(900, 420); await wait(3600);
     await nav("Engine & Scans");
     await click('button:has-text("Synthetic")', { after: 1500 }).catch(() => {});
   });
@@ -209,7 +220,7 @@ const OVERLAY = `
       `<h1>SurfaceIQ</h1><h2>See your bank the way attackers do</h2>
        <p class="t">Ishan Gupta &nbsp;·&nbsp; Parv Mittal &nbsp;·&nbsp; Aniket Chawardol &nbsp;·&nbsp; Priyansh Kumar</p>
        <p>AU Small Finance Bank &nbsp;·&nbsp; Aureka hackathon &nbsp;·&nbsp; Use Case 4</p>
-       <p>Shown: a fictional bank, and a live scan of a test estate on our own domain.</p>`));
+       <p>Shown: a fictional bank, a live scan of our own test estate, and AU Bank (passive + one rate-limited page load per host).</p>`));
     await wait(700);
     await wait(6000); // keeps frames flowing on the end card
   });

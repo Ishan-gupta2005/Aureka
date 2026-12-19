@@ -467,5 +467,50 @@
   "summary": "The asset was discovered via ct_log_brand_watch and is hosted at DNS A 198.51.100.66 outside the seed domains. It is exposed as a likely impersonation due to matching brand keywords and favicon hash.",
   "model": "qwen3.5:2b",
   "fallback": false
+ },
+ "62be7ec19ad94ebf": {
+  "id": "cve:lb-mgmt.nimbussfb.example:CVE-2021-41773",
+  "task": "cve_applicability",
+  "verdict": "possible",
+  "confidence": 0.6,
+  "reasons": [
+   "Model note [3] states version not observable, preventing range confirmation.",
+   "Model note [5] indicates files outside docroot are not protected by 'Require all denied', suggesting potential bypass.",
+   "Model note [6] explicitly notes that without a version, the affected range cannot be checked.",
+   "Evidence [1] confirms Apache is present but provides no version details to validate CVE applicability."
+  ],
+  "evidence_used": [
+   3,
+   5,
+   6
+  ],
+  "uncertain": [
+   "Specific Apache HTTP Server version number"
+  ],
+  "summary": "CVE-2021-41773 likely applies as Apache is detected on the host but its specific version prevents confirming if it falls within the affected range.",
+  "model": "qwen3.5:2b",
+  "fallback": false
+ },
+ "719f7ec6f2db1aaf": {
+  "id": "cve:lb-mgmt.nimbussfb.example:CVE-2021-42013",
+  "task": "cve_applicability",
+  "verdict": "possible",
+  "confidence": 0.6,
+  "reasons": [
+   "Model note [3] states version not observable, preventing affected range confirmation.",
+   "Model note [5] indicates files outside docroot are not protected by 'Require all denied', suggesting potential bypass.",
+   "Model note [6] explicitly notes that without a version, the finding cannot be raised as a definitive finding."
+  ],
+  "evidence_used": [
+   3,
+   5,
+   6
+  ],
+  "uncertain": [
+   "Specific Apache HTTP Server version number"
+  ],
+  "summary": "CVE-2021-42013 applies to lb-mgmt.nimbussfb.example only if the Apache HTTP Server version is observable; current evidence indicates version cannot be confirmed.",
+  "model": "qwen3.5:2b",
+  "fallback": false
  }
 }
