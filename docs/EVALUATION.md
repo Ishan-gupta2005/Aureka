@@ -38,17 +38,20 @@ The bank will measure coverage, precision/recall, false positives, evidence qual
 | CVE reports: version-match baseline | 23 | model keeps 16, suppresses 7 (30% fewer to triage) |
 | Findings with reproducible evidence | 100% | validation: inferred 27, observed 24 |
 
-## On AU Bank (`aubank.in`), real target, no answer key
+## On AU Bank, real target, no answer key
 
 There's no answer key for a real bank, so this section reports behaviour, not accuracy. Profile `surfaceiq-light`: passive discovery, plus one page load and the TLS certificate per host, at **1 request per second**, identified in the User-Agent. No API probing, no ports, no file downloads.
 
-| Observation | Result |
-|---|---|
-| Owned assets attributed | 129 (from the domain alone) |
-| Sites with a web page | 94, all classified Production; no exposed non-production environments seen |
-| Versions exposed | None: servers answer with a product name at most (for example "Apache", with no version) |
-| CVE candidates a version-matching scanner would raise | 16 |
-| Raised by SurfaceIQ | **0**. 14 are *unverified* (no version, so the affected range can't be checked, and no other evidence) and 2 are *unlikely*. Each is listed with its reason |
-| Duplicate reports merged | 41 |
+**Domain migration discovered.** Almost every `aubank.in` host redirects to the same name under **`au.bank.in`**, the RBI-mandated, bank-only `.bank.in` registry. SurfaceIQ's threat intelligence had already flagged `au.bank.in` as "likely the organisation's own domain: add it to the scope". The redirects confirmed it, so both domains were scanned.
 
-The bank's estate exposes very little, and SurfaceIQ says so instead of inventing findings.
+| Observation | `aubank.in` (legacy) | `au.bank.in` (current) |
+|---|---|---|
+| Owned assets attributed | 129 | **197** |
+| Live websites | 94 (mostly redirects to `au.bank.in`) | **126**, all classified Production |
+| Technologies with versions | none exposed | nginx 1.31.11, IIS 10.0, an API gateway 2.7.1, jQuery 3.6.0 / 3.7.1, Next.js, F5 BIG-IP |
+| Third parties | 4 | 5, including tag-manager and open-source CDN scripts on bank pages |
+| CVE candidates (version-matching scanner) | 16 | 30 |
+| Raised by SurfaceIQ | **0** (14 unverified, 2 unlikely) | **0** (14 unverified, 16 unlikely: version outside the affected range or precondition not met) |
+| Other findings | none | 2 low-priority leads, both *inferred*, shared privately with the bank |
+
+A version-matching scanner would hand the bank's analysts 46 CVE alerts. SurfaceIQ raises none, and shows why for each one.

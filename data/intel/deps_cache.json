@@ -98,5 +98,17 @@
   "latest": "4.1.0",
   "license": "MIT",
   "checked_at": "2026-12-18T15:48:42+00:00"
+ },
+ "npm:jquery@3.7.1": {
+  "vulns": [],
+  "latest": "4.1.0",
+  "license": "MIT",
+  "checked_at": "2026-12-19T18:48:36+00:00"
+ },
+ "npm:jquery@3.6.0": {
+  "vulns": [],
+  "latest": "4.1.0",
+  "license": "MIT",
+  "checked_at": "2026-12-19T18:48:37+00:00"
  }
 }

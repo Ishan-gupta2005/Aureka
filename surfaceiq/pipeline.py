@@ -70,6 +70,11 @@ def analyse(scan, ctx, intel):
                          "secret_leak": "Data exposure"}.get(e["kind"], "Misconfiguration"),
                 "title": e["title"], "score": s, "priority": risk.band(s), "evidence": [x for x in e["evidence"] if x],
                 "confidence": round(conf, 2),
+                **({"validation_state": "inferred",
+                    "title": e["title"].replace("reachable from the internet", "published in public DNS (no page observed)"),
+                    "evidence": [x for x in e["evidence"] if x] + ["no web page was observed on this host: the environment is "
+                                                                   "inferred from its name and DNS only"]}
+                   if e["kind"] == "nonprod_exposed" and not (o.get("http") or {}).get("status") else {}),
                 "breakdown": {"severity": e["severity"], "exploitability (est.)": expl,
                               "exposure": " / ".join(exp_why), "business criticality": f"{c} ({crit_why})"}})
         for eo in vulns.eol([t for t in techs]):

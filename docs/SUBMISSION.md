@@ -29,7 +29,11 @@ The one miss is a mail-only name with no website and no certificate; passive sou
    - **126–141** subdomains per run
    - **6** Android apps, including two inherited from the Fincare merger
    - the bank's mail, collaboration and cloud/DNS providers, and its Azure AD tenant
-2. **Light** (one page load and the TLS certificate per host, at **1 request per second**, identified in the User-Agent). It attributed **129** assets and saw **94** websites, all classified Production. The bank's servers expose no software versions, so a version-matching scanner would raise **16 CVE alerts**. SurfaceIQ raises **none**: each is held as *unverified* or *unlikely*, with its reason, and rechecked automatically when a version is seen.
+2. **Light** (one page load and the TLS certificate per host, at **1 request per second**, identified in the User-Agent). It found that the bank has moved: almost every `aubank.in` host redirects to the same name under **`au.bank.in`**, RBI's bank-only `.bank.in` registry. SurfaceIQ's threat intelligence had already flagged that domain as the bank's own, so both were scanned. Results:
+   - **326** assets attributed across the two domains, and **126** live websites on `au.bank.in`
+   - versions identified (nginx, IIS, an API gateway, jQuery, Next.js, F5 BIG-IP)
+   - **5** third parties running scripts or serving traffic
+   - a version-matching scanner would raise **46 CVE alerts**; SurfaceIQ raises **none**, and holds each one as *unverified* or *unlikely* with its reason
 
 No API probing, port scanning or exploitation was run against the bank.
 

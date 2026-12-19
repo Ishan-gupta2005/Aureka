@@ -183,7 +183,7 @@ const OVERLAY = `
     await wait(5600);
     await source("au.bank.in");
     await consoleAt("/dashboard"); await moveTo(900, 300); await wait(4000);
-    await consoleAt("/assets"); await moveTo(800, 420); await wait(3400);
+    // the asset list is skipped on purpose: individual findings on the real bank stay out of a public video
     await consoleAt("/vulnerabilities"); await moveTo(1200, 300); await wait(2200); await scroll(900, 1800); await wait(3000);
     await consoleAt("/supply-chain"); await moveTo(900, 420); await wait(3400);
     await source("Synthetic");
