@@ -23,12 +23,15 @@ SurfaceIQ: AI-Assisted External Attack Surface & Supply-Chain Intelligence for A
 
 The one miss is a mail-only name with no website and no certificate; passive sources hadn't indexed it. Running the product on a real estate also found and fixed real bugs a synthetic demo never shows. For example, 87 of AU Bank's own CDN and mail targets were being flagged as phishing look-alikes; that's now 0.
 
-**Then AU Bank, passively.** From `aubank.in` alone, **without a single web request to the bank's servers** (certificate logs, passive DNS, app stores, normal DNS lookups), SurfaceIQ found in under a minute:
-- **141** subdomains
-- **6** Android apps, including two inherited from the Fincare merger
-- the bank's mail, collaboration and cloud/DNS providers, and its Azure AD tenant
+**Then AU Bank, in two controlled steps.**
 
-Active checks on AU Bank wait for written authorisation of the scope.
+1. **Passive** (no web requests to the bank: certificate logs, passive DNS, app stores, DNS lookups). In under a minute SurfaceIQ found:
+   - **126–141** subdomains per run
+   - **6** Android apps, including two inherited from the Fincare merger
+   - the bank's mail, collaboration and cloud/DNS providers, and its Azure AD tenant
+2. **Light** (one page load and the TLS certificate per host, at **1 request per second**, identified in the User-Agent). It attributed **129** assets and saw **94** websites, all classified Production. The bank's servers expose no software versions, so a version-matching scanner would raise **16 CVE alerts**. SurfaceIQ raises **none**: each is held as *unverified* or *unlikely*, with its reason, and rechecked automatically when a version is seen.
+
+No API probing, port scanning or exploitation was run against the bank.
 
 **Built against the bank's roadmap (phases 0–6):**
 - **Scope & safety:** authorised-scope allow-list; a passive-only profile for real targets and a separate lab profile for estates we own; every refusal is audited.
@@ -46,7 +49,7 @@ Active checks on AU Bank wait for written authorisation of the scope.
 
 **Honest limitations:**
 - Without the bank's CMDB and API catalogue, shadow status shows as *unknown* rather than guessed.
-- Passive data can't confirm environments or CVEs on AU Bank; that needs authorised active checks.
+- On AU Bank we ran only passive collection and one rate-limited page load per host. Deeper checks (API documents, ports) wait for explicit authorisation.
 - Brand-new assets appear once public certificate logs index them, usually within hours.
 - Access control is prototype-grade (role headers plus an audit trail); production would add SSO and RBAC.
 

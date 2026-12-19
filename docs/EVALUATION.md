@@ -35,5 +35,20 @@ The bank will measure coverage, precision/recall, false positives, evidence qual
 | Duplicate rate | 0% | 0 duplicate reports merged across engines |
 | Attribution accuracy | 100% (n=26) | attributed assets with evidence: 100% |
 | Environment accuracy: model | 100% (n=24) | rule baseline (hostname keywords): 100% |
-| CVE reports: version-match baseline | 23 | model keeps 18, suppresses 5 (22% fewer to triage) |
-| Findings with reproducible evidence | 100% | validation: inferred 29, observed 24 |
+| CVE reports: version-match baseline | 23 | model keeps 16, suppresses 7 (30% fewer to triage) |
+| Findings with reproducible evidence | 100% | validation: inferred 27, observed 24 |
+
+## On AU Bank (`aubank.in`), real target, no answer key
+
+There's no answer key for a real bank, so this section reports behaviour, not accuracy. Profile `surfaceiq-light`: passive discovery, plus one page load and the TLS certificate per host, at **1 request per second**, identified in the User-Agent. No API probing, no ports, no file downloads.
+
+| Observation | Result |
+|---|---|
+| Owned assets attributed | 129 (from the domain alone) |
+| Sites with a web page | 94, all classified Production; no exposed non-production environments seen |
+| Versions exposed | None: servers answer with a product name at most (for example "Apache", with no version) |
+| CVE candidates a version-matching scanner would raise | 16 |
+| Raised by SurfaceIQ | **0**. 14 are *unverified* (no version, so the affected range can't be checked, and no other evidence) and 2 are *unlikely*. Each is listed with its reason |
+| Duplicate reports merged | 41 |
+
+The bank's estate exposes very little, and SurfaceIQ says so instead of inventing findings.

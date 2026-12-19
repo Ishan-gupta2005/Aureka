@@ -65,6 +65,7 @@ def judge(obs, techs, intel):
 
         reasons, p = [], 1.0
         version = tech.get("version") if tech else None
+        support = False  # any positive evidence beyond "the product name was seen"
         if inferred:
             p *= 0.15
             reasons.append("Candidate only because a Java stack was detected; no Log4j evidence at all")
@@ -88,6 +89,7 @@ def judge(obs, techs, intel):
             if pre["observable"]:
                 ok, why = _observable_precondition(pre["id"], obs, techs)
                 if ok is True:
+                    support = True
                     reasons.append(f"Precondition met: {why}")
                 elif ok is False:
                     p *= 0.12
@@ -110,13 +112,19 @@ def judge(obs, techs, intel):
 
         p = round(min(p, 0.99), 2)
         verdict = ("applies" if p >= 0.7 else "likely" if p >= 0.4 else "possible" if p >= 0.15 else "unlikely")
+        bounded = not all(lo is None and hi is None for lo, hi in entry["ranges"])
+        if tech and not version and bounded and not support and verdict != "unlikely":
+            # a version-specific CVE on nothing but a product name ("Server: Apache") is noise, not a finding
+            verdict = "unverified"
+            reasons.append("Not raised as a finding: without a version the affected range can't be checked, and no other "
+                           "evidence supports it. Re-checked automatically when a version is observed.")
         i = intel.get(entry["cve"], {})
         results.append({
             "cve": entry["cve"], "title": entry["title"], "product": entry["product"], "version": version,
             "cvss": i.get("cvss"), "cvss_vector": i.get("cvss_vector"), "epss": i.get("epss"),
             "epss_percentile": i.get("epss_percentile"), "kev": i.get("kev", False),
             "kev_ransomware": i.get("kev_ransomware"),
-            "applicability": p, "verdict": verdict, "suppressed": verdict == "unlikely",
+            "applicability": p, "verdict": verdict, "suppressed": verdict in ("unlikely", "unverified"),
             "reasoning": reasons,
         })
     return results
