@@ -8,9 +8,9 @@ The time at each heading is when that scene starts. A **bold time** inside a sce
 
 ### 0:00 · Landing page
 
-Hi, we're Team Perimeter Zero: Ishan Gupta, Parv Mittal, Aniket Chawardol and Priyansh Kumar.
+Hi, we're Team Perimeter Zero, and this is SurfaceIQ.
 
-AU Bank's brief: start from one seed domain, the bank's website, and find everything the bank exposes on the internet. That includes what nobody remembers putting there, and the vendors whose code runs on its pages. That's what SurfaceIQ does.
+Give it one domain, the bank's website, and it maps everything the bank exposes on the internet, the way an attacker would. That means every server and API it owns, including the ones nobody remembers, the vendors whose code runs on its pages, and which risks actually matter.
 
 ### 0:25 · The engine, from the command line
 
