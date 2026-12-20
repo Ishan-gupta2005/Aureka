@@ -8,7 +8,7 @@ How to get SurfaceIQ running on your own machine. The demo uses a fictional bank
 |---|---|---|
 | Git | any recent | cloning |
 | Python | 3.10 or newer (tested on 3.13) | API and analysis pipeline |
-| Node.js | 18 or newer (tested on 24) | web console, deck |
+| Node.js | 18 or newer (tested on 24) | web console |
 | WSL Ubuntu (Windows) or Linux/macOS | Python 3.12 | **optional:** the `surfaceiq` scan engine |
 
 ## 2. Clone
@@ -58,14 +58,14 @@ Then copy `data/result.json` to `frontend/public/demo-result.json` so the bundle
 ## 5. Run the tests
 
 ```bash
-python -m pytest tests/test_ingest.py
+python -m pytest tests ai/tests
 ```
 
-All tests should pass (`python -m pytest tests ai/tests`). If pytest crashes while loading an unrelated global plugin, set `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1` first (PowerShell: `$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`).
+All tests should pass. If pytest crashes while loading an unrelated global plugin, set `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1` first (PowerShell: `$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`).
 
 ## 6. The scan engine (optional, Linux or WSL only)
 
-`engine/` is our fork of the open-source BBOT recon engine (AGPL-3.0), with four SurfaceIQ modules (`siq_*`) and a `surfaceiq` CLI. It doesn't run natively on Windows.
+`engine/` is our fork of the open-source BBOT recon engine (AGPL-3.0), with five SurfaceIQ modules (`siq_*`) and a `surfaceiq` CLI. It doesn't run natively on Windows.
 
 ```bash
 python3 -m venv ~/siq-venv
@@ -101,17 +101,9 @@ Real-target outputs live in `data/live/` and are git-ignored. **Never commit rea
 
 The API writes an audit trail to `data/audit.log`, and analyst workflow decisions to `data/workflow.json`; both are git-ignored. Write calls need the headers `X-SIQ-User` and `X-SIQ-Role: analyst`.
 
-## 7. Rebuild the deck (optional)
+Engine module tests (in Linux/WSL): `cd engine && python -m pytest bbot/test/test_step_2/module_tests/test_module_siq_*.py`.
 
-```bash
-cd deck
-npm install
-NODE_PATH=./node_modules node build_deck_v5.js
-```
-
-This writes `deck/SurfaceIQ_Aureka_UC4.pptx` from `data/result.json` and the screenshots in `deck/shots/`. To get the PDF, export it from PowerPoint.
-
-## 8. Re-record the demo video (optional)
+## 7. Re-record the demo video (optional)
 
 Start the API and console (section 3) first. Then:
 
@@ -120,9 +112,9 @@ npm install --no-save playwright-core ffmpeg-static
 node tools/record_video.js video_work video/SurfaceIQ_prototype_demo.mp4
 ```
 
-This needs Google Chrome installed. `video_work/` and draft videos are git-ignored. Only `video/SurfaceIQ_demo_final.mp4` is tracked.
+This needs Google Chrome installed. Scene timing comes from `tools/video/pace.json`, and the voice-over is in [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md). `video_work/` and draft videos are git-ignored. Only `video/SurfaceIQ_demo_final.mp4` is tracked.
 
-## 9. Repo map
+## 8. Repo map
 
 | Path | What it is |
 |---|---|
@@ -131,13 +123,15 @@ This needs Google Chrome installed. `video_work/` and draft videos are git-ignor
 | `engine/` | Scan engine (BBOT fork + `siq_*` modules) |
 | `data/` | Demo inputs (`data/demo/`), intel cache, pipeline output `result.json` |
 | `tools/` | Demo data generators, intel refresh, engine replay, video recorder |
-| `tests/` | Ingest tests + fixture scans of the fictional `siqlab.example` |
-| `deck/` | Final deck (`SurfaceIQ_Aureka_UC4.pptx/.pdf`), its build script, screenshots; old versions in `deck/archive/` |
+| `ai/` | AI services: LLM analyst, look-alike classifier, evaluation harness |
+| `lab/estate/` | Our test bank, deployed on a domain we own ([docs/TEST_ESTATE.md](docs/TEST_ESTATE.md)) |
+| `tests/` | Platform tests + fixture scans of the fictional `siqlab.example` |
 | `video/` | Final demo video |
-| `docs/` | Live-demo guide and video script |
-| `web/` | Retired V1 dashboard (kept for reference; the API root now points to the console) |
+| `docs/` | Architecture, evaluation, live-demo guide, test estate, AI contracts, video script, screenshots |
 
-## 10. Common problems
+More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## 9. Common problems
 
 - **Port 3100 or 8090 already in use:** stop the other process, or change `server.port` in `frontend/vite.config.js` / `--port` for uvicorn. If you change the API port, also set `VITE_PROXY_TARGET`.
 - **Console shows data but "Re-run analysis" fails:** the API isn't running. Start terminal 1.

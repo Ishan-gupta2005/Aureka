@@ -3,6 +3,7 @@ name = "surfaceiq-platform"
 version = "0.2.0"
 description = "SurfaceIQ intelligence platform (attribution, environment, CVE applicability, supply chain, risk, graph)"
 requires-python = ">=3.10"
+license = {text = "AGPL-3.0"}
 dependencies = ["fastapi", "uvicorn", "networkx", "requests", "dnspython"]
 
 [tool.setuptools]

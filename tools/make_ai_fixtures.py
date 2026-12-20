@@ -1,6 +1,6 @@
 """
 Build sample inputs for the decoupled AI services in ai/ from data/result.json
-(the synthetic Nimbus SFB bank). Teammates develop against these files without
+(the synthetic Nimbus SFB bank). The AI services are developed against these files without
 running the engine or the API. Re-run after the pipeline changes:
 
     python tools/make_ai_fixtures.py
