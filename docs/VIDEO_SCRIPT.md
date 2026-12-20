@@ -2,7 +2,7 @@
 
 For `video/SurfaceIQ_demo_final.mp4` (7:12). Read the lines exactly as written. Each scene is timed for a calm pace, about 140 words a minute, with a second or two spare at the end.
 
-The time at each heading is when that scene starts. A **bold time** inside a scene is when the picture changes: be on that line by then. "You" means the AU Bank panel.
+The time at each heading is when that scene starts. A **bold time** inside a scene is when the picture changes: be on that line by then.
 
 ---
 
@@ -14,9 +14,9 @@ Give it one domain, the bank's website, and it maps everything the bank exposes 
 
 ### 0:25 · The engine, from the command line
 
-Underneath is a command-line engine. We forked BBOT, an open-source recon framework, and added our own modules for fingerprinting, CVE matching, environment classification and the supply chain.
+Let's begin with the engine. SurfaceIQ runs as a command-line tool built on BBOT, an open-source recon framework, which we extended with our own modules for fingerprinting, CVE matching, environment classification and the supply chain.
 
-This is a real run on our own test domain, sped up, with the lab profile we only point at domains we own. On AU Bank we stayed passive, plus one page load per host, at one request a second. You told us noisy scanning gets teams blocked, so we built for that from day one.
+This is a real run on our own test domain, sped up, using the lab profile we only point at domains we own. On AU Bank we stayed passive, plus one page load per host at one request a second, because noisy scanning gets blocked.
 
 ### 1:01 · Our test bank: the real sites
 
@@ -34,11 +34,11 @@ Here's the same scan in the console. The assets, with what each one is and why i
 
 ### 2:08 · Scorecard
 
-Because we know the answer key, we can score ourselves the way you said you'll score us. From the bare domain we found eight of the nine assets, with no false ones. The one we missed is a mail-only host with no website, and we'd rather show that than hide it. Ownership and environment were right on all eight, where a simple keyword rule manages only a quarter. And every finding comes with evidence you can reproduce.
+Because we know the answer key, we can measure ourselves the way the bank will measure coverage. From the bare domain we found eight of the nine assets, with no false ones. The one we missed is a mail-only host with no website, and we'd rather show that than hide it. Ownership and environment were right on all eight, where a simple keyword rule manages only a quarter. And every finding comes with reproducible evidence.
 
 ### 2:43 · Fictional bank: dashboard
 
-Our test domain is small, so to show the whole product we use a fictional bank, Nimbus. From one seed: twenty-six hosts, eleven shadow assets missing from the CMDB, five non-production systems online, and ten known-exploited CVEs that actually apply.
+Our test domain is small, so for the full product we use a fictional bank, Nimbus. From one seed: twenty-six hosts, eleven shadow assets missing from the CMDB, five non-production systems online, and ten known-exploited CVEs that actually apply.
 
 **2:51** This strip shows how sure we are: observed versus inferred, and the duplicates we merged.
 
@@ -50,9 +50,9 @@ Our test domain is small, so to show the whole product we use a fictional bank, 
 
 ### 3:44 · Threat intelligence
 
-The panel said threat intel matters most. We use lawful public sources: OpenPhish, PhishTank, ransomware.live, certificate logs, and dnstwist for look-alike domains.
+Next is threat intelligence. We use lawful public sources only: OpenPhish, PhishTank, ransomware.live, certificate logs, and dnstwist for look-alike domains.
 
-This KYC-update domain copies the bank's favicon, uses urgency words, and has mail servers. This one swaps the "m" for an "r" and an "n". No page yet, but it can already send email, so we watch it.
+This KYC-update domain copies the bank's favicon, uses urgency words, and has mail servers. This one swaps the "m" for an "r" and an "n". No page yet, but it can already send email, so we keep watching it.
 
 ### 4:11 · Supply chain
 
@@ -70,11 +70,11 @@ So where's the AI? Three models make the calls: who owns an asset, what environm
 
 Everything lands in one ranked queue.
 
-**5:21** On top is Ghostcat on the UAT net-banking server. It's on CISA's known-exploited list, its exploit score is near the maximum, and it's a copy of production. You get the evidence, observed or inferred, the AI's view, and a concrete fix. The analyst acknowledges it, and that's audited.
+**5:21** On top is Ghostcat on the UAT net-banking server. It's on CISA's known-exploited list, its exploit score is near the maximum, and it's a copy of production. Each finding shows its evidence, observed or inferred, the AI's view and a fix. The analyst acknowledges it, and that's audited.
 
 ### 5:37 · Change monitoring and scope
 
-You asked for scans every day or two, showing what's new. Each scan is compared with the last, and we alert only on new risk: a new dev server and a new KYC look-alike, each with how it was found.
+SurfaceIQ is built to run every day or two. Each scan is compared with the last, and we alert only on new risk: here, a new dev server and a new KYC look-alike, each with how it was found.
 
 **5:51** And anything outside the authorised scope is refused. example.com isn't ours.
 
@@ -88,17 +88,17 @@ For leadership there's a board report. One click,
 
 ### 6:25 · AU Bank
 
-Then the real bank. The first thing we found was a migration: aubank.in now redirects to au.bank.in, the RBI's bank-only domain, so we scanned both.
+Finally, the real bank. The first thing we found was a migration: aubank.in now redirects to au.bank.in, the RBI's bank-only domain, so we scanned both.
 
 **6:34** From passive sources plus one page per host, we mapped nearly two hundred bank assets and a hundred and twenty-six live sites.
 
-**6:42** Version matching threw up thirty CVE candidates, and we raised none: without exact versions we can't confirm them, and thirty false alarms would only cost your team time.
+**6:42** Version matching threw up thirty CVE candidates, and we raised none: without exact versions we can't confirm them, and thirty false alarms would only waste an analyst's time.
 
 **6:54** And these are the vendors on its pages.
 
 ### 7:01 · End card
 
-That's SurfaceIQ: tested on our own estate, shown on a fictional bank, and run carefully on AU Bank. Thank you.
+So that's SurfaceIQ: tested on our own estate, shown on a fictional bank, and run carefully on AU Bank. Thank you for watching.
 
 ---
 
