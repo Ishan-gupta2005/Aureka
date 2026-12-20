@@ -9,9 +9,7 @@ frontend/dist/
 # generated / local state
 data/live/
 data/active.json
-deck/render/
-deck/render2/
-deck/*.tmp
+deck/
 dist/
 /shots/
 video_work/
