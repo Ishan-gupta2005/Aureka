@@ -1,112 +1,110 @@
 # SurfaceIQ: demo video voice-over (read as written)
 
-For `video/SurfaceIQ_demo_final.mp4` (7:12). Read the lines exactly as written. Each scene is timed for a calm pace, about 140 words a minute, with a second or two spare at the end.
+For `video/SurfaceIQ_demo_final.mp4` (7:12). Written to be spoken: short sentences, everyday words. Each scene fits its time on screen at a relaxed pace, with a second or two spare.
 
-The time at each heading is when that scene starts. A **bold time** inside a scene is when the picture changes: be on that line by then.
+The time at each heading is when that scene starts. A **bold time** inside a scene is when the picture changes: start that line when you see it.
 
 ---
 
 ### 0:00 · Landing page
 
-Hi, we're Team Perimeter Zero, and this is SurfaceIQ.
+Hi everyone, we're Team Perimeter Zero, and this is SurfaceIQ.
 
-Give it one domain, the bank's website, and it maps everything the bank exposes on the internet, the way an attacker would. That means every server and API it owns, including the ones nobody remembers, the vendors whose code runs on its pages, and which risks actually matter.
+You give it one domain, say a bank's website, and it finds everything that bank exposes on the internet, the way an attacker would. Every server and API it owns, even the forgotten ones, every vendor whose code runs on its pages, and which risks really matter.
 
-### 0:25 · The engine, from the command line
+### 0:25 · The engine
 
-Let's begin with the engine. SurfaceIQ runs as a command-line tool built on BBOT, an open-source recon framework, which we extended with our own modules for fingerprinting, CVE matching, environment classification and the supply chain.
+So let's start with the engine. It's a command-line tool built on BBOT, an open-source recon framework, and we've added our own modules on top: fingerprinting, CVE matching, figuring out if a server is production or test, and mapping vendors.
 
-This is a real run on our own test domain, sped up, using the lab profile we only point at domains we own. On AU Bank we stayed passive, plus one page load per host at one request a second, because noisy scanning gets blocked.
+What you're seeing is a real scan of our own test domain, sped up. On AU Bank we kept it gentle: mostly public records, and just one page load per site, one request a second.
 
 ### 1:01 · Our test bank: the real sites
 
-Before touching the bank, we wanted an answer key. So we built a fake bank, Perimeter Bank, on a domain we own, with nine assets and planted problems.
+Before touching a real bank, we built a fake one, Perimeter Bank, on a domain we own, with nine sites and planted problems. This is its test net-banking site, and the headers give away an old Tomcat.
 
-**1:02** This is its UAT net-banking site. It's live, and the headers give away Tomcat 9.0.30, on a box that shouldn't be public at all.
+**1:15** This one's harder. The mobile API has no page and no link. It only exists inside the site's JavaScript, and SurfaceIQ finds it there.
 
-**1:15** A harder one: the mobile API has no page and no link. It exists only as this string inside the site's JavaScript, and SurfaceIQ finds it there.
+**1:27** And here, the public API docs list an internal KYC endpoint that was never meant to be published. That's a classic shadow API, and exactly the kind of thing a bank forgets about.
 
-**1:27** And the public API docs list an internal KYC endpoint that isn't in the published spec. That's a classic shadow API.
+### 1:45 · Same scan, in SurfaceIQ
 
-### 1:45 · Same scan, in the console
-
-Here's the same scan in the console. The assets, with what each one is and why it's ours. The API inventory, with that hidden mobile API. And the vulnerabilities: the dev server's Apache maps to the 2021 path-traversal CVEs, and two of the six candidates are held back because they don't apply.
+Here's that same scan inside SurfaceIQ. The assets, what each one is and why we think it's ours. The API list, with that hidden mobile API in it. And the vulnerabilities, where the dev server's old Apache maps to two known CVEs, while two other matches are held back because they don't apply.
 
 ### 2:08 · Scorecard
 
-Because we know the answer key, we can measure ourselves the way the bank will measure coverage. From the bare domain we found eight of the nine assets, with no false ones. The one we missed is a mail-only host with no website, and we'd rather show that than hide it. Ownership and environment were right on all eight, where a simple keyword rule manages only a quarter. And every finding comes with reproducible evidence.
+And because we know the answer key, we can score ourselves, the way the bank will score coverage. Starting from the domain name, we found eight of the nine sites, and nothing that wasn't ours. The one we missed only handles email and has no website, and we'd rather show that than hide it. We got ownership and environment right on all eight. A simple keyword rule gets only a quarter. And every finding comes with evidence you can check.
 
-### 2:43 · Fictional bank: dashboard
+### 2:43 · Made-up bank: dashboard
 
-Our test domain is small, so for the full product we use a fictional bank, Nimbus. From one seed: twenty-six hosts, eleven shadow assets missing from the CMDB, five non-production systems online, and ten known-exploited CVEs that actually apply.
+Our test domain is small, so for the full product we use a made-up bank, Nimbus. From one domain: twenty-six hosts, eleven missing from the asset list, five test systems online, and ten exploited CVEs that really apply. And down here is how confident we are.
 
-**2:51** This strip shows how sure we are: observed versus inferred, and the duplicates we merged.
+### 3:07 · Hidden assets and the attack graph
 
-### 3:07 · Shadow assets and the attack graph
+**3:09** This test net-banking server isn't in the bank's asset list, but SurfaceIQ says it's still the bank's, and shows why: the certificate is in the bank's name, the site icon matches, and it sits on the bank's own network.
 
-**3:09** This UAT net-banking host isn't in the CMDB, but the attribution model says it's the bank's, and shows why: the certificate names the bank, the favicon matches, and it sits in the bank's own network.
-
-**3:26** In the attack graph, a dev loans server runs an Apache with a path-traversal bug. Alone, that's a dev box. But it shares a TLS key with net-banking, so net-banking is in the blast radius. We rank by what a weakness can reach, not just its CVE score.
+**3:26** Now the attack graph. This dev server runs an old Apache with a known bug. Alone, it's just a dev box, but it shares a certificate with net-banking, so net-banking is at risk too. We rank by what a weakness can reach.
 
 ### 3:44 · Threat intelligence
 
-Next is threat intelligence. We use lawful public sources only: OpenPhish, PhishTank, ransomware.live, certificate logs, and dnstwist for look-alike domains.
-
-This KYC-update domain copies the bank's favicon, uses urgency words, and has mail servers. This one swaps the "m" for an "r" and an "n". No page yet, but it can already send email, so we keep watching it.
+Next, threat intelligence. We use public sources, like phishing feeds, ransomware leak sites and certificate logs, to spot domains pretending to be the bank. This one is a fake KYC-update site: it copies the bank's icon, uses urgent wording, and can send email. This one swaps the "m" for an "r" and an "n". No website yet, but we're watching it.
 
 ### 4:11 · Supply chain
 
-The supply chain is the other half of the brief. Razorpay's script runs inside the net-banking login page. If it's tampered with, someone skims credentials and OTPs, so it's the top vendor risk.
-
-**4:14** We also check vendors against CISA's known-exploited list, and the site's JavaScript libraries: this jQuery is 1.12, a major version behind, with known XSS issues.
+The other half of the problem is the supply chain. Razorpay's script runs inside the net-banking login page, so if it's tampered with, someone could steal passwords and OTPs. That makes it the top vendor risk. We also check each vendor against CISA's list of actively exploited bugs, and the site's libraries. This jQuery is a major version behind.
 
 ### 4:37 · Where the AI is
 
-So where's the AI? Three models make the calls: who owns an asset, what environment it is, and whether a CVE really applies. Then there's an LLM analyst, a small Qwen model running locally through Ollama, because findings can't go to a provider that keeps them. It gives a second opinion on every CVE and new asset, cites its evidence, and says what it can't confirm.
+So where's the AI? Three models make the calls: who owns an asset, is it production or test, and does a CVE really apply. Then there's an AI analyst, a small language model running on our own laptop, so no bank data leaves the machine. It double-checks every CVE and shows its evidence.
 
-**4:59** Here it is, next to the model's verdict. When the two disagree, a person takes a look.
+**4:59** Here's its verdict, right next to the model's. If the two disagree, a person takes a look.
 
 ### 5:13 · Risk queue
 
-Everything lands in one ranked queue.
-
-**5:21** On top is Ghostcat on the UAT net-banking server. It's on CISA's known-exploited list, its exploit score is near the maximum, and it's a copy of production. Each finding shows its evidence, observed or inferred, the AI's view and a fix. The analyst acknowledges it, and that's audited.
+Everything ends up in one ranked list. At the top is Ghostcat, on the test net-banking server. It's on CISA's exploited list, very likely to be attacked, and it's a copy of production. Each finding shows its evidence, the AI's opinion, and how to fix it. The analyst marks it as acknowledged, and that's logged.
 
 ### 5:37 · Change monitoring and scope
 
-SurfaceIQ is built to run every day or two. Each scan is compared with the last, and we alert only on new risk: here, a new dev server and a new KYC look-alike, each with how it was found.
+SurfaceIQ runs every day or two. Each scan is compared with the last, and it only alerts on new risk, like this new dev server or this new KYC look-alike.
 
-**5:51** And anything outside the authorised scope is refused. example.com isn't ours.
+**5:51** And it won't scan anything outside the approved list. example.com isn't ours, so it's refused.
 
 ### 6:00 · Board report
 
-For leadership there's a board report. One click,
+For leadership, there's a board report. One click,
 
-**6:07** and it's a PDF: the summary, how sure we are, the top risks with the AI's view and the fix, then threat intel and the supply chain.
+**6:07** and you get a PDF: a summary, how confident we are, the top risks with the AI's view and the fix, plus threat intel and the supply chain.
 
-**6:18** For the security team, the same findings go out as CSV, as SIEM events, or as Jira and ServiceNow tickets.
+**6:18** For the security team, the same findings export to CSV, to their SIEM, or into Jira and ServiceNow tickets.
 
 ### 6:25 · AU Bank
 
-Finally, the real bank. The first thing we found was a migration: aubank.in now redirects to au.bank.in, the RBI's bank-only domain, so we scanned both.
+Finally, the real bank. aubank.in now redirects to au.bank.in, RBI's new domain just for banks, so we scanned both.
 
-**6:34** From passive sources plus one page per host, we mapped nearly two hundred bank assets and a hundred and twenty-six live sites.
+**6:34** Using public records and one page load per site, we found nearly two hundred of the bank's assets.
 
-**6:42** Version matching threw up thirty CVE candidates, and we raised none: without exact versions we can't confirm them, and thirty false alarms would only waste an analyst's time.
+**6:42** A version scanner would flag thirty CVEs here. We flagged none, because without exact versions we can't confirm them, and false alarms just waste an analyst's time.
 
-**6:54** And these are the vendors on its pages.
+**6:54** And these are the outside vendors running code on the bank's sites.
 
 ### 7:01 · End card
 
-So that's SurfaceIQ: tested on our own estate, shown on a fictional bank, and run carefully on AU Bank. Thank you for watching.
+So that's SurfaceIQ: tested on our own domain, shown on a made-up bank, and run carefully on AU Bank. Thanks for watching.
 
 ---
 
 ## Recording the voice
 
+- Read each scene out loud once before you record it. Pause at every full stop; that's what makes it sound spoken.
 - Play the video muted and record your voice while it plays (Clipchamp, OBS or Audacity). If you stumble, re-record just that scene.
 - In Clipchamp: drag in the video and the audio, start speaking at about 0:01, and export at 1080p.
-- Pronunciation: "Ollama" is oh-LAH-ma, "Qwen" is "chwen", and "dnstwist" is "D-N-S twist". Say "au.bank.in" as "A-U dot bank dot in".
+- Say these the way they're written here:
+  - BBOT: "bee-bot"
+  - CISA: "SIS-uh"
+  - SIEM: "seem"
+  - KYC: "K-Y-C"
+  - OTP: "O-T-P"
+  - jQuery: "jay-query"
+  - aubank.in: "A-U-bank dot in"; au.bank.in: "A-U dot bank dot in"
 - If you run long, pause less between sentences rather than speeding up.
 
 ## Re-timing
